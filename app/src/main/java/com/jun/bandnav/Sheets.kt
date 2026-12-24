@@ -46,7 +46,7 @@ import com.jun.bandnav.ui.Divider
 
 // Các bảng trượt từ dưới lên: báo trước, dịch vụ bản đồ, API Key, giao diện.
 
-internal enum class Sheet { ALERT, VIETMAP, GOONG, MOTO, THEME, FAR, LOG_DAYS, PREVIEW, SYNC, LANG, SIGNS, HUD, ABOUT }
+internal enum class Sheet { ALERT, VIETMAP, GOONG, MOTO, THEME, FAR, LOG_DAYS, PREVIEW, SYNC, LANG, SIGNS, HUD, ABOUT, UPDATE }
 
 /** Trang của Goong hướng dẫn tạo API Key. */
 internal fun MainActivity.openGoongHelp() {
@@ -238,6 +238,24 @@ private fun KeyRow(name: String, why: String, key: String, onClick: () -> Unit) 
             Text(if (has) "••••" + key.takeLast(4) else why, color = C.Dim, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 2.dp))
         }
         Text(if (has) "Sửa" else "Nhập", color = C.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 12.dp))
+    }
+}
+
+/** Bản mới có gì, và nút mở trình duyệt để tải. */
+@Composable
+internal fun MainActivity.UpdateSheet() {
+    val n = newVersion.value ?: return
+    Text("BandGo ${n.version}", color = C.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    val mb = "%.1f".format(java.util.Locale.ROOT, n.mb).replace('.', ',')
+    Text("Bạn đang dùng $appVersion · tải $mb MB", color = C.Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 3.dp, bottom = 10.dp))
+    for (line in n.notes) Row(Modifier.padding(vertical = 4.dp)) {
+        Text("•", color = C.Accent, fontSize = 15.sp, modifier = Modifier.width(16.dp))
+        Text(line, color = C.Text, fontSize = 15.sp, lineHeight = 21.sp)
+    }
+    Text("Mở trình duyệt để tải từ GitHub, rồi mở file để cài đè. Cài đặt và khóa vẫn giữ nguyên.", color = C.Dim, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 10.dp, bottom = 16.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        SheetButton("Để sau", C.Card2, true, Modifier.weight(1f)) { sheet.value = null; Updates.later(prefs); newVersion.value = null }
+        SheetButton("Tải bản mới", C.Fill, true, Modifier.weight(1f)) { sheet.value = null; openWeb(n.url) }
     }
 }
 

@@ -48,6 +48,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -132,6 +133,9 @@ internal fun MainActivity.MainSettings() {
         SettingRow(Icons.Rounded.Contrast, "Giao diện", value = APP_THEMES[appTheme.intValue.coerceIn(0, 2)]) { sheet.value = Sheet.THEME }
         Divider(54.dp)
         SettingRow(Icons.Rounded.Language, "Ngôn ngữ", value = I18n.NAMES[prefs.language.coerceIn(0, 2)]) { sheet.value = Sheet.LANG }
+        Divider(54.dp)
+        var updates by remember { mutableStateOf(prefs.updateOn) }
+        SwitchRow(Icons.Rounded.Download, "Báo khi có bản mới", "Hỏi GitHub mỗi ngày một lần", updates) { updates = it; prefs.updateOn = it; refreshUpdate() }
         Divider(54.dp)
         SettingRow(Icons.Rounded.Tune, "Nâng cao") { settingsPage.intValue = 2 }
         Divider(54.dp)

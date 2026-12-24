@@ -193,6 +193,30 @@ class Prefs(ctx: Context) {
         set(v) = sp.edit().putBoolean("directBuzz", v).apply()
 
 
+    /** Báo khi có bản mới (xem [Updates]). */
+    var updateOn: Boolean
+        get() = sp.getBoolean("updateOn", true)
+        set(v) = sp.edit().putBoolean("updateOn", v).apply()
+
+    /** Lần hỏi gần nhất (ms), và lần đó có xong không. */
+    var updateAt: Long
+        get() = sp.getLong("updateAt", 0L)
+        set(v) = sp.edit().putLong("updateAt", v).apply()
+    var updateOk: Boolean
+        get() = sp.getBoolean("updateOk", false)
+        set(v) = sp.edit().putBoolean("updateOk", v).apply()
+    var updateJson: String
+        get() = sp.getString("updateJson", "").orEmpty()
+        set(v) = sp.edit().putString("updateJson", v).apply()
+
+    /** Bản đã bấm ✕, không báo nữa; và lúc được nhắc lại sau khi bấm "Để sau". */
+    var updateHidden: String
+        get() = sp.getString("updateHidden", "").orEmpty()
+        set(v) = sp.edit().putString("updateHidden", v).apply()
+    var updateLater: Long
+        get() = sp.getLong("updateLater", 0L)
+        set(v) = sp.edit().putLong("updateLater", v).apply()
+
     /** Báo trước bao nhiêu mét. */
     var alertMeters: Int
         get() = sp.getInt("alert", 300)

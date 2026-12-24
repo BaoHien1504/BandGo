@@ -585,6 +585,14 @@ Giao thức band tham khảo Gadgetbridge (AGPL-3.0). Định dạng mặt đồ
 BandGo không có máy chủ riêng. Vị trí chỉ gửi tới dịch vụ bản đồ để tìm đường. Xem thêm	BandGo has no server of its own. Your location is only sent to map services to find routes. Learn more
 dữ liệu trả về quá lớn	response too large
 Tìm trên OpenStreetMap	Search OpenStreetMap
+Có bản {}	Version {0} is available
+Xem	View
+Ẩn bản này	Hide this version
+Bạn đang dùng {} · tải {} MB	You have {0} · {1} MB download
+Mở trình duyệt để tải từ GitHub, rồi mở file để cài đè. Cài đặt và khóa vẫn giữ nguyên.	Opens your browser to download from GitHub. Open the file to install over this version. Your settings and keys are kept.
+Tải bản mới	Download
+Báo khi có bản mới	Tell me about new versions
+Hỏi GitHub mỗi ngày một lần	Asks GitHub once a day
 ▶ Chuyến tới {}	▶ Trip to {0}
 ── Kiểm tra kết nối ──	── Test connection ──
 ── Gửi thử mặt đồng hồ ──	── Send test watch face ──

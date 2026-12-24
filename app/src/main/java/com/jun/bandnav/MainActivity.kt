@@ -94,6 +94,16 @@ class MainActivity : ComponentActivity() {
     internal val settingsPage = mutableIntStateOf(0)
     /** Chế độ giao diện app: 0 theo máy, 1 sáng, 2 tối. */
     internal val appTheme = mutableIntStateOf(0)
+    /** Bản mới cần báo ở Trang chính, null = không có. */
+    internal val newVersion = mutableStateOf<NewVersion?>(null)
+    internal val appVersion: String by lazy { try { packageManager.getPackageInfo(packageName, 0).versionName.orEmpty() } catch (e: Exception) { "" } }
+
+    internal fun refreshUpdate() {
+        newVersion.value = Updates.toShow(prefs, appVersion)
+        if (!prefs.setupDone || SelfNav.active || !prefs.updateOn) return
+        Thread { if (Updates.check(prefs)) runOnUiThread { newVersion.value = Updates.toShow(prefs, appVersion) } }.start()
+    }
+
     /** Trang chính đang hiện phần chỉ hướng tràn lên thanh trạng thái (đang dẫn đường). */
     internal val tealTop = mutableStateOf(false)
     /** Trang chính đang mở màn "Gần đây" (xem tất cả). */
@@ -174,6 +184,7 @@ class MainActivity : ComponentActivity() {
         resumeTick.intValue++
         uiHandler.removeCallbacks(faceCheck)
         uiHandler.postDelayed(faceCheck, 3000)
+        refreshUpdate()
     }
 
     private var testFaceUntil = 0L
@@ -264,6 +275,7 @@ class MainActivity : ComponentActivity() {
                         Sheet.SIGNS -> SignsSheet()
                         Sheet.HUD -> HudSheet()
                         Sheet.ABOUT -> AboutSheet()
+                        Sheet.UPDATE -> UpdateSheet()
                     }
                 }
             }

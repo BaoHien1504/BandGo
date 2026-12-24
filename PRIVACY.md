@@ -23,6 +23,7 @@ BandGo gọi thẳng tới các dịch vụ dưới đây. Mỗi dịch vụ th�
 | Vẽ bản đồ trên band | Khu vực quanh tuyến đường | OpenFreeMap, Overpass |
 | Biển tốc độ, camera | Khu vực dọc tuyến đường | Overpass |
 | Nhận liên kết chia sẻ từ Google Maps | Liên kết bạn chia sẻ | Google |
+| Xem có bản mới, tối đa mỗi ngày một lần khi mở app (tắt được trong Cài đặt) | Không gửi gì về bạn | GitHub |
 
 ## Quyền Android
 
@@ -57,6 +58,7 @@ BandGo has no server, accounts, ads or analytics. The developer receives none of
 | Drawing the band map | Area around the route | OpenFreeMap, Overpass |
 | Speed limits and cameras | Area along the route | Overpass |
 | Opening a shared Google Maps link | The link you shared | Google |
+| Checking for a new version, at most once a day when you open the app (can be turned off in Settings) | Nothing about you | GitHub |
 
 **Notification access** is optional and only used to read Google Maps directions; notifications from other apps are ignored. **Mock location** is only used while you run a simulation.
 

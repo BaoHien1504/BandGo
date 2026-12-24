@@ -58,6 +58,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Visibility
@@ -264,6 +265,21 @@ internal fun MainActivity.IdleSection(battery: Int?, enabled: Boolean, onEnabled
         Spacer(Modifier.width(12.dp))
         Text("Bạn muốn đi đâu?", color = C.Dim, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         VehicleToggle(vehicle, Modifier.padding(start = 8.dp)) { vehicle = it; prefs.vehicle = it }
+    }
+
+    // Có bản mới: một dòng gọn, bấm để xem có gì
+    newVersion.value?.let { n ->
+        Row(
+            Modifier.padding(top = 10.dp).fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(18.dp)).background(C.Accent.copy(alpha = 0.14f))
+                .clickable { sheet.value = Sheet.UPDATE }.padding(start = 16.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Download, null, tint = C.Accent, modifier = Modifier.size(21.dp))
+            Spacer(Modifier.width(12.dp))
+            Text("Có bản ${n.version}", color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Text("Xem", color = C.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 10.dp))
+            IconButton(onClick = { prefs.updateHidden = n.version; newVersion.value = null }) { Icon(Icons.Rounded.Close, "Ẩn bản này", tint = C.Dim, modifier = Modifier.size(19.dp)) }
+        }
     }
 
     // Chuyến trước còn lộ trình thì mời đi tiếp ngay trong khung band
