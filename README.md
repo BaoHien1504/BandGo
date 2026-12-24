@@ -43,6 +43,8 @@ Nếu bạn thử trên band khác, [cho biết kết quả](../../issues/new/ch
 2. Play Protect có thể chặn vì app xin quyền đọc thông báo. Khi đó cài từ máy tính: `adb install -r BandGo-x.y.z.apk`
 3. Mở app và làm theo 4 bước: cấp quyền, chọn band, lấy khóa band, chọn dịch vụ bản đồ.
 
+Bị kẹt ở bước nào thì xem [hướng dẫn kết nối lần đầu, có hình](https://baohien1504.github.io/BandGo/huong-dan.html).
+
 **Khóa band** là mã riêng của chiếc band, app tự tìm trong file log của Mi Fitness. Trong app có hướng dẫn kèm hình. Tắt rồi bật lại Bluetooth, sau đó vào Mi Fitness → Hồ sơ → Giới thiệu ứng dụng này → bấm logo 10 lần → OK. File nằm trong `Download/wearablelog`.
 
 > [!CAUTION]

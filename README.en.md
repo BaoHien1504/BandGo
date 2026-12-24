@@ -45,6 +45,8 @@ If you try another band, please [tell us how it went](../../issues/new/choose).
 2. Play Protect may block it because the app asks for notification access. If so, install from a computer: `adb install -r BandGo-x.y.z.apk`
 3. Follow the four setup steps: permissions, band, band key, map service.
 
+Stuck on a step? See the [first-time setup guide with pictures](https://baohien1504.github.io/BandGo/huong-dan.html).
+
 The **band key** (auth key) is unique to your band. The app finds it in a Mi Fitness log file and includes an illustrated guide: toggle Bluetooth off and on, then in Mi Fitness go to Profile → About this app → tap the logo 10 times → OK. The file is in `Download/wearablelog`.
 
 > [!CAUTION]
