@@ -1,6 +1,6 @@
 name: Release
 
-# Đẩy tag v2.17.0, v2.18.0… thì build bản có chữ ký và tạo Release.
+# Có tag mới (v2.17.0, v2.18.0…), kể cả khi tạo Release trên web, thì build bản có chữ ký và gắn vào Release.
 on:
   push:
     tags: ["v*"]
@@ -65,4 +65,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh run download "$GITHUB_RUN_ID" -n release -D out
-          gh release create "$GITHUB_REF_NAME" out/* --title "BandGo ${GITHUB_REF_NAME#v}" --generate-notes
+          # Tạo Release trên web thì nó đã có sẵn: chỉ gắn file vào
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --title "BandGo ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" out/* --clobber
