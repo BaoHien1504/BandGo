@@ -1,0 +1,24 @@
+name: Báo lỗi / Bug report
+description: Có gì đó chạy không đúng / Something is not working
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Đừng dán khóa band (auth key), API Key hay log của Mi Fitness vào đây.** Nhật ký BandGo thì gửi được, để tắt "Kèm địa điểm".
+
+        **Never paste your band auth key, API keys or Mi Fitness logs here.** BandGo logs are fine with "Include places" turned off.
+  - type: input
+    id: version
+    attributes: { label: Phiên bản BandGo / BandGo version }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: "Điện thoại, Android, band và firmware / Phone, Android, band and firmware" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "Chuyện gì xảy ra, và bạn mong gì? / What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Nhật ký BandGo / BandGo log }

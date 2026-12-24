@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BandGo: chỉ đường trên Mi Band</title>
+<meta name="claude:search" content="Trang giới thiệu và tải BandGo, app Android mã nguồn mở đưa chỉ đường lên Xiaomi Smart Band 9 Pro. Có hình chiếc band đổi được màn hình, tính năng, các bước cài đặt, bảng band tương thích và câu hỏi thường gặp. Nền xanh ngọc, có tiếng Việt và tiếng Anh.">
+<meta name="description" content="App Android miễn phí, mã nguồn mở, đưa bản đồ và mũi tên rẽ lên Xiaomi Smart Band 9 Pro.">
+<meta name="theme-color" content="#0D5C55">
+<link rel="icon" href="web/logo.png">
+<style>
+@font-face{font-family:BVP;font-weight:400;font-display:swap;src:url(web/be-vietnam-pro-latin-400-normal.woff2)}
+@font-face{font-family:BVP;font-weight:600;font-display:swap;src:url(web/be-vietnam-pro-latin-600-normal.woff2)}
+@font-face{font-family:BVP;font-weight:800;font-display:swap;src:url(web/be-vietnam-pro-latin-800-normal.woff2)}
+@font-face{font-family:BVPv;font-weight:400;font-display:swap;src:url(web/be-vietnam-pro-vietnamese-400-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:BVPv;font-weight:600;font-display:swap;src:url(web/be-vietnam-pro-vietnamese-600-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:BVPv;font-weight:800;font-display:swap;src:url(web/be-vietnam-pro-vietnamese-800-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f10);--ink:light-dark(#10201e,#eef4f3);--dim:light-dark(#50615e,#a3b3b0);--line:light-dark(#d5dfdd,#25302f);--soft:light-dark(#e9f1ef,#131b1b);--acc:light-dark(#0b6e64,#4fd1c0);--teal:#0d5c55;--deep:#074640}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 BVPv,BVP,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(28px,4vw,42px)}
+a{color:var(--acc)}img{display:block;max-width:100%;height:auto}
+.w{max-width:1180px;margin:auto;padding-inline:20px}.s{padding-block:clamp(56px,8vw,104px)}
+:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--teal);color:#fff;overflow:hidden}
+.hero nav{display:flex;align-items:center;gap:22px;padding-block:14px;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:#fff;text-decoration:none;margin-right:auto}.logo img{width:36px;border-radius:10px}
+.hero nav a:not(.logo),#lang{color:#d6efeb;text-decoration:none;font:600 15px/44px BVPv,BVP,sans-serif}.hero nav a:hover,#lang:hover{color:#fff;text-decoration:underline}
+#lang{background:none;border:0;padding:0 4px;cursor:pointer;min-width:44px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font-size:clamp(38px,5.6vw,68px)}.lead{font-size:clamp(17px,1.6vw,20px);color:#d6efeb;margin-top:20px;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--teal);font-weight:800;text-decoration:none;border-radius:30px;padding:15px 28px;line-height:1.4}.btn:hover{background:#d6fff8}
+.meta{font-size:14px;color:#bfe3de;margin-top:16px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+.dev{position:relative;padding-block:84px 92px;width:clamp(210px,25vw,304px)}
+.dev::before{content:"";position:absolute;inset:-200px 11%;background:var(--deep)}
+.case{position:relative;background:#0a0c0e;border-radius:23%/17%;padding:5%;box-shadow:0 0 0 2px #6d777f,0 26px 50px #0006}
+.scr{position:relative;aspect-ratio:336/480;border-radius:18%/12.6%;overflow:hidden;background:#111}
+.scr img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}.scr img.on{opacity:1}
+.pick{display:grid;gap:2px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:14px;font-weight:600;line-height:1.35;color:#bfe3de}
+.pick button:hover{color:#fff}.pick button[aria-pressed=true]{background:var(--deep);color:#fff}.pick button:focus-visible{outline:3px solid #ffb020}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:0;padding-top:28px}.dev{padding-block:64px 60px;width:clamp(170px,48vw,240px)}.dev::before{inset:0 11% -40px}.stage{gap:14px;margin-top:20px}.hero nav a.hide{display:none}}
+</style>
+<header class="hero"><div class="w">
+<nav aria-label="Menu"><a class="logo" href="#"><img src="web/logo.png" alt="" width="36" height="36">BandGo</a>
+<a class="hide" href="#tinh-nang" data-en="Features">Tính năng</a><a class="hide" href="#cai-dat" data-en="Install">Cài đặt</a><a class="hide" href="#hoi-dap" data-en="Questions">Hỏi đáp</a><a href="https://github.com/BaoHien1504/BandGo">GitHub</a><button id="lang" type="button" aria-label="Switch to English">EN</button></nav>
+<div class="top"><div>
+<h1 data-en="Turn-by-turn directions on your wrist">Chỉ đường ngay trên cổ tay</h1>
+<p class="lead" data-en="BandGo puts the map, street names and turn arrows on your Xiaomi Smart Band 9 Pro. Your phone stays in your pocket, and Mi Fitness keeps working.">BandGo đưa bản đồ, tên đường và mũi tên rẽ lên Xiaomi Smart Band 9 Pro. Điện thoại cất trong túi, Mi Fitness vẫn dùng bình thường.</p>
+<div class="cta"><a class="btn dl" href="https://github.com/BaoHien1504/BandGo/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Download for Android">Tải cho Android</span></a></div>
+<p class="meta"><span class="ver">2.17.1 · 1,6 MB</span><span data-en=" · Android 8.0 or later · Free, open source"> · Android 8.0 trở lên · Miễn phí, mã nguồn mở</span></p>
+</div>
+<div class="stage"><div class="dev"><div class="case"><div class="scr" id="scr">
+<img class="on" src="web/map.webp" alt="Màn hình band: bản đồ tối, 300m nữa rẽ phải vào Lê Lợi"><img src="web/arrow.webp" alt="Màn hình band: mũi tên rẽ phải lớn, 200 m, Lê Lợi"><img src="web/diagram.webp" alt="Màn hình band: sơ đồ ngã tư, rẽ phải vào Lê Lợi"><img src="web/roundabout.webp" alt="Màn hình band: sơ đồ vòng xoay, ra ở lối 2 vào Lê Lai"><img src="web/five.webp" alt="Màn hình band: sơ đồ ngã nhiều nhánh, rẽ vào Lê Lai"></div></div></div>
+<div class="pick" id="pick" role="group" aria-label="Chọn màn hình band"><button type="button" aria-pressed="true" data-en="Map">Bản đồ</button><button type="button" aria-pressed="false" data-en="Big arrow">Mũi tên lớn</button><button type="button" aria-pressed="false" data-en="Junction diagram">Sơ đồ ngã rẽ</button><button type="button" aria-pressed="false" data-en="Roundabout">Vòng xoay</button><button type="button" aria-pressed="false" data-en="6-way junction">Ngã sáu</button></div></div>
+</div></div></header>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 32px;margin-top:44px}
+.feat div{grid-column:span 4;border-top:3px solid var(--acc);padding-top:16px}.feat h3{font-size:20px;line-height:1.3;font-weight:800}.feat p{color:var(--dim);margin-top:8px}
+@media(max-width:860px){.feat div{grid-column:span 6}}@media(max-width:560px){.feat{gap:28px}.feat div{grid-column:1/-1}}
+</style>
+<main>
+<section class="s" id="tinh-nang"><div class="w"><h2 data-en="One glance is enough">Liếc một cái là biết rẽ đâu</h2>
+<div class="feat">
+<div><h3 data-en="Vibrates before the turn">Rung trước khi rẽ</h3><p data-en="The faster you go, the earlier it tells you. You can also set a fixed distance.">Đi nhanh thì báo sớm, đi chậm thì báo muộn. Bạn cũng có thể tự đặt khoảng cách.</p></div>
+<div><h3 data-en="Built for motorbikes">Có đường cho xe máy</h3><p data-en="Pick motorbike or car. Add a Vietmap or Goong key for better motorbike routes in Vietnam.">Chọn xe máy hoặc ô tô. Thêm API Key Vietmap hoặc Goong để có đường xe máy tốt hơn.</p></div>
+<div><h3 data-en="Speed limits and cameras">Tốc độ và camera</h3><p data-en="Shows speed limit signs and roads with traffic cameras in Ho Chi Minh City. For reference only: always follow road signs.">Hiện biển giới hạn tốc độ và đường có camera phạt nguội ở TP.HCM. Chỉ để tham khảo, luôn theo biển báo trên đường.</p></div>
+<div><h3 data-en="Share from Google Maps">Chia sẻ từ Google Maps</h3><p data-en="Found a place in Google Maps? Share it to BandGo and go.">Tìm được chỗ trong Google Maps thì bấm chia sẻ sang BandGo là đi được.</p></div>
+<div><h3 data-en="Light by day, dark by night">Ngày sáng, đêm tối</h3><p data-en="The band screen switches to dark after sunset. You can lock it to either one.">Màn hình band tự chuyển sang nền tối khi mặt trời lặn, hoặc bạn chọn cố định một kiểu.</p></div>
+<div><h3 data-en="Try it at home">Thử trước ở nhà</h3><p data-en="Simulate the whole trip and watch the band change, without leaving your chair.">Chạy mô phỏng cả chuyến và xem band đổi màn hình ra sao, không cần ra đường.</p></div>
+</div></div></section>
+
+<style>
+.app{background:#0b0f10;color:#eef4f3}.phones{display:flex;gap:28px;margin-top:42px;padding:2px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.phones figure{margin:0;flex:1 0 min(300px,76vw);scroll-snap-align:center}.phones img{width:100%;border-radius:10%/4.7%;box-shadow:0 0 0 1px #2b3635}.phones figcaption{color:#a3b3b0;margin-top:14px;font-size:16px}
+</style>
+<section class="app s"><div class="w"><h2 data-en="On your phone, just as simple">Trên điện thoại cũng gọn</h2>
+<div class="phones" tabindex="0" aria-label="Ảnh màn hình app"><figure><img src="web/app-home.webp" width="585" height="1266" loading="lazy" alt="Trang chính của BandGo"><figcaption data-en="Search, or resume an unfinished trip">Tìm nơi đến, hoặc đi tiếp chuyến đang dở</figcaption></figure><figure><img src="web/app-nav.webp" width="585" height="1266" loading="lazy" alt="Màn hình đang dẫn đường"><figcaption data-en="Navigating, with the band screen mirrored">Đang dẫn đường, thấy luôn hình trên band</figcaption></figure><figure><img src="web/app-settings.webp" width="585" height="1266" loading="lazy" alt="Màn hình cài đặt"><figcaption data-en="Three groups of settings">Cài đặt chia ba nhóm dễ tìm</figcaption></figure></div>
+<p class="meta" style="color:#a3b3b0" data-en="Interface illustrations; the real app may differ slightly.">Hình minh họa giao diện, có thể khác đôi chút trên máy thật.</p></div></section>
+
+<style>
+.inst{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}.steps{margin:0;padding:0;list-style:none;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);padding-bottom:30px;position:relative}
+.steps li::before{content:counter(n);width:40px;height:40px;border-radius:20px;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:20px;bottom:-20px;width:6px;background:var(--teal)}
+.steps h3{font-size:20px;font-weight:800;line-height:40px}.steps p{color:var(--dim)}.steps code{white-space:nowrap;background:var(--soft);padding:2px 7px;border-radius:6px;font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
+.note{margin-top:22px;color:var(--dim)}.note b{color:var(--ink)}
+.t{width:100%;border-collapse:collapse;margin-top:32px}.t td,.t th{text-align:start;padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}.t th{font-weight:800;width:44%}.t .y{color:var(--acc);font-weight:600}
+@media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section class="s" id="cai-dat"><div class="w inst"><div><h2 data-en="Install in a few minutes">Cài trong vài phút</h2><p class="note" data-en="<b>Keep your band key private.</b> Never send it or a Mi Fitness log to anyone; the log also holds your health data."><b>Giữ kín khóa band.</b> Đừng gửi khóa hay file log Mi Fitness cho ai, vì trong log còn có dữ liệu sức khỏe của bạn.</p></div>
+<ol class="steps"><li><div><h3 data-en="Download and open the APK">Tải và mở file APK</h3><p data-en="If Play Protect blocks it, install from a computer: <code>adb install -r BandGo.apk</code>">Nếu Play Protect chặn, bạn cài từ máy tính: <code>adb install -r BandGo.apk</code></p></div></li><li><div><h3 data-en="Grant permissions, choose your band">Cấp quyền và chọn band</h3><p data-en="Your band must already be paired with Mi Fitness.">Band cần được ghép với Mi Fitness từ trước.</p></div></li><li><div><h3 data-en="Get the band key">Lấy khóa band</h3><p data-en="The app shows you how, step by step with pictures, then finds the key by itself.">App hướng dẫn từng bước có hình, rồi tự tìm khóa giúp bạn.</p></div></li><li><div><h3 data-en="Pick a place and go">Chọn nơi đến rồi đi</h3><p data-en="Works right away with free maps. API keys are optional.">Dùng được ngay với bản đồ miễn phí, không bắt buộc có API Key.</p></div></li></ol></div></section>
+
+<section class="s" style="background:var(--soft)"><div class="w inst"><div><h2 data-en="Which bands work?">Dùng được với band nào?</h2><p class="note" data-en="Tested on one band only, firmware 2.1.59. If you try another model, <a href='https://github.com/BaoHien1504/BandGo/issues/new/choose'>tell us how it went</a>.">Mới thử trên một chiếc band, firmware 2.1.59. Bạn thử trên đời khác thì <a href="https://github.com/BaoHien1504/BandGo/issues/new/choose">cho biết kết quả</a> nhé.</p></div>
+<table class="t" style="margin-top:0"><tbody><tr><th data-en="Band 9 Pro, global">Band 9 Pro quốc tế</th><td class="y" data-en="Tested, works">Đã thử, chạy được</td></tr><tr><th data-en="Band 9 Pro, China">Band 9 Pro Trung Quốc</th><td data-en="Untested, likely to work">Chưa thử, nhiều khả năng chạy</td></tr><tr><th>Band 10 Pro, 8 Pro</th><td data-en="Untested, same screen size">Chưa thử, cùng cỡ màn hình</td></tr><tr><th data-en="Band 7 Pro, and Band 8, 9, 10">Band 7 Pro và Band 8, 9, 10 thường</th><td data-en="Not supported">Không hỗ trợ</td></tr></tbody></table></div></section>
+
+<style>
+.qa{margin-top:28px;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 40px 18px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--acc)}details[open] summary::after{content:"–"}details p{padding:0 0 22px;color:var(--dim);max-width:44em}
+.end{background:var(--teal);color:#fff;text-align:center}.end .btn{margin-top:26px}
+footer{background:var(--deep);color:#d6efeb;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:28px}footer a{color:#fff}footer p{flex:1 1 100%}
+</style>
+<section class="s" id="hoi-dap"><div class="w"><h2 data-en="Questions">Hỏi đáp</h2><div class="qa">
+<details open><summary data-en="Is it really free?">Có thật sự miễn phí không?</summary><p data-en="Yes. No ads, no account, no locked features. Vietmap and Goong are optional services that may charge you directly.">Có. Không quảng cáo, không tài khoản, không khóa tính năng. Vietmap và Goong là dịch vụ tùy chọn, họ có thể thu phí riêng của bạn.</p></details>
+<details><summary data-en="Where does my location go?">Vị trí của tôi được gửi đi đâu?</summary><p data-en="BandGo has no server of its own. Your location goes only to the map services that find your route. <a href='https://github.com/BaoHien1504/BandGo/blob/main/PRIVACY.md#privacy'>Read the privacy page</a>.">BandGo không có máy chủ riêng. Vị trí chỉ gửi tới các dịch vụ bản đồ để tìm đường. <a href="https://github.com/BaoHien1504/BandGo/blob/main/PRIVACY.md">Xem trang quyền riêng tư</a>.</p></details>
+<details><summary data-en="Will Mi Fitness still sync?">Mi Fitness còn đồng bộ không?</summary><p data-en="Yes. BandGo connects for a few seconds, then lets go. Mi Fitness occasionally fails to reconnect; the app shows how to fix it.">Có. BandGo chỉ nối vài giây rồi ngắt. Thỉnh thoảng Mi Fitness không tự nối lại, trong app có hướng dẫn cách sửa.</p></details>
+<details><summary data-en="Does it change my watch face?">App có làm mất mặt đồng hồ của tôi không?</summary><p data-en="No. Directions are shown as a temporary watch face, and yours comes back when you arrive.">Không. Chỉ dẫn hiện dưới dạng một mặt đồng hồ tạm, đến nơi thì app trả lại mặt cũ của bạn.</p></details>
+</div></div></section>
+</main>
+<section class="end s"><div class="w"><h2 data-en="Ready to go?">Đi thôi!</h2><a class="btn dl" href="https://github.com/BaoHien1504/BandGo/releases/latest" data-en="Download BandGo">Tải BandGo</a><p class="meta ver">2.17.1 · 1,6 MB</p></div></section>
+<footer><div class="w"><a href="https://github.com/BaoHien1504/BandGo" data-en="Source code">Mã nguồn</a><a href="https://github.com/BaoHien1504/BandGo/blob/main/PRIVACY.md" data-en="Privacy">Quyền riêng tư</a><a href="https://github.com/BaoHien1504/BandGo/issues/new/choose" data-en="Report a bug">Báo lỗi</a><a href="https://github.com/BaoHien1504/BandGo/blob/main/LICENSE">AGPL-3.0</a>
+<p data-en="© 2026 BaoHien1504. A personal project, not affiliated with Xiaomi or Google. Map data © OpenStreetMap contributors. Don't operate the app while riding or driving.">© 2026 BaoHien1504. Dự án cá nhân, không thuộc Xiaomi hay Google. Dữ liệu bản đồ © OpenStreetMap contributors. Đừng thao tác app khi đang lái xe.</p></div></footer>
+<script>
+{
+  // Chọn màn hình trên band
+  const imgs = [...document.querySelectorAll('#scr img')], btns = [...document.querySelectorAll('#pick button')];
+  const show = n => { imgs.forEach((e, i) => { e.classList.toggle('on', i === n); e.ariaHidden = i !== n; }); btns.forEach((e, i) => e.setAttribute('aria-pressed', i === n)); };
+  btns.forEach((b, i) => b.addEventListener('click', () => show(i))); show(0);
+
+  // Tiếng Việt / English
+  const els = [...document.querySelectorAll('[data-en]')], vi = els.map(e => e.innerHTML), lang = document.getElementById('lang');
+  let en = false;
+  const set = v => { en = v; els.forEach((e, i) => e.innerHTML = v ? e.dataset.en : vi[i]); document.documentElement.lang = v ? 'en' : 'vi'; lang.textContent = v ? 'VI' : 'EN'; lang.ariaLabel = v ? 'Chuyển sang tiếng Việt' : 'Switch to English'; paint(); };
+  let rel = { v: '2.17.1', mb: 1.6 };
+  const paint = () => document.querySelectorAll('.ver').forEach(e => e.textContent = `${rel.v} · ${rel.mb.toFixed(1).replace('.', en ? '.' : ',')} MB`);
+  lang.addEventListener('click', () => { set(!en); try { localStorage.bandgoLang = en ? 'en' : 'vi'; } catch {} });
+  let saved; try { saved = localStorage.bandgoLang; } catch {}
+  set(saved ? saved === 'en' : !(navigator.languages || [navigator.language]).some(l => /^vi/i.test(l)) && location.hostname.endsWith('github.io'));
+
+  // Trỏ nút tải thẳng tới file APK mới nhất; không hỏi được GitHub thì vẫn mở trang Releases
+  fetch('https://api.github.com/repos/BaoHien1504/BandGo/releases/latest').then(r => r.ok ? r.json() : null).then(r => {
+    const a = r?.assets?.find(x => x.name.endsWith('.apk')); if (!a) return;
+    rel = { v: r.tag_name.replace(/^v/, ''), mb: a.size / 1048576 }; paint();
+    document.querySelectorAll('.dl').forEach(e => e.href = a.browser_download_url);
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

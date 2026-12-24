@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon BandGo (phương án J). Đường phố khu Hồ Con Rùa đồ theo OpenStreetMap (© OpenStreetMap contributors). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.84" android:scaleY="0.84" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M50,-4h8a9,9 0 0 1 9,9v98a9,9 0 0 1 -9,9h-8a9,9 0 0 1 -9,-9v-98a9,9 0 0 1 9,-9z"
+            android:fillColor="#0D5C55"/>
+        <path android:pathData="M43,22h22a12,12 0 0 1 12,12v40a12,12 0 0 1 -12,12h-22a12,12 0 0 1 -12,-12v-40a12,12 0 0 1 12,-12z"
+            android:fillColor="#05070B"
+            android:strokeColor="#8FBDB6"
+            android:strokeWidth="1.6"/>
+        <group>
+          <clip-path android:pathData="M43,26h22a8,8 0 0 1 8,8v38a8,8 0 0 1 -8,8h-22a8,8 0 0 1 -8,-8v-38a8,8 0 0 1 8,-8z"/>
+          <path android:pathData="M35,26h38v54h-38z"
+              android:fillColor="#F2EEE6"/>
+          <group>
+            <path android:pathData="M7.0 48.3L39.9 80.7M26.0 11.3L71.0 56.3M71.0 56.3L85.2 68.9M69.0 31.3L103.0 59.8"
+                android:strokeColor="#C9C1B2"
+                android:strokeWidth="2.4"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+            <path android:pathData="M7.0 48.3L39.9 80.7M26.0 11.3L71.0 56.3M71.0 56.3L85.2 68.9M69.0 31.3L103.0 59.8"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="1.4"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+            <path android:pathData="M9.0 95.5L43.0 59.3L69.0 30.8L78.0 21.3M48.0 80.6L71.0 56.3L103.0 23.3"
+                android:strokeColor="#C7A658"
+                android:strokeWidth="3"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+            <path android:pathData="M9.0 95.5L43.0 59.3L69.0 30.8L78.0 21.3M48.0 80.6L71.0 56.3L103.0 23.3"
+                android:strokeColor="#FBE3A0"
+                android:strokeWidth="2"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+            <path android:pathData="M13.0 30.8L74.5 81.3L103.0 108.3M47.0 113.2L74.5 81.3L103.0 47.8"
+                android:strokeColor="#C98A2E"
+                android:strokeWidth="3.6"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+            <path android:pathData="M13.0 30.8L74.5 81.3L103.0 108.3M47.0 113.2L74.5 81.3L103.0 47.8"
+                android:strokeColor="#F4BF66"
+                android:strokeWidth="2.6"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+            <path android:pathData="M38.0 64.6L43.0 59.3L60.8 68.6L71.0 56.3L77.0 49.9"
+                android:strokeColor="#2F6BFF"
+                android:strokeWidth="3.2"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"/>
+          </group>
+          <path android:pathData="M35.2,64.6a2.8,2.8 0 1 0 5.6,0a2.8,2.8 0 1 0 -5.6,0z"
+              android:fillColor="#1A5FE0"
+              android:strokeColor="#FFFFFF"
+              android:strokeWidth="1.3"/>
+          <path android:pathData="M35,26h38v19h-38z"
+              android:fillColor="#0F7F73"/>
+        </group>
+        <!-- Mũi tên + hai vạch: căn giữa ô xanh (35..73 × 26..45) -->
+        <group android:translateX="-3.15" android:translateY="0.25">
+        <path android:pathData="M47 41V36a3 3 0 0 1 3-3h7"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"/>
+        <path android:pathData="M54 29.5l3.5 3.5-3.5 3.5"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"/>
+        <path android:pathData="M61.5,31.5h6a1.5,1.5 0 0 1 1.5,1.5v0a1.5,1.5 0 0 1 -1.5,1.5h-6a1.5,1.5 0 0 1 -1.5,-1.5v-0a1.5,1.5 0 0 1 1.5,-1.5z"
+            android:fillColor="#D9FFFFFF"/>
+        <path android:pathData="M61.2,37h3.6a1.2,1.2 0 0 1 1.2,1.2v0a1.2,1.2 0 0 1 -1.2,1.2h-3.6a1.2,1.2 0 0 1 -1.2,-1.2v-0a1.2,1.2 0 0 1 1.2,-1.2z"
+            android:fillColor="#99FFFFFF"/>
+        </group>
+    </group>
+</vector>

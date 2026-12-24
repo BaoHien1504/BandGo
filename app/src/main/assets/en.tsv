@@ -1,0 +1,952 @@
+Tắt rồi bật lại Bluetooth	Turn Bluetooth off and on
+Chờ band báo đã kết nối, để file log có khóa.	Wait until the band is connected so the log contains the key.
+Vào Hồ sơ	Open Profile
+Trong Mi Fitness, mở tab Hồ sơ rồi chọn "Giới thiệu ứng dụng này".	In Mi Fitness, open the Profile tab and choose "About this app".
+Bấm vào logo 10 lần	Tap the logo 10 times
+Bấm liên tục cho tới khi hiện hộp thoại.	Keep tapping until a dialog appears.
+Bấm OK rồi quay lại đây	Tap OK, then come back here
+Bấm "Chọn file log", chọn file mới nhất trong thư mục wearablelog.	Tap "Choose log file" and pick the newest file in the wearablelog folder.
+Không mở được cài đặt Bluetooth	Couldn't open Bluetooth settings
+Trước	Back
+Sau	Next
+Thiết bị đã ghép	Paired devices
+Đã kết nối	Connected
+Giới thiệu ứng dụng này	About this app
+Hồ sơ	Profile
+Tập tin nhật ký được chuyển đến …/Download/wearablelog	Log files were moved to …/Download/wearablelog
+Hủy	Cancel
+Tắt → Bật	Off → On
+Bấm 10 lần	Tap 10 times
+Thử lại	Try again
+Theo máy	System
+Sáng	Light
+Tối	Dark
+Tự động	Auto
+Trang chính	Home
+Cài đặt	Settings
+Nhật ký	Log
+Cần quyền vị trí để dẫn đường	Location permission is needed to navigate
+Bluetooth đang tắt	Bluetooth is off
+Đang dựng màn hình…	Drawing the screen…
+Đang gửi… {}%	Sending… {0}%
+✓ Đã gửi trong {} giây · tự trả mặt cũ sau 15 giây	✓ Sent in {0} s · your watch face returns in 15 s
+Đang trả lại mặt đồng hồ…	Restoring your watch face…
+✓ Đã trả lại mặt đồng hồ cũ	✓ Your watch face is back
+Quyền	Permissions
+Thiếu quyền vị trí hoặc Bluetooth	Location or Bluetooth permission is missing
+Chưa chọn band	No band selected
+Band chưa kết nối được	Band not connected
+Khóa	Key
+Chưa có khóa band	No band key yet
+Đang dẫn đường	Navigating
+Đang kết nối…	Connecting…
+Chưa kết nối	Not connected
+Band đang tắt · Bật	Band is off · Turn on
+Band đang tắt	Band is off
+Xem cách sửa	How to fix
+Chạm để xem cách sửa	Tap to see how to fix it
+Vẫn tìm đường được, nhưng chỉ dẫn chưa lên band. Kiểm tra Bluetooth và để band gần điện thoại.	You can still find routes, but directions won't reach the band. Check Bluetooth and keep the band near the phone.
+Cần sửa để chỉ dẫn lên được band.	Fix this so directions can reach the band.
+Đang thử…	Trying…
+Sửa ngay	Fix now
+Giao diện sáng tối	Light or dark theme
+Bạn muốn đi đâu?	Where to?
+Đổi sang ô tô	Switch to car
+Đổi sang xe máy	Switch to motorbike
+Xe máy	Motorbike
+Ô tô	Car
+xe đạp	bicycle
+đi bộ	walking
+phương tiện công cộng	public transport
+Tiếp tục tới {}	Continue to {0}
+điểm đến	destination
+Bỏ chuyến này	Dismiss this trip
+Gần đây	Recent
+Xem tất cả	See all
+Xem thử màn hình band	Preview the band screen
+Màn hình mẫu trên band	Sample band screen
+Chạm để chọn band	Tap to choose a band
+Hiện chỉ dẫn lên band	Show directions on band
+Xem thử màn hình	Preview screen
+Đang chạy mô phỏng	Simulation running
+Chạy mô phỏng	Run simulation
+Bộ nhớ tạm không có liên kết Google Maps	No Google Maps link on the clipboard
+Quay lại	Back
+Tìm nơi đã đi	Search recent places
+Xóa chữ	Clear text
+Chưa có nơi nào.	No places yet.
+Không có nơi nào khớp.	No matching places.
+Bỏ {}	Remove {0}
+Để band gần điện thoại, tắt rồi bật lại Bluetooth	Keep the band near the phone, then turn Bluetooth off and on
+Mở Mi Fitness, chờ band kết nối lại rồi quay về đây bấm Thử lại	Open Mi Fitness, wait for the band to reconnect, then come back and tap Try again
+Nếu vừa ghép lại band hoặc đổi band: vào Cài đặt → Band để chọn lại band và lấy khóa mới	If you re-paired or changed the band: go to Settings → Band, choose it again and get a new key
+Vẫn tìm đường và dẫn đường trên điện thoại được khi band chưa kết nối.	You can still navigate on the phone while the band is disconnected.
+Đóng	Close
+{} (khu phố mẫu)	{0} (sample streets)
+Còn xa (khu phố mẫu)	Far away (sample streets)
+Màn hình đến nơi (số liệu mẫu)	Arrival screen (sample data)
+Còn 300m	300m left
+Còn xa	Far away
+Đến nơi	Arrived
+Các mũi tên	Arrows
+{}/{} · {} · chạm lại để xem tiếp	{0}/{1} · {2} · tap again for the next one
+Đang gửi…	Sending…
+Gửi thử lên band	Send a test to the band
+Đang dựng…	Drawing…
+Thứ Hai	Monday
+Thứ Ba	Tuesday
+Thứ Tư	Wednesday
+Thứ Năm	Thursday
+Thứ Sáu	Friday
+Thứ Bảy	Saturday
+Chủ Nhật	Sunday
+Thứ Hai, {}	Monday, {0}
+Thứ Ba, {}	Tuesday, {0}
+Thứ Tư, {}	Wednesday, {0}
+Thứ Năm, {}	Thursday, {0}
+Thứ Sáu, {}	Friday, {0}
+Thứ Bảy, {}	Saturday, {0}
+Chủ Nhật, {}	Sunday, {0}
+T2	Mon
+T3	Tue
+T4	Wed
+T5	Thu
+T6	Fri
+T7	Sat
+CN	Sun
+Trước đây	Earlier
+Nhật ký bản cũ, không lưu ngày	Older log without dates
+Hôm nay	Today
+Hôm qua	Yesterday
+Hôm nay, {}	Today, {0}
+Hôm qua, {}	Yesterday, {0}
+Khác	Other
+Chuyến tới {}	Trip to {0}
+Chuyến đi	Trip
+1 chuyến	1 trip
+{#} chuyến	{0} trips
+1 lỗi	1 error
+{#} lỗi	{0} errors
+Vietmap lỗi	Vietmap error
+Goong lỗi	Goong error
+Valhalla lỗi	Valhalla error
+Không có chuyến đi	No trips
+Lùi	Previous
+Chọn ngày	Choose dates
+Đang đọc…	Reading…
+Tới	Next
+3 ngày	3 days
+7 ngày	7 days
+30 ngày	30 days
+Tháng trước	Previous month
+Tháng sau	Next month
+Tháng 1, {}	January {0}
+Tháng 2, {}	February {0}
+Tháng 3, {}	March {0}
+Tháng 4, {}	April {0}
+Tháng 5, {}	May {0}
+Tháng 6, {}	June {0}
+Tháng 7, {}	July {0}
+Tháng 8, {}	August {0}
+Tháng 9, {}	September {0}
+Tháng 10, {}	October {0}
+Tháng 11, {}	November {0}
+Tháng 12, {}	December {0}
+Tháng {}, {}	{0}/{1}
+có nhật ký	has log
+có lỗi	has errors
+Xem {}	View {0}
+Chia sẻ nhật ký	Share log
+Gửi phần đang xem	Send what's shown
+Gửi tất cả các ngày	Send all days
+Chép 1.000 dòng mới nhất	Copy the latest 1,000 lines
+Xóa nhật ký	Delete log
+Tất cả	All
+Dẫn đường	Navigation
+Lỗi · {}	Errors · {0}
+Lỗi	Errors
+Không có mục nào.	Nothing here.
+Hôm nay chưa có gì.	Nothing today yet.
+Không có nhật ký trong khoảng này.	No log for these dates.
+Xóa nhật ký?	Delete log?
+Xóa phần đang xem ({}) hay xóa hết mọi ngày? Không lấy lại được.	Delete what's shown ({0}) or every day? This can't be undone.
+Xóa phần đang xem	Delete what's shown
+Xóa hết	Delete everything
+Đã chép nhật ký	Log copied
+Không chép được, hãy chọn Gửi phần đang xem	Couldn't copy. Choose Send what's shown instead
+Gửi nhật ký BandGo	Send BandGo log
+Không gửi được nhật ký: {}	Couldn't send the log: {0}
+Đang chờ GPS…	Waiting for GPS…
+Sau đó	Then
+Đến	Arrive
+giờ đến	arrival
+tới {}	to {0}
+Màn hình band	Band screen
+Trên band	On band
+cập nhật {} trước	updated {0} ago
+Cập nhật {} trước	Updated {0} ago
+Chưa gửi lên band	Not sent to band yet
+Đã đi {}	{0} done
+Còn {}	{0} left
+Các bước tiếp theo	Next steps
+Đến {}	Arrive at {0}
+nơi	destination
+Bản đồ	Map
+Dừng	Stop
+Đang đọc liên kết Google Maps…	Reading the Google Maps link…
+Điểm từ Google Maps	Point from Google Maps
+Tìm "{}" từ Google Maps (không giới hạn thành phố)	Searching "{0}" from Google Maps (any city)
+Không đọc được địa điểm trong nội dung chia sẻ	Couldn't read a place from what was shared
+Không đọc được liên kết: {}	Couldn't read the link: {0}
+Chưa lấy được vị trí hiện tại: bật Vị trí (GPS) rồi thử lại	Couldn't get your location. Turn on Location (GPS) and try again
+Lỗi không rõ	Unknown error
+Tìm điểm đến	Find a destination
+Xem trước lộ trình	Route preview
+Tên địa điểm, địa chỉ…	Place name or address…
+Xóa	Clear
+Chỉ tìm trong {}	Only in {0}
+Tìm mọi nơi	Search everywhere
+Chỉ {}	Only {0}
+Thành phố Hồ Chí Minh	Ho Chi Minh City
+Thành phố Hà Nội	Hanoi
+Thành phố Đà Nẵng	Da Nang
+Dán liên kết Google Maps	Paste Google Maps link
+Gõ tên địa điểm hoặc địa chỉ.	Type a place name or address.
+Tìm bằng {}.	Searching with {0}.
+Chưa có API Key Vietmap hay Goong nên tìm bằng dịch vụ Native / OpenStreetMap (ít địa điểm hơn).	No Vietmap or Goong API key, so the search uses Native / OpenStreetMap (fewer places).
+Đang tìm…	Searching…
+Không tìm thấy trong {}. Bấm "Tìm mọi nơi" ở trên nếu điểm đến ở tỉnh khác.	Nothing found in {0}. Tap "Search everywhere" above if the place is in another province.
+Không tìm thấy. Thử ghi rõ hơn (thêm phường, thành phố).	Nothing found. Try adding the ward or city.
+Bản đồ lộ trình	Route map
+Đang tìm đường…	Finding a route…
+Đang vẽ bản đồ…	Drawing the map…
+Nhanh nhất	Fastest
+Ngắn nhất	Shortest
+Tuyến {}	Route {0}
+Qua {}	Via {0}
+1 lần rẽ	1 turn
+{#} lần rẽ	{0} turns
+Đang dùng dịch vụ miễn phí, chất lượng thấp hơn.	Using the free service, which is less accurate.
+Nhập API Key Vietmap để có đường xe máy tốt hơn.	Add a Vietmap API key for better motorbike routes.
+Xem Nhật ký để biết vì sao.	See the Log to find out why.
+Đường của {}	Route by {0}
+dự phòng, theo đường ô tô	fallback, car roads
+chỉ có 1 tuyến	only 1 route
+Tuyến tìm lúc {}	Route found at {0}
+Tìm lại	Search again
+Điểm đến theo	Destination according to
+{} không tìm thấy điểm cùng tên gần đó	{0} found no matching place nearby
+Chưa có API Key Vietmap hay Goong để tìm điểm tương ứng	No Vietmap or Goong API key to find the matching place
+cách điểm Google {}	{0} from Google's point
+Mô phỏng tuyến này	Simulate this route
+Bắt đầu dẫn đường	Start navigation
+Mô phỏng	Simulate
+Chưa có tọa độ điểm đến	The destination has no coordinates yet
+Không mở được Google Maps	Couldn't open Google Maps
+Chỉ kết nối khi cần	Connects only when needed
+Chưa kết nối được	Couldn't connect
+pin {}	battery {0}
+Báo trước	Turn alerts
+Ảnh bản đồ trên band	Map image on band
+Dịch vụ bản đồ	Map service
+Tìm địa điểm, chỉ đường xe máy	Place search, motorbike routes
+Miễn phí	Free
+Dẫn đường Vietmap	Vietmap navigation
+Đường xe máy tốt hơn bản miễn phí	Better motorbike routes than the free one
+Đang bật	On
+Chưa bật	Off
+Dẫn đường Goong	Goong navigation
+Tìm địa điểm đầy đủ hơn	More complete place search
+Giao diện	Appearance
+Ngôn ngữ	Language
+Dùng cho app, màn hình band và nhật ký. Tên đường và địa điểm giữ nguyên tiếng Việt.	Used for the app, the band screen and the log. Street and place names stay in Vietnamese.
+Nâng cao	Advanced
+Bản đồ và icon: © OpenStreetMap contributors (openstreetmap.org/copyright)	Maps and icon: © OpenStreetMap contributors (openstreetmap.org/copyright)
+Thiết bị	Device
+Kiểm tra kết nối	Test connection
+Kết nối được	Connected
+Mi Fitness không đồng bộ?	Mi Fitness not syncing?
+Đổi band	Change band
+Khóa band	Band key
+Chưa có	None
+Mặt đồng hồ	Watch face
+Trả lại mặt đồng hồ cũ	Restore my watch face
+Xóa các mặt dẫn đường còn trên band	Removes navigation faces left on the band
+Gửi lên band	Send to band
+Ảnh nhẹ (256 màu)	Light images (256 colors)
+Gửi nhanh hơn. Tắt nếu band hiện ảnh lỗi	Sends faster. Turn off if images look wrong on the band
+Cập nhật khi còn xa	Far-away updates
+Đổi số km trên band, không rung	Changes the distance on the band, no vibration
+Cập nhật khi còn ~100m	Update at ~100m
+Khoảng cách trên band đúng hơn	More accurate distance on the band
+Luôn hiện bước tiếp theo	Always show the next step
+Đổi ngay khi qua một ngã rẽ, không đợi mốc báo	Changes right after each turn instead of waiting for the alert distance
+Quyền và hướng dẫn cài đặt	Permissions and setup guide
+Xem lại các bước lúc mới cài	See the first setup steps again
+Đang đọc file log…	Reading the log file…
+Không mở được file	Couldn't open the file
+Lỗi đọc file: {}	Error reading the file: {0}
+Không thấy khóa trong file này. Tắt rồi bật Bluetooth để band kết nối lại với Mi Fitness, sau đó lấy file log lần nữa.	No key in this file. Turn Bluetooth off and on so the band reconnects to Mi Fitness, then get the log file again.
+Không thấy khóa trong file này. Tắt rồi bật Bluetooth, chờ band kết nối lại với Mi Fitness, rồi lấy file log lần nữa.	No key in this file. Turn Bluetooth off and on, wait for the band to reconnect to Mi Fitness, then get the log file again.
+Đã tìm thấy khóa	Key found
+Đã tìm thấy khóa của {}	Found the key for {0}
+Có {} khóa, chọn khóa của band:	{0} keys found. Choose the one for your band:
+Chọn file log Mi Fitness	Choose Mi Fitness log file
+File .zip hoặc .log, app tự tìm khóa	.zip or .log file. The app finds the key for you
+Thiết bị không rõ tên	Unnamed device
+gặp 1 lần	seen once
+gặp {} lần	seen {0} times
+Xuất log: Mi Fitness → Hồ sơ → Giới thiệu ứng dụng này → bấm logo 10 lần → OK. File nằm trong Download/wearablelog. Nên tắt/bật Bluetooth trước để log có khóa.	To export the log: Mi Fitness → Profile → About this app → tap the logo 10 times → OK. The file is in Download/wearablelog. Turn Bluetooth off and on first so the log contains the key.
+Hoặc nhập tay (32 ký tự 0–9, a–f):	Or type it in (32 characters, 0–9 and a–f):
+Lưu	Save
+Bước {}/4	Step {0}/4
+Đã cấp	Granted
+tuỳ chọn	optional
+Chọn "Luôn cho phép"	Choose "Allow all the time"
+Cấp quyền cho app	Allow permissions
+BandGo cần vài quyền để dẫn đường và gửi chỉ dẫn lên band.	BandGo needs a few permissions to navigate and send directions to the band.
+Vị trí	Location
+Biết bạn đang ở đâu để dẫn đường	Knows where you are to navigate
+Kết nối và gửi màn hình lên band	Connects and sends screens to the band
+Vị trí khi chạy nền	Background location
+Vẫn dẫn đường khi tắt màn hình điện thoại	Keeps navigating when the phone screen is off
+nên có	recommended
+Hiện thông báo	Notifications
+Band rung khi sắp rẽ, có nút Dừng khi dẫn đường	Vibrates the band before a turn, with a Stop button while navigating
+Đọc thông báo	Read notifications
+Chỉ cần khi dẫn đường bằng Google Maps. Chạm để bật	Only needed when navigating with Google Maps. Tap to turn on
+Bật "BandGo" trong danh sách rồi quay lại	Turn on "BandGo" in the list, then come back
+Máy không mở được màn hình này	Your phone couldn't open this screen
+App mở lần lượt từng màn hình cấp quyền của Android, bạn chỉ cần bấm Cho phép. Với vị trí chạy nền, chọn "Luôn cho phép".	The app opens each Android permission screen in turn. Just tap Allow. For background location, choose "Allow all the time".
+Tiếp	Continue
+Cấp quyền còn thiếu	Allow missing permissions
+Để sau	Later
+Chọn band của bạn	Choose your band
+Các thiết bị đã ghép Bluetooth với điện thoại. Band phải đang ghép với Mi Fitness.	Devices paired with your phone over Bluetooth. The band must be paired with Mi Fitness.
+Cho phép Bluetooth	Allow Bluetooth
+Không thấy thiết bị nào. Mở Mi Fitness để band kết nối với điện thoại rồi quay lại.	No devices found. Open Mi Fitness so the band connects to the phone, then come back.
+Gợi ý · band Xiaomi	Suggested · Xiaomi band
+Không thấy band? Mở Mi Fitness để band kết nối với điện thoại rồi quay lại. Không cần gỡ Mi Fitness.	Can't see your band? Open Mi Fitness so it connects to the phone, then come back. No need to remove Mi Fitness.
+Mở Mi Fitness bằng tay	Open Mi Fitness yourself
+App không tự mở được Mi Fitness. Bạn làm theo các bước sau:	The app couldn't open Mi Fitness. Follow these steps:
+Tắt rồi bật lại Bluetooth, chờ band kết nối lại	Turn Bluetooth off and on, and wait for the band to reconnect
+Thoát ra màn hình chính, mở app Mi Fitness	Go to your home screen and open Mi Fitness
+Vào tab Hồ sơ → Giới thiệu ứng dụng này	Open the Profile tab → About this app
+Bấm vào logo Mi Fitness 10 lần cho tới khi hiện hộp thoại	Tap the Mi Fitness logo 10 times until a dialog appears
+Bấm OK, file log được lưu vào Download/wearablelog	Tap OK. The log file is saved to Download/wearablelog
+Quay lại BandGo, bấm "Chọn file log"	Come back to BandGo and tap "Choose log file"
+Nếu máy chưa cài Mi Fitness, cài từ Play Store rồi ghép band với app trước.	If Mi Fitness isn't installed, get it from the Play Store and pair the band with it first.
+Chọn file log	Choose log file
+Lấy khóa của band	Get your band's key
+Chỉ cần làm một lần. Vẫn dùng Mi Fitness bình thường.	You only do this once. Mi Fitness keeps working as usual.
+Đã có khóa {}	Key saved {0}
+Khóa chỉ lưu trong máy này. Đừng chia sẻ khóa ở nơi công khai.	The key is stored only on this phone. Don't share it publicly.
+Chọn file log khác	Choose another log file
+Mở cài đặt Bluetooth	Open Bluetooth settings
+Mở Mi Fitness	Open Mi Fitness
+Nhập khóa bằng tay	Enter the key by hand
+Chọn một hoặc cả hai để tìm địa điểm và đường xe máy tốt hơn. Không bắt buộc.	Choose one or both for better place search and motorbike routes. Optional.
+Đường dành riêng cho xe máy, có xét đường cấm theo giờ	Motorbike routes that respect time-based road bans
+Nhiều quán, toà nhà, địa chỉ. Khoảng 300–500đ mỗi chuyến	Many shops, buildings and addresses. About 300–500đ per trip
+Dùng Vietmap trước. Chỉ đường bị lỗi thì tự chuyển sang Goong.	Uses Vietmap first. If routing fails, switches to Goong.
+Dùng Goong trước. Chỉ đường bị lỗi thì tự chuyển sang Vietmap.	Uses Goong first. If routing fails, switches to Vietmap.
+Bỏ chọn sẽ xóa API Key đã lưu của dịch vụ đó.	Clearing the box deletes that service's saved API key.
+API Key chỉ lưu trong máy này. Đổi lại sau ở Cài đặt.	API keys are stored only on this phone. You can change them later in Settings.
+Dùng bản miễn phí	Use the free service
+Hoàn tất	Finish
+Bỏ qua, giữ nguyên như cũ	Skip and keep as is
+Bỏ qua, dùng bản miễn phí	Skip and use the free service
+Đã chọn	Selected
+Ưu tiên	Preferred
+Đặt ưu tiên	Set as preferred
+✓ API Key dùng được	✓ API key works
+Đang kiểm tra…	Checking…
+Kiểm tra	Test
+Cách lấy API Key	How to get an API key
+Chọn một điểm đến, app sẽ chạy giả lập dọc tuyến đường để bạn xem trước các chỗ rẽ. Không cần đi thật.	Choose a destination and the app will simulate driving the route so you can preview the turns without going anywhere.
+Chọn điểm đến	Choose a destination
+Đổi điểm đến	Change destination
+Đang vẽ…	Drawing…
+Màn hình đang hiện trên band	Screen now on the band
+Chưa nhận chỉ dẫn từ Google Maps	No directions from Google Maps yet
+Đang tự dẫn đường…	Navigating…
+Đã nhận chỉ dẫn, đang gửi lên band…	Got directions, sending to the band…
+Màn hình band sẽ hiện ở đây	The band screen will appear here
+Chưa có ảnh	No image yet
+Quanh mình	Around me
+Toàn tuyến	Full route
+Đang dẫn đường theo vị trí thật của bạn.	Navigating with your real location.
+Chạy mô phỏng tuyến này	Simulate this route
+Tốc độ giả lập	Simulated speed
+Gửi và rung như đi thật	Sends and vibrates like a real trip
+Chỉ xem trong app, band không rung	App only, the band won't vibrate
+Tạm dừng	Pause
+Chạy tiếp	Resume
+Bắt đầu	Start
+Mở Google Maps, chọn {} rồi bấm Bắt đầu dẫn đường. Vị trí giả lập đang chạy, chỉ còn thiếu bước này.	Open Google Maps, choose {0} and start navigation. The simulated location is running, and this is the only step left.
+Mở Google Maps	Open Google Maps
+App tự dẫn đường theo vị trí giả lập, không cần mở Google Maps.	The app navigates using the simulated location. No need to open Google Maps.
+Lộ trình này lấy từ Google Maps: sau khi bấm Bắt đầu, mở Google Maps và dẫn đường tới {}.	This route came from Google Maps. After tapping Start, open Google Maps and navigate to {0}.
+Bật vị trí mô phỏng	Turn on mock location
+Cài đặt → Thông tin điện thoại → bấm 7 lần vào "Số bản dựng" (hoặc "Phiên bản MIUI/HyperOS") để bật Tùy chọn nhà phát triển	Settings → About phone → tap "Build number" (or "MIUI/HyperOS version") 7 times to turn on Developer options
+Vào Tùy chọn nhà phát triển → "Chọn ứng dụng vị trí mô phỏng"	Open Developer options → "Select mock location app"
+Chọn BandGo, quay lại đây bấm Bắt đầu	Choose BandGo, then come back and tap Start
+Thử xong, bấm Dừng. Khi đang mô phỏng, các app khác (Grab, ngân hàng…) cũng nhận vị trí giả.	Tap Stop when you're done. While simulating, other apps (Grab, banking…) also get the fake location.
+Chưa bật Tùy chọn nhà phát triển	Developer options are off
+Mở Tùy chọn nhà phát triển	Open Developer options
+Không mở được trình duyệt	Couldn't open the browser
+✓ Đã tắt Dẫn đường Goong	✓ Goong navigation turned off
+✓ Đã lưu API Key Goong	✓ Goong API key saved
+Đường xe máy chuẩn hơn	More accurate motorbike routes
+Dữ liệu đường xe máy, hẻm và đường cấm ở Việt Nam	Motorbike roads, alleys and restricted roads in Vietnam
+Tìm địa điểm nhiều hơn	More places
+Quán, toà nhà, địa chỉ theo phường / tỉnh mới	Shops, buildings and addresses with the new wards / provinces
+Tốn rất ít	Costs very little
+Khoảng 300–500đ mỗi chuyến, trừ vào tài khoản Goong của bạn	About 300–500đ per trip, charged to your Goong account
+Dán API Key của bạn	Paste your API key
+Không bắt buộc. Tìm địa điểm và đường xe máy khi bạn chọn Goong, hoặc khi Vietmap không tìm được đường.	Optional. Used for places and motorbike routes when you choose Goong, or when Vietmap can't find a route.
+Cách lấy API Key Goong	How to get a Goong API key
+✓ Đã xóa API Key Vietmap	✓ Vietmap API key deleted
+✓ Đã lưu. Xe máy dùng {}	✓ Saved. Motorbike uses {0}
+Tìm địa điểm và đường dành riêng cho xe máy, có xét đường cấm theo giờ. Không bắt buộc. API Key chỉ lưu trong máy này.	Place search and motorbike routes that respect time-based road bans. Optional. The API key is stored only on this phone.
+Lấy API Key Vietmap	Get a Vietmap API key
+Xóa API Key	Delete API key
+Chưa có API Key nào nên app dùng Valhalla miễn phí, chất lượng thấp hơn. Nhập API Key Vietmap hoặc Goong để có thêm lựa chọn.	No API key yet, so the app uses the free Valhalla service, which is less accurate. Add a Vietmap or Goong API key for more choices.
+Dùng để tìm địa điểm và chỉ đường xe máy. Chỉ đường bị lỗi thì app chuyển sang dịch vụ còn lại, rồi tới Valhalla miễn phí. Tìm địa điểm bị lỗi thì dùng dịch vụ miễn phí.	Used for place search and motorbike routes. If routing fails, the app tries the other service, then free Valhalla. If place search fails, it uses the free service.
+Có chế độ xe máy riêng	Has a dedicated motorbike mode
+Trừ vào tài khoản Goong mỗi lần tìm	Each search is charged to your Goong account
+Nhập API Key Vietmap	Enter Vietmap API key
+App trên điện thoại	Phone app
+Luôn nền sáng, dễ đọc ngoài nắng.	Always light, easy to read in the sun.
+Luôn nền tối, đỡ chói khi trời tối.	Always dark, easier on the eyes at night.
+Ban ngày nền sáng để dễ đọc ngoài nắng, trời tối thì chuyển nền tối cho đỡ chói.	Light by day so it's easy to read in the sun, dark at night so it doesn't dazzle.
+Hôm nay mặt trời lặn lúc {}.	Sunset today is at {0}.
+Có hiệu lực từ lần gửi kế tiếp.	Takes effect from the next update.
+Theo tốc độ	By speed
+Báo trước ngã rẽ	Turn alerts
+Band rung khi còn cách ngã rẽ chừng này.	The band vibrates at this distance from the turn.
+Khoảng 24 giây trước ngã rẽ: 40km/h ≈ 250m. Đứng yên: {}m	About 24 seconds before the turn: 40km/h ≈ 250m. Standing still: {0}m
+Tắt	Off
+Mỗi {}	Every {0}
+Còn xa ngã rẽ thì cứ qua mỗi mốc, band đổi số km và bản đồ, không rung. Mốc nhỏ thì band tốn pin hơn.	While the turn is far away, the band updates the distance and map at each step, without vibrating. Smaller steps use more battery.
+Chỉ báo khi có bước mới và khi sắp rẽ	Only updates at a new step and before a turn
+Đang chọn	Selected
+Không thấy Mi Fitness trên máy	Mi Fitness isn't on this phone
+Ẩn gợi ý	Hide this tip
+Sau khi BandGo gửi chỉ dẫn lên band, Mi Fitness có thể vẫn báo đã kết nối nhưng không đồng bộ được. Khởi động lại Mi Fitness là được:	After BandGo sends directions, Mi Fitness may say it's connected but fail to sync. Restarting Mi Fitness fixes it:
+Bấm "Mở thông tin Mi Fitness" bên dưới, chọn Buộc dừng	Tap "Open Mi Fitness app info" below and choose Force stop
+Quay lại đây, bấm "Mở Mi Fitness"	Come back here and tap "Open Mi Fitness"
+Chờ band kết nối lại rồi kéo xuống để đồng bộ	Wait for the band to reconnect, then pull down to sync
+Đang dẫn đường: nên kết thúc chuyến đi rồi hãy làm.	You're navigating. Finish the trip before doing this.
+Vẫn chưa được thì tắt rồi bật lại Bluetooth, sau đó làm lại từ bước 1.	Still not working? Turn Bluetooth off and on, then start again from step 1.
+Mở thông tin Mi Fitness	Open Mi Fitness app info
+Không mở được Mi Fitness	Couldn't open Mi Fitness
+Tuyến này qua hầm Thủ Thiêm khoảng {}. Hầm cấm xe máy từ 23h đến 4h.	This route uses the Thu Thiem tunnel at about {0}. Motorbikes are banned there from 11 pm to 4 am.
+{#} giây	{0} sec
+{#} phút	{0} min
+{#} giờ	{0} hr
+{#} giờ {#} phút	{0} hr {1} min
+RẼ TRÁI	TURN LEFT
+RẼ PHẢI	TURN RIGHT
+CHẾCH TRÁI	SLIGHT LEFT
+CHẾCH PHẢI	SLIGHT RIGHT
+QUẸO GẮT TRÁI	SHARP LEFT
+QUẸO GẮT PHẢI	SHARP RIGHT
+QUAY ĐẦU	U-TURN
+VÒNG XOAY	ROUNDABOUT
+ĐI THẲNG	GO STRAIGHT
+ĐẾN NƠI	ARRIVED
+GIỮ BÊN TRÁI	KEEP LEFT
+GIỮ BÊN PHẢI	KEEP RIGHT
+NHẬP LÀN	MERGE
+LỐI RA TRÁI	LEFT EXIT
+LỐI RA PHẢI	RIGHT EXIT
+LÊN PHÀ	TAKE THE FERRY
+TIẾP TỤC	CONTINUE
+Đi tiếp	Continue
+{m} vào {}	{0} onto {1}
+{m} để tới {}	{0} to reach {1}
+về hướng {}	toward {0}
+Lối ra {}	Exit {0}
+khi ra hầm	after the tunnel
+Đã đến nơi	You've arrived
+quãng đường	distance
+thời gian	time
+Sắp trả mặt cũ	Face returns soon
+Đang bắt đầu dẫn đường…	Starting navigation…
+Vị trí (GPS) đang tắt	Location (GPS) is off
+Lệch lộ trình, đang tìm đường mới…	Off route, finding a new one…
+Đã tìm đường mới	New route found
+Không tìm được đường mới ({})	Couldn't find a new route ({0})
+Đã dừng dẫn đường	Navigation stopped
+Hết dẫn đường	Navigation ended
+Thông báo thường trực khi BandGo tự dẫn đường	Ongoing notification while BandGo navigates
+BandGo đang dẫn đường	BandGo is navigating
+Đã trả lại mặt đồng hồ cũ	Your watch face is back
+Nhắc chia sẻ chỉ đường	Share-directions reminder
+Nhắc chia sẻ chỉ đường từ Google Maps để bản đồ trên band chính xác hơn	Reminds you to share directions from Google Maps for a more accurate map on the band
+Chưa có lộ trình cho band	No route for the band yet
+Google Maps → Chia sẻ chỉ đường → BandGo để bản đồ chính xác hơn	Google Maps → Share directions → BandGo for a more accurate map
+Trong Google Maps bấm Chia sẻ chỉ đường rồi chọn BandGo. Không chia sẻ thì app vẫn chạy, tự đoán ngã rẽ theo tên đường.	In Google Maps, tap Share directions and choose BandGo. Without it the app still works and guesses turns from street names.
+Báo ngã rẽ	Turn alerts
+Nhắc ngã rẽ sắp tới, Mi Fitness chuyển lên band để rung	Upcoming turns, passed to the band by Mi Fitness so it vibrates
+Không thấy liên kết Google Maps trong nội dung chia sẻ	No Google Maps link in what was shared
+Liên kết không có điểm đến (hãy dùng Chia sẻ chỉ đường)	The link has no destination (use Share directions)
+Liên kết không có tọa độ điểm đến và không tra được địa chỉ	The link has no coordinates and the address couldn't be found
+Chưa lấy được vị trí hiện tại: bật Vị trí rồi chia sẻ lại	Couldn't get your location. Turn on Location and share again
+Chưa chọn BandGo làm ứng dụng vị trí mô phỏng	BandGo isn't set as the mock location app
+Không tạo được vị trí mô phỏng	Couldn't create a mock location
+Quá thời gian chờ band	The band took too long to respond
+Không lấy được vị trí: bật Vị trí (GPS) và cấp quyền vị trí cho app	Couldn't get your location. Turn on Location (GPS) and allow location for the app
+Không tải được bản đồ (mạng hoặc máy chủ bản đồ bận), xem tab Nhật ký	Couldn't load the map (network or map server busy). See the Log tab
+Đổi sang ô tô hoặc xe máy	Switch between car and motorbike
+© OpenStreetMap contributors	© OpenStreetMap contributors
+Tốc độ và camera	Speed and cameras
+App và band	App and band
+Giới hạn tốc độ	Speed limit
+Giới hạn {#}km/h	Speed limit {0} km/h
+Camera phạt nguội	Traffic camera
+Đường có camera phạt nguội	This road has traffic cameras
+Sắp tới camera phạt nguội	Traffic camera ahead
+Báo suốt khi đi trên đường có camera	Shown all the way along roads with cameras
+Đã dừng dẫn đường, không gửi nữa	Navigation stopped, not sent
+Theo loại xe của chuyến đi: xe máy hoặc ô tô	Matches the trip's vehicle: motorbike or car
+Tốc độ lấy từ OpenStreetMap, chỗ thiếu thì tính theo luật, mức trong khu đông dân cư.	Speed limits come from OpenStreetMap. Where one is missing, the legal limit for built-up areas is used.
+Bản đồ chỉ để tham khảo, xin luôn chú ý biển báo trên đường.	The map is for reference only. Always watch for the signs on the road.
+Camera báo theo nguồn sưu tầm.	Camera alerts are based on collected sources.
+Kiểu báo	Alert style
+Rung thử	Test vibration
+Đã gửi lệnh rung	Vibration command sent
+Chỉ rung	Vibrate only
+Band rung, không hiện thông báo	The band vibrates without a notification
+Band rung và hiện thông báo qua Mi Fitness	The band vibrates and shows a notification through Mi Fitness
+Tắt thì hiện HUD, gọn và dễ liếc nhìn	When off, shows a simple HUD that's easy to glance at
+Kiểu HUD	HUD style
+Mũi tên lớn	Big arrow
+Sơ đồ ngã rẽ	Junction diagram
+Màn hình band khi tắt ảnh bản đồ hoặc chưa tải được bản đồ. Kiểu Mũi tên lớn chuyển nền xanh khi sắp rẽ.	The band's screen when the map image is off or the map hasn't loaded. Big arrow turns teal when a turn is near.
+Chạm để chọn	Tap to choose
+Đang dùng	In use
+NGÃ 5	5-WAY JUNCTION
+NGÃ 6	6-WAY JUNCTION
+NGÃ 7	7-WAY JUNCTION
+Ngã {} nhánh (hình mẫu)	{0}-way junction (sample)
+Dùng chung cho app và band.	Used by both the app and the band.
+Bật	On
+Tốc độ	Speed
+Camera	Cameras
+Chạy lại	Run again
+Đã đến nơi, mô phỏng đã dừng.	Arrived, the simulation has stopped.
+Mở cài đặt quyền	Open permission settings
+Android không cho hỏi lại quyền đã từ chối. Mở cài đặt, vào mục Quyền rồi bật.	Android won't ask again for a denied permission. Open settings, go to Permissions and turn it on.
+Hoàn tác	Undo
+Đã bỏ chuyến này	Trip removed
+Đã bỏ {}	Removed {0}
+Xóa API Key Goong?	Delete the Goong API key?
+Muốn dùng lại Goong thì phải dán API Key lần nữa.	To use Goong again you'll need to paste the API key again.
+Xóa API Key Vietmap?	Delete the Vietmap API key?
+Muốn dùng lại Vietmap thì phải dán API Key lần nữa.	To use Vietmap again you'll need to paste the API key again.
+Dùng khi không có bản đồ	Used when there's no map
+Không tìm được: không có mạng, hoặc dịch vụ đang bận.	Couldn't search: no internet, or the service is busy.
+BandGo chưa có quyền Vị trí nên chưa biết bạn đang ở đâu	BandGo doesn't have location permission, so it can't tell where you are
+Bật Vị trí	Turn on location
+Chép nhật ký	Copy log
+Gửi nhật ký	Send log
+Gửi	Send
+Chép	Copy
+Kèm địa điểm	Include places
+Chỉ bật khi cần dò lỗi đường đi	Only turn on when tracking down a routing problem
+Tên nơi đến, tên đường và tọa độ được thay bằng •••. Nhật ký không có khóa band hay API Key.	Destinations, street names and coordinates are replaced with •••. The log never contains the band key or API keys.
+Đang mô phỏng	Simulating
+BandGo đang mô phỏng vị trí	BandGo is simulating your location
+Các app khác cũng nhận vị trí giả. Mở BandGo để dừng.	Other apps also get the fake location. Open BandGo to stop.
+Ứng dụng	App
+Sửa	Edit
+Nhập	Enter
+Chưa có band	No band yet
+Đang tắt	Off
+Pin {}	Battery {0}
+Sẵn sàng	Ready
+Điểm đến	Destination
+Chọn band	Choose band
+Xem màn hình band	View band screen
+đến nơi	arrival
+Xem thử	Preview
+Vẫn dẫn đường được trên điện thoại.	Navigation still works on your phone.
+Giới thiệu và quyền riêng tư	About and privacy
+Quyền riêng tư	Privacy
+Mã nguồn	Source code
+Phần mềm mã nguồn mở, giấy phép AGPL-3.0. Không thuộc Xiaomi hay Google.	Open-source software under AGPL-3.0. Not affiliated with Xiaomi or Google.
+BandGo không có máy chủ riêng, không quảng cáo, không theo dõi.	BandGo has no server of its own, no ads and no tracking.
+Khi tìm đường, vị trí và nơi đến được gửi tới dịch vụ bản đồ bạn chọn (Vietmap, Goong) hoặc các dịch vụ miễn phí dùng dữ liệu OpenStreetMap.	When finding a route, your location and destination are sent to the map service you chose (Vietmap, Goong) or to free services that use OpenStreetMap data.
+Khóa band, API Key, nơi gần đây và nhật ký chỉ lưu trong điện thoại này.	The band key, API keys, recent places and log are stored only on this phone.
+Nhật ký chỉ được gửi đi khi bạn tự bấm gửi.	The log leaves the phone only when you send it yourself.
+Giao thức band tham khảo Gadgetbridge (AGPL-3.0). Định dạng mặt đồng hồ theo vela-band-facekit (MIT). Dữ liệu bản đồ © OpenStreetMap contributors.	Band protocol based on Gadgetbridge (AGPL-3.0). Watchface format from vela-band-facekit (MIT). Map data © OpenStreetMap contributors.
+BandGo không có máy chủ riêng. Vị trí chỉ gửi tới dịch vụ bản đồ để tìm đường. Xem thêm	BandGo has no server of its own. Your location is only sent to map services to find routes. Learn more
+dữ liệu trả về quá lớn	response too large
+Tìm trên OpenStreetMap	Search OpenStreetMap
+▶ Chuyến tới {}	▶ Trip to {0}
+── Kiểm tra kết nối ──	── Test connection ──
+── Gửi thử mặt đồng hồ ──	── Send test watch face ──
+── Trả lại mặt đồng hồ cũ ──	── Restore watch face ──
+Hết 15 giây gửi thử, trả lại mặt đồng hồ cũ	15-second test over, restoring the watch face
+Đã xóa lộ trình	Route deleted
+Chọn tuyến để mô phỏng: {}	Route chosen for simulation: {0}
+Chọn tuyến để mô phỏng	Route chosen for simulation
+Không mở được liên kết: {}	Couldn't open the link: {0}
+Không mở được liên kết	Couldn't open the link
+Nhận từ Google Maps: {}	Received from Google Maps: {0}
+Nhận từ Google Maps	Received from Google Maps
+{} (có tọa độ)	{0} (with coordinates)
+{} (không có tọa độ, tìm bằng {})	{0} (no coordinates, searching with {1})
+Không đọc được liên kết chia sẻ: {}	Couldn't read the shared link: {0}
+Không đọc được liên kết chia sẻ	Couldn't read the shared link
+Không đọc được liên kết	Couldn't read the link
+Dùng lại tuyến vừa tìm, không gọi {}	Reused the last route, didn't call {0}
+Cảnh báo: tuyến {}/{} của {} qua hầm Thủ Thiêm khoảng {}, giờ cấm xe máy 23h–4h	Warning: route {0}/{1} from {2} uses the Thu Thiem tunnel at about {3}, motorbikes banned 11 pm–4 am
+Cảnh báo	Warning
+Tuyến {}/{} của {} qua hầm Thủ Thiêm khoảng {}, giờ cấm xe máy 23h–4h	Route {0}/{1} from {2} uses the Thu Thiem tunnel at about {3}, motorbikes banned 11 pm–4 am
+Có {} tuyến để chọn ({})	{0} routes to choose from ({1})
+Tìm đường lỗi: {}	Route search failed: {0}
+Tìm đường lỗi	Route search failed
+Tự dẫn đường tới {}	Navigating to {0}
+Dẫn đường bằng Google Maps, bản đồ band theo lộ trình {}	Navigating with Google Maps, band map follows the {0} route
+✓ Tìm thấy auth key trong log Mi Fitness ({})	✓ Found the auth key in the Mi Fitness log ({0})
+Tìm thấy auth key trong log Mi Fitness ({})	Found the auth key in the Mi Fitness log ({0})
+✓ Đã chọn auth key của {}	✓ Chose the auth key of {0}
+Đã chọn auth key của {}	Chose the auth key of {0}
+Dịch vụ bản đồ: dùng bản miễn phí	Map service: free service
+Dịch vụ bản đồ: {}	Map service: {0}
+Đã tắt Dẫn đường Goong	Goong navigation turned off
+Đã lưu API Key Goong	Goong API key saved
+Đã xóa khóa Vietmap	Vietmap key deleted
+Đã lưu API Key Vietmap	Vietmap API key saved
+Đã chọn {} để tìm địa điểm và chỉ đường xe máy	Chose {0} for place search and motorbike routes
+Chạy thử: đã dừng	Simulation: stopped
+Chạy thử: bắt đầu theo lộ trình {} ({}km), {}km/h	Simulation: started on the {0} route ({1}km), {2}km/h
+Chạy thử: đã tới cuối lộ trình	Simulation: reached the end of the route
+Chạy thử: {}	Simulation: {0}
+Chạy thử	Simulation
+Đã dừng	Stopped
+Bắt đầu theo lộ trình {} ({}km), {}km/h	Started on the {0} route ({1}km), {2}km/h
+Đã tới cuối lộ trình	Reached the end of the route
+Chạy thử lỗi: {}	Simulation error: {0}
+Chạy thử lỗi	Simulation error
+Giả lập: bỏ qua nguồn {} ({})	Simulation: skipped provider {0} ({1})
+Giả lập	Simulation
+Bỏ qua nguồn {} ({})	Skipped provider {0} ({1})
+Goong V2 trả về dữ liệu lạ, thử V1	Goong V2 returned unexpected data, trying V1
+Goong V2 lỗi ({}), thử V1	Goong V2 error ({0}), trying V1
+tìm đường	routing
+gợi ý địa điểm	place suggestions
+chi tiết địa điểm	place details
+đổi địa chỉ ra tọa độ	address lookup
+xác định thành phố	city lookup
+Goong chuyến này: {}	Goong this trip: {0}
+Goong ngoài chuyến đi: {}	Goong outside trips: {0}
+{} request, khoảng {}đ ({})	{0} requests, about {1}đ ({2})
+{} request: {}	{0} requests: {1}
+Chi phí Goong: {}	Goong cost: {0}
+Goong khi không đi: {}	Goong outside trips: {0}
+khoảng {}đ	about {0}đ
+Overpass (ô bản đồ lỗi: {})	Overpass (map tile error: {0})
+Ô bản đồ: {} | Overpass: {}	Map tile: {0} | Overpass: {1}
+không đọc được TileJSON: {}	couldn't read TileJSON: {0}
+Đã bật quyền đọc thông báo Google Maps	Google Maps notification access is on
+Tự dẫn đường: {}, {} bước	Navigation: {0}, {1} steps
+Tự dẫn đường: đổi sang {}	Navigation: switched to {0}
+Tự dẫn đường: chưa có lộ trình có bước rẽ	Navigation: no route with turns yet
+Chưa có lộ trình có bước rẽ	No route with turns yet
+Tự dẫn đường: chưa cấp quyền vị trí	Navigation: location permission missing
+Chưa cấp quyền vị trí	Location permission missing
+Tự dẫn đường: GPS đang tắt	Navigation: GPS is off
+GPS đang tắt	GPS is off
+Tự dẫn đường: không bật được GPS ({})	Navigation: couldn't turn on GPS ({0})
+Không bật được GPS ({})	Couldn't turn on GPS ({0})
+Tự dẫn đường: đã đến nơi	Navigation: arrived
+Tự dẫn đường: đã dừng	Navigation: stopped
+Tự dẫn đường: lệch lộ trình {}m, tính lại…	Navigation: {0}m off route, recalculating…
+{#} bước	{0} steps
+Đã tính lại lộ trình: {}	Route recalculated: {0}
+Không tính lại được lộ trình: {}	Couldn't recalculate the route: {0}
+Lệch lộ trình {}m, tính lại…	{0}m off route, recalculating…
+Lệch lộ trình {}m	{0}m off route
+Tính lại lộ trình: {}	Recalculating the route: {0}
+Tính lại lộ trình	Recalculating the route
+Đang tìm đường mới…	Finding a new route…
+Không tìm được đường mới	Couldn't find a new route
+Không tìm được đường mới: {}	Couldn't find a new route: {0}
+quá 30 giây	over 30 seconds
+{} tìm địa điểm lỗi: {}	{0} place search error: {1}
+{} tìm địa điểm lỗi	{0} place search error
+Tìm địa điểm ({}) lỗi: {}	Place search ({0}) error: {1}
+Tìm địa điểm ({}) lỗi	Place search ({0}) error
+Không tra được tỉnh/thành phố ({}): {}	Couldn't find the province/city ({0}): {1}
+Không tra được tỉnh/thành phố ({})	Couldn't find the province/city ({0})
+Thành phố hiện tại: {} (theo {}, tên cũ {})	Current city: {0} (from {1}, formerly {2})
+Thành phố hiện tại: {} (theo {})	Current city: {0} (from {1})
+Thành phố hiện tại	Current city
+{} (theo {}, tên cũ {})	{0} (from {1}, formerly {2})
+{} (theo {})	{0} (from {1})
+không có tọa độ	no coordinates
+không có chi tiết	no details
+không có kết quả	no results
+Tên đường: {} chỗ rẽ {} không ghi tên, lấy được từ bản đồ: {}	Street names: {0} turns without a name from {1}, found on the map: {2}
+{} chỗ rẽ {} không ghi tên, lấy được từ bản đồ: {}	{0} turns without a name from {1}, found on the map: {2}
+Tên đường	Street names
+không có	none
+{} (lỗi tải {})	{0} (load error {1})
+{} lỗi ({})	{0} error ({1})
+chưa có API Key Vietmap hay Goong	no Vietmap or Goong API key
+dịch vụ đã chọn	chosen service
+dịch vụ duy nhất có API Key	only service with an API key
+mặc định	default
+Tìm đường xe máy: {} ({})	Motorbike route: {0} ({1})
+Tìm đường xe máy	Motorbike route
+{} lỗi ({}), chuyển sang {}	{0} error ({1}), switching to {2}
+{}, chuyển sang {}	{0}, switching to {1}
+Valhalla miễn phí	free Valhalla
+Valhalla miễn phí ({})	free Valhalla ({0})
+Valhalla lỗi ({}), dùng OSRM (chế độ ô tô)	Valhalla error ({0}), using OSRM (car mode)
+{}, dùng OSRM (chế độ ô tô)	{0}, using OSRM (car mode)
+API Key sai hoặc chưa được phép (HTTP {})	Wrong or unauthorized API key (HTTP {0})
+hết hạn mức, API này chưa bật, hoặc dùng nhầm key bản đồ nền (HTTP 423)	quota used up, API not enabled, or a map-tile key used by mistake (HTTP 423)
+gọi quá nhiều, thử lại sau (HTTP 429)	too many requests, try again later (HTTP 429)
+không có lộ trình	no route
+hết hạn mức trong ngày	daily quota used up
+lộ trình rỗng	empty route
+nét đường không bắt đầu từ chỗ bạn đứng	the route doesn't start where you are
+lộ trình không có chỉ dẫn rẽ	the route has no turn instructions
+Hết dẫn đường quá 3 phút, đã xóa lộ trình	Navigation ended over 3 minutes ago, route deleted
+Tải sẵn bản đồ dọc lộ trình: {} ô	Preloaded maps along the route: {0} tiles
+Tải sẵn bản đồ dọc lộ trình: {} ô (mới tải {})	Preloaded maps along the route: {0} tiles ({1} new)
+Tải sẵn bản đồ dọc lộ trình: {} ô (mới tải {}), lỗi {}	Preloaded maps along the route: {0} tiles ({1} new), {2} failed
+Tải sẵn bản đồ dọc lộ trình: {} ô, lỗi {}	Preloaded maps along the route: {0} tiles, {1} failed
+Tải sẵn bản đồ dọc lộ trình lỗi: {}	Preloading maps along the route failed: {0}
+Đã nhận lộ trình: {}	Route received: {0}
+{} (dự phòng: OSRM chỉ có chế độ ô tô)	{0} (fallback: OSRM only has car mode)
+Không nhận được lộ trình: {}	Couldn't get the route: {0}
+Tra địa chỉ ({}) gần đúng: {}	Address lookup ({0}), approximate: {1}
+Tra địa chỉ ({}): {}	Address lookup ({0}): {1}
+{} không tra được địa chỉ: {}	{0} couldn't look up the address: {1}
+{} không tra được: {}	{0} couldn't look it up: {1}
+Dẫn đường: {} · {} · sau đó: {}	Navigation: {0} · {1} · then: {2}
+Maps: {} · {} · sau đó: {}	Maps: {0} · {1} · then: {2}
+Dẫn đường: {}	Navigation: {0}
+sau đó: {}	then: {0}
+Cùng ngã rẽ, Google Maps chỉ đổi cách ghi	Same turn, Google Maps only changed the wording
+Báo trước: mốc {}m theo tốc độ {}km/h	Turn alert: at {0}m for {1}km/h
+Báo trước theo tốc độ {}	Alert by speed {0}
+Báo trước theo tốc độ	Alert by speed
+Sắp vào hầm Thủ Thiêm: báo trước chỗ rẽ sau hầm	Entering the Thu Thiem tunnel: early alert for the turn after it
+Sắp vào hầm Thủ Thiêm	Entering the Thu Thiem tunnel
+báo trước chỗ rẽ sau hầm	early alert for the turn after the tunnel
+Báo sớm chỗ tách làn	Early alert for the lane split
+Báo sớm chỗ tách làn{}	Early alert for the lane split{0}
+Qua mốc {}, cập nhật band	Passed {0}, updating the band
+Qua mốc {}	Passed {0}
+Đã đến nơi, đã xóa lộ trình chuyến này	Arrived, deleted this trip's route
+Hết dẫn đường: giữ lộ trình 3 phút phòng khi Google Maps dẫn đường lại	Navigation ended: keeping the route for 3 minutes in case Google Maps resumes
+Chạy thử (không gửi lên band): hết dẫn đường	Simulation (not sent to band): navigation ended
+Chạy thử (không gửi lên band): {}	Simulation (not sent to band): {0}
+Chạy thử, không gửi lên band	Simulation, not sent to the band
+Hết chạy thử	Simulation ended
+Hết dẫn đường, đã trả lại mặt đồng hồ cũ	Navigation ended, watch face restored
+Hết dẫn đường nhưng chưa trả lại được mặt đồng hồ: {}	Navigation ended but the watch face couldn't be restored: {0}
+HUD (đã tắt ảnh bản đồ)	HUD (map image is off)
+bản đồ quanh mình (theo lộ trình {})	map around me ({0} route)
+bản đồ ngã rẽ (theo lộ trình {})	turn map ({0} route)
+bản đồ quanh mình (không bám được đường)	map around me (couldn't snap to a road)
+bản đồ quanh mình	map around me
+bản đồ vòng xoay	roundabout map
+bản đồ ngã rẽ (theo tên đường)	turn map (by street name)
+bản đồ ngã rẽ (theo hướng đi)	turn map (by heading)
+bản đồ ngã rẽ (không khớp được ngã giao)	turn map (junction not matched)
+Không tải được bản đồ: {}	Couldn't load the map: {0}
+Mặt đồng hồ {} KB, {}	Watch face {0} KB, {1}
+Lỗi: {}	Error: {0}
+Chưa chọn band hoặc chưa có auth key, bỏ qua	No band or auth key, skipped
+Chưa chọn band hoặc chưa có khóa band	No band selected or no band key
+Màn hình gần như không đổi ({}% điểm ảnh), bỏ qua lần gửi	Screen barely changed ({0}% of pixels), skipped
+Màn hình không đổi, không cần gửi lại	Screen unchanged, no need to resend
+Không dựng được mặt đồng hồ: {}	Couldn't build the watch face: {0}
+Có chỉ dẫn mới hơn, bỏ lần gửi này: đã đến nơi	Newer directions, dropped this one: arrived
+Có chỉ dẫn mới hơn, bỏ lần gửi lỗi này	Newer directions, dropped this failed send
+Gửi lỗi, thử lại sau {} giây (lần {}/3)…	Send failed, retrying in {0} s (attempt {1}/3)…
+Gửi lỗi, đang thử lại…	Send failed, retrying…
+Gửi lỗi, đã có chỉ dẫn mới hơn nên bỏ qua	Send failed, skipped because newer directions arrived
+Đã hiện lên band: {}	Shown on band: {0}
+Không gửi được lên band: {}	Couldn't send to the band: {0}
+Không gửi được lên band	Couldn't send to the band
+Đã hiện màn hình đến nơi: {}, {}	Arrival screen shown: {0}, {1}
+Không hiện được màn hình đến nơi: {}	Couldn't show the arrival screen: {0}
+Không hiện được màn hình đến nơi	Couldn't show the arrival screen
+band không trả lời	the band didn't reply
+Đã tải sẵn bản đồ cho ngã rẽ tới ({} đoạn đường, {})	Preloaded the map for the next turn ({0} road segments, {1})
+Tải sẵn bản đồ lỗi: {}	Preloading the map failed: {0}
+Không khớp được tên đường '{}' trên bản đồ và chưa có hướng đi	Couldn't match street '{0}' on the map and there's no heading yet
+Chỗ rẽ vào {} nằm trên lộ trình (cách {}m)	The turn onto {0} is on the route ({1}m away)
+Lộ trình không đi vào {}; quanh đó có: {}	The route doesn't go onto {0}; nearby: {1}
+không rõ tên	unnamed
+lộ trình không đi vào {}	the route doesn't go onto {0}
+đường Google chỉ	the street Google gives
+Vẫn khác Google Maps, tạm vẽ theo lộ trình hiện có	Still differs from Google Maps, drawing the current route for now
+Lộ trình rẽ {} {}° nhưng Google báo {}	The route turns {0} {1}° but Google says {2}
+phải	right
+trái	left
+hướng rẽ khác Google Maps	turn direction differs from Google Maps
+Vẽ hướng rẽ theo Google Maps	Drawing the turn as Google Maps says
+không có vị trí	no location
+không rõ sai số	unknown accuracy
+vị trí {} {}, {}s trước	location {0} {1}, {2}s ago
+Google Maps dẫn đường lại, dùng tiếp lộ trình {}	Google Maps resumed, still using the {0} route
+Chưa có lộ trình: đã nhắc chia sẻ chỉ đường	No route yet: reminded to share directions
+Chưa có lộ trình	No route yet
+Đã nhắc chia sẻ chỉ đường	Reminded to share directions
+Bật theo dõi GPS khi dẫn đường ({})	GPS tracking on while navigating ({0})
+Không bật được GPS: {}	Couldn't turn on GPS: {0}
+Không xin được vị trí mới: {}	Couldn't request a new location: {0}
+Vietmap không trả tọa độ	Vietmap returned no coordinates
+chỉ số	index
+chỉ số co giãn	scaled index
+mã lạ {} (góc {}°)	unknown code {0} (angle {1}°)
+mã {} nhưng góc {}°	code {0} but angle {1}°
+Vietmap: {} chỉ dẫn, mã rẽ {}; vị trí theo {}, khớp khúc cua {}/{}	Vietmap: {0} instructions, turn codes {1}; position by {2}, bends matched {3}/{4}
+Vietmap: {} chỉ dẫn, mã rẽ {}; vị trí theo {}, khớp khúc cua {}/{}; {} điểm, chỉ số cuối {}; nét {}m, tổng bước {}m; bước {}	Vietmap: {0} instructions, turn codes {1}; position by {2}, bends matched {3}/{4}; {5} points, last index {6}; line {7}m, steps total {8}m; steps {9}
+{}; chưa khớp: {}	{0}; unmatched: {1}
+Bắt đầu dẫn đường: {}	Navigation started: {0}
+Cập nhật band	Band update
+Đang gửi lên band…	Sending to the band…
+Đã gửi lên band trong {}	Sent to the band in {0}
+Đã gửi lên band	Sent to the band
+gửi trong {}	sent in {0}
+đã gửi	sent
+thử lại {} lần	{0} retries
+Bỏ một lần gửi	Dropped one send
+Bỏ qua, đã đến nơi	Skipped, already arrived
+Chưa rõ kết quả	Result unknown
+Sắp đến {}	Arriving at {0}
+Chưa trả lại được mặt đồng hồ cũ	Couldn't restore the watch face
+Đang trả lại…	Restoring…
+Đã gửi trong {}	Sent in {0}
+Đã trả lại	Restored
+Kết nối band	Band connection
+đã trả lại mặt đồng hồ cũ	watch face restored
+← Band có {} mặt đồng hồ, đang dùng: {}	← Band has {0} watch faces, using: {1}
+Band không trả danh sách mặt đồng hồ	The band didn't return its watch face list
+Mặt {} đã cài và đang hiện từ lần gửi trước	Face {0} is already installed and showing
+→ Xóa mặt cũ cùng mã {}	→ Deleting the old face with ID {0}
+← Đã chuyển sang mặt dẫn đường	← Switched to the navigation face
+Band không xác nhận chuyển mặt (có thể vẫn đã chuyển)	The band didn't confirm the switch (it may still have switched)
+Band ngắt kết nối sau khi chuyển mặt; mặt cũ sẽ được dọn ở lần gửi sau ({} ms)	The band disconnected after switching; the old face will be cleaned up next time ({0} ms)
+→ Xóa mặt dẫn đường cũ {}	→ Deleting old navigation face {0}
+✓ Gửi mặt dẫn đường xong ({} ms)	✓ Navigation face sent ({0} ms)
+→ Chuyển về mặt {}	→ Switching back to face {0}
+→ Xóa mặt dẫn đường {}	→ Deleting navigation face {0}
+Auth key phải gồm 32 ký tự 0-9, a-f	The auth key must be 32 characters, 0-9 and a-f
+Đang có một kết nối khác	Another connection is in progress
+✗ Lỗi: {}	✗ Error: {0}
+✗ {}	✗ {0}
+Máy không có Bluetooth	This phone has no Bluetooth
+Địa chỉ band không hợp lệ	Invalid band address
+Kết nối tới {} …	Connecting to {0} …
+Không mở được kết nối SPP. Band có thể chỉ cho một app kết nối cùng lúc.	Couldn't open the SPP connection. The band may only allow one app at a time.
+Kết nối bị ngắt: {}	Connection lost: {0}
+Band ngắt kết nối	The band disconnected
+Hết thời gian chờ band xác thực (trạng thái: {})	Timed out waiting for the band to authenticate (state: {0})
+Đã đóng kết nối ({} ms)	Connection closed ({0} ms)
+SPP không bảo mật	insecure SPP
+SPP bảo mật	secure SPP
+{}: không tạo được socket ({})	{0}: couldn't create a socket ({1})
+✓ Đã mở kết nối ({}, {} ms)	✓ Connection open ({0}, {1} ms)
+{} chưa được sau {} ms: {}	{0} failed after {1} ms: {2}
+Band không mở luồng gửi file	The band didn't open a file transfer
+Band trả lời luồng gửi file bất thường ({}/{})	Unexpected file transfer reply from the band ({0}/{1})
+← Band sẵn sàng nhận file, mỗi gói {} byte	← Band ready to receive, {0} bytes per packet
+Band không xác nhận gói {}/{}	The band didn't confirm packet {0}/{1}
+→ Đã gửi {} gói	→ Sent {0} packets
+Thiếu {}	Missing {0}
+File {} quá lớn	File {0} is too large
+Sai kích thước bảng	Wrong table size
+varint vượt quá dữ liệu	varint runs past the data
+varint quá dài	varint too long
+độ dài trường sai	wrong field length
+kiểu dây protobuf không hỗ trợ	unsupported protobuf wire type
+→ Xin cài mặt đồng hồ {} ({} KB)	→ Requesting install of watch face {0} ({1} KB)
+Band không trả lời yêu cầu cài mặt đồng hồ	The band didn't answer the install request
+Mặt đồng hồ {} đã có trên band	Watch face {0} is already on the band
+Band từ chối cài mặt đồng hồ (mã {})	The band refused the watch face (code {0})
+← Band đồng ý cài mặt đồng hồ	← Band accepted the watch face
+← Band báo cài mặt đồng hồ xong	← Band finished installing the watch face
+dữ liệu CCM quá ngắn	CCM data too short
+CCM: sai mã xác thực	CCM: wrong authentication tag
+→ Hỏi phiên bản giao thức	→ Asking for the protocol version
+Band không trả lời phiên bản, thử giao thức v1	The band didn't report a version, trying protocol v1
+Bỏ qua {} byte không nhận ra	Skipped {0} unrecognized bytes
+→ Đóng phiên	→ Closing the session
+chưa xác thực	not authenticated
+Gói v1 lỗi định dạng	Malformed v1 packet
+← Phiên bản giao thức: {}	← Protocol version: {0}
+→ Mở phiên SPP v2	→ Opening SPP v2 session
+Nhận gói mã hóa khi chưa có khóa	Got an encrypted packet before having a key
+Không giải mã được gói v1: {}	Couldn't decrypt the v1 packet: {0}
+Gói v2 sai checksum, bỏ qua	v2 packet with a wrong checksum, skipped
+← Band đã đóng phiên	← Band closed the session
+← Band mở phiên v2 (opcode {})	← Band opened a v2 session (opcode {0})
+Gói v2 loại {} chưa hỗ trợ	Unsupported v2 packet type {0}
+→ Bắt tay: gửi nonce (giao thức v{})	→ Handshake: sending nonce (protocol v{0})
+Không đọc được lệnh: {}	Couldn't read the command: {0}
+Band không gửi nonce	The band didn't send a nonce
+Sai khóa: HMAC của band không khớp. Kiểm tra lại auth key.	Wrong key: the band's HMAC doesn't match. Check the auth key.
+← Band chấp nhận nonce, khóa phiên đã tạo	← Band accepted the nonce, session key created
+→ Bắt tay bước 3	→ Handshake step 3
+Band từ chối xác thực (status={})	The band refused authentication (status={0})
+✓ Đã xác thực, kênh đã mã hóa	✓ Authenticated, channel encrypted
+Lệnh xác thực lạ: {}	Unknown auth command: {0}
+← Pin: {}	← Battery: {0}
+Tự dẫn đường: {}	Navigation: {0}
+Tự dẫn đường	Navigation
+{}, {#} bước	{0}, {1} steps
+{M} {}	{0} {1}
+Chỉ Dẫn ({})	Chỉ Dẫn ({0})
+{}/{} (chỉ số {}, chỉ số co giãn {})	{0}/{1} (index {2}, scaled index {3})
+tìm đường {#}	routing {0}
+gợi ý địa điểm {#}	place suggestions {0}
+chi tiết địa điểm {#}	place details {0}
+đổi địa chỉ ra tọa độ {#}	address lookup {0}
+xác định thành phố {#}	city lookup {0}
+Hồ Chí Minh	Ho Chi Minh City
+Hà Nội	Hanoi
+Đà Nẵng	Da Nang
+Bạn đã đến điểm đích	You have arrived
+Hướng về {}	Head toward {0}
+Đang đến {}	Arriving at {0}
+Đang bắt đầu chỉ đường…	Starting directions…
+{m} để vào {}	{0} onto {1}
+{m} để lên {}	{0} onto {1}
+{m} trên {}	{0} on {1}
+Vietmap ({})	Vietmap ({0})
+Goong ({})	Goong ({0})
+Biển tốc độ: {}% tuyến có biển, {}% tính theo luật	Speed signs: {0}% of the route has a sign, {1}% by law
+Biển tốc độ: thiếu dữ liệu một số đoạn ({})	Speed signs: some stretches have no data ({0})
+Camera phạt nguội trên tuyến: {}	Traffic cameras on the route: {0}
+Camera phạt nguội: {} · còn {}	Traffic camera: {0} · {1} left
+Đường có camera phạt nguội trên tuyến: {} ({})	Roads with traffic cameras on the route: {0} ({1})
+Vào đường có camera phạt nguội: {}	Entered a road with traffic cameras: {0}
+Sắp tới camera phạt nguội: {}	Traffic camera ahead: {0}
+Đã dừng dẫn đường, bỏ ảnh đang chờ gửi	Navigation stopped, dropped the pending screen
+Chưa trả được mặt đồng hồ ({}), thử lại sau {} giây	Couldn't restore the watch face ({0}), retrying in {1} seconds
+── Rung thử ──	── Test vibration ──
+Không gửi được lệnh rung, báo bằng thông báo	Couldn't send the vibration command, using a notification instead
+→ Bảo band rung ({}ms)	→ Telling the band to vibrate ({0}ms)
+→ Bảo band ngừng rung	→ Telling the band to stop vibrating
+Mất kết nối lúc band đang rung, nối lại để dừng (lần {}/3)	Lost connection while the band was vibrating, reconnecting to stop it (try {0}/3)
+Ngã rẽ tới có {} nhánh, vẽ theo hình thật	The next junction has {0} branches, drawing its real shape
+Không đọc được hình ngã rẽ, dùng hình mẫu: {}	Couldn't read the junction shape, using the sample drawing: {0}
+Đứng yên 20 giây, cập nhật band tại chỗ	Stopped for 20 seconds, updating the band here
+Chạy thử: đã trả vị trí về chỗ thật	Simulation: location is back to where you really are
+Chạy thử: đã tắt vị trí giả, chờ GPS thật	Simulation: mock location is off, waiting for real GPS
+Chạy thử: đã đến nơi, tự dừng	Simulation: arrived, stopped automatically
+Band gửi dữ liệu không đọc được: {}	The band sent unreadable data: {0}
+Không mở được khóa đã lưu, cần nhập lại: {}	Couldn't open a saved key, please enter it again: {0}
+Đã mã hóa khóa lưu trong máy: {}	Encrypted keys stored on the phone: {0}
