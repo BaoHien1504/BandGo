@@ -67,3 +67,10 @@ JDK 17 and Android SDK 35, then `./gradlew assembleRelease`. Local builds use th
 Copyright © 2026 BaoHien1504
 
 [AGPL-3.0-or-later](LICENSE), provided as is, without warranty. The band protocol is based on [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Name and logo
+
+The license covers the source code. It does not grant rights to the **BandGo** name or logo (AGPL-3.0 section 7(e)).
+
+- **Modified versions must use a different name and logo**, a different `applicationId`, and point the "Source code" link to your own repository.
+- You may still say "based on BandGo" and share the official APK unmodified.

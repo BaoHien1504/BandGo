@@ -79,4 +79,11 @@ Copyright © 2026 BaoHien1504
 
 [AGPL-3.0-or-later](LICENSE). Bạn được dùng, sửa và chia sẻ; bản sửa khi phát hành cũng phải mở mã nguồn theo giấy phép này. Phần mềm được cung cấp nguyên trạng, không bảo hành.
 
+### Tên và logo
+
+Giấy phép trên áp dụng cho mã nguồn, không cấp quyền dùng tên **BandGo** và logo (theo mục 7(e) của AGPL-3.0).
+
+- **Bản sửa đổi phải đổi tên và đổi logo**, đồng thời dùng mã ứng dụng (`applicationId`) khác và trỏ liên kết "Mã nguồn" tới kho của bạn.
+- Bạn vẫn được ghi "dựa trên BandGo" và chia sẻ lại nguyên bản file APK chính thức.
+
 Giao thức band dựa trên [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge). Dữ liệu bản đồ © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Danh sách đầy đủ ở [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
