@@ -51,11 +51,15 @@ object Updates {
     /** Đã tới lúc hỏi lại chưa? Lần trước lỗi thì chờ 1 giờ, xong thì chờ 1 ngày. Đồng hồ máy bị chỉnh lùi thì hỏi luôn. */
     fun due(now: Long, at: Long, ok: Boolean): Boolean = now < at || now - at >= if (ok) DAY else RETRY
 
+    /** Bản mới hơn bản đang dùng, theo lần hỏi gần nhất; kể cả khi đã ẩn hoặc tắt báo. */
+    fun saved(prefs: Prefs, current: String): NewVersion? =
+        try { prefs.updateJson.takeIf { it.isNotEmpty() }?.let { parse(it) } } catch (e: Exception) { null }?.takeIf { newer(it.version, current) }
+
     /** Bản cần báo lúc này, hoặc null: đang tắt, đã cài rồi, đã bấm ✕, hoặc vừa bấm "Để sau". */
     fun toShow(prefs: Prefs, current: String): NewVersion? {
         if (!prefs.updateOn) return null
-        val n = try { prefs.updateJson.takeIf { it.isNotEmpty() }?.let { parse(it) } } catch (e: Exception) { null } ?: return null
-        if (!newer(n.version, current) || prefs.updateHidden == n.version) return null
+        val n = saved(prefs, current) ?: return null
+        if (prefs.updateHidden == n.version) return null
         val wait = prefs.updateLater - System.currentTimeMillis()
         return n.takeUnless { wait in 1..DAY }
     }
@@ -66,20 +70,52 @@ object Updates {
     @Synchronized fun check(prefs: Prefs): Boolean {
         val now = System.currentTimeMillis()
         if (!prefs.updateOn || !due(now, prefs.updateAt, prefs.updateOk)) return false
-        prefs.updateOk = false; prefs.updateAt = now
+        return ask(prefs, "") == Answer.NEW
+    }
+
+    /** Kết quả một lần hỏi. PENDING: có bản mới nhưng trang phát hành chưa gắn xong file APK. */
+    enum class Answer { NEW, LATEST, PENDING, FAILED }
+
+    /** Hỏi GitHub ngay, không cần đủ một ngày (nút "Kiểm tra ngay"). Gọi ngoài luồng chính. */
+    @Synchronized fun ask(prefs: Prefs, current: String, fetch: () -> String? = ::latest): Answer {
+        prefs.updateOk = false; prefs.updateAt = System.currentTimeMillis()
         return try {
-            val c = java.net.URL(API).openConnection() as java.net.HttpURLConnection
-            c.connectTimeout = 8000; c.readTimeout = 10000
-            c.setRequestProperty("User-Agent", Net.AGENT)
-            c.setRequestProperty("Accept", "application/vnd.github+json")
-            val body = try {
-                if (c.responseCode != 200) return false
-                Net.read(c.inputStream, 512 * 1024).toString(Charsets.UTF_8)
-            } finally { c.disconnect() }
+            val body = fetch() ?: return Answer.FAILED
             // Vừa tạo bản phát hành, file APK chưa gắn xong: lát hỏi lại
-            if (parse(body) == null) return false
+            val n = parse(body)
+            if (n == null) {
+                val v = JSONObject(body).optString("tag_name").removePrefix("v")
+                if (!VERSION.matches(v)) return Answer.FAILED
+                if (newer(v, current)) return Answer.PENDING
+                prefs.updateOk = true
+                return Answer.LATEST
+            }
             prefs.updateJson = body; prefs.updateOk = true
-            true
-        } catch (e: Exception) { false } // Không có mạng thì thôi, không cần làm phiền người dùng
+            if (newer(n.version, current)) Answer.NEW else Answer.LATEST
+        } catch (e: Exception) { Answer.FAILED } // Không có mạng, GitHub không trả lời
+    }
+
+    private fun latest(): String? {
+        val c = java.net.URL(API).openConnection() as java.net.HttpURLConnection
+        c.connectTimeout = 8000; c.readTimeout = 10000
+        c.setRequestProperty("User-Agent", Net.AGENT)
+        c.setRequestProperty("Accept", "application/vnd.github+json")
+        return try {
+            if (c.responseCode != 200) null else Net.read(c.inputStream, 512 * 1024).toString(Charsets.UTF_8)
+        } finally { c.disconnect() }
+    }
+
+    /** "Lần cuối: hôm nay, 9:30". */
+    fun lastText(at: Long, ok: Boolean, now: Long = System.currentTimeMillis()): String {
+        if (at <= 0) return "Chưa kiểm tra lần nào"
+        if (!ok) return "Lần trước chưa hỏi được"
+        val zone = java.time.ZoneId.systemDefault()
+        val t = java.time.Instant.ofEpochMilli(at).atZone(zone)
+        val time = "%d:%02d".format(java.util.Locale.ROOT, t.hour, t.minute)
+        return when (java.time.temporal.ChronoUnit.DAYS.between(t.toLocalDate(), java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate())) {
+            0L -> "Lần cuối: hôm nay, $time"
+            1L -> "Lần cuối: hôm qua, $time"
+            else -> "Lần cuối: ${t.dayOfMonth}/${t.monthValue}, $time"
+        }
     }
 }

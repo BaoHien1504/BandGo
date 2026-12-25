@@ -244,7 +244,7 @@ private fun KeyRow(name: String, why: String, key: String, onClick: () -> Unit) 
 /** Bản mới có gì, và nút mở trình duyệt để tải. */
 @Composable
 internal fun MainActivity.UpdateSheet() {
-    val n = newVersion.value ?: return
+    val n = remember { Updates.saved(prefs, appVersion) } ?: return
     Text("BandGo ${n.version}", color = C.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     val mb = "%.1f".format(java.util.Locale.ROOT, n.mb).replace('.', ',')
     Text("Bạn đang dùng $appVersion · tải $mb MB", color = C.Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 3.dp, bottom = 10.dp))

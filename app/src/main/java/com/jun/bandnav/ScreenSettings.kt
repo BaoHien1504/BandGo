@@ -45,6 +45,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import com.jun.bandnav.ui.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jun.bandnav.band.KeyExtractor
@@ -136,6 +141,7 @@ internal fun MainActivity.MainSettings() {
         Divider(54.dp)
         var updates by remember { mutableStateOf(prefs.updateOn) }
         SwitchRow(Icons.Rounded.Download, "Báo khi có bản mới", "Hỏi GitHub mỗi ngày một lần", updates) { updates = it; prefs.updateOn = it; refreshUpdate() }
+        CheckNowRow()
         Divider(54.dp)
         SettingRow(Icons.Rounded.Tune, "Nâng cao") { settingsPage.intValue = 2 }
         Divider(54.dp)
@@ -147,6 +153,44 @@ internal fun MainActivity.MainSettings() {
         color = C.Dim, fontSize = 12.sp, lineHeight = 17.sp,
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp),
     )
+}
+
+/** Dưới công tắc "Báo khi có bản mới": kết quả lần hỏi gần nhất và nút hỏi ngay. Tắt công tắc vẫn bấm được. */
+@Composable
+private fun MainActivity.CheckNowRow() {
+    resumeTick.intValue
+    newVersion.value // lần tự hỏi lúc mở app vừa xong thì vẽ lại
+    var busy by remember { mutableStateOf(false) }
+    var answer by remember { mutableStateOf<Updates.Answer?>(null) }
+    val found = if (busy) null else Updates.saved(prefs, appVersion)
+    val (text, color) = when {
+        busy -> "Đang hỏi GitHub…" to C.Dim
+        answer == Updates.Answer.FAILED -> "Không kết nối được, thử lại nhé" to C.Red
+        answer == Updates.Answer.PENDING -> "Bản mới sắp tải được, thử lại sau vài phút" to C.Dim
+        found != null -> "Có bản ${found.version}" to C.Accent
+        answer == Updates.Answer.LATEST -> "Đã là bản mới nhất" to C.Green
+        else -> Updates.lastText(prefs.updateAt, prefs.updateOk) to C.Dim
+    }
+    val retry = answer == Updates.Answer.FAILED || answer == Updates.Answer.PENDING
+    val see = found != null && !retry
+    Row(Modifier.fillMaxWidth().padding(start = 54.dp, end = 14.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, color = color, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
+        Spacer(Modifier.width(12.dp))
+        Row(
+            Modifier.minimumInteractiveComponentSize().clip(RoundedCornerShape(18.dp)).background(C.Card2)
+                .clickable(enabled = !busy, role = Role.Button) {
+                    if (see) { sheet.value = Sheet.UPDATE; return@clickable }
+                    busy = true
+                    Thread {
+                        val a = Updates.ask(prefs, appVersion)
+                        runOnUiThread { busy = false; answer = a; newVersion.value = Updates.toShow(prefs, appVersion) }
+                    }.start()
+                }.padding(horizontal = 14.dp, vertical = 9.dp),
+        ) {
+            Text(if (busy) "Đang kiểm tra…" else if (see) "Xem" else if (retry) "Thử lại" else "Kiểm tra ngay",
+                color = if (busy) C.Dim else C.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        }
+    }
 }
 
 @Composable

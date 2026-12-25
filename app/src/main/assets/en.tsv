@@ -593,6 +593,16 @@ Mở trình duyệt để tải từ GitHub, rồi mở file để cài đè. C�
 Tải bản mới	Download
 Báo khi có bản mới	Tell me about new versions
 Hỏi GitHub mỗi ngày một lần	Asks GitHub once a day
+Đang hỏi GitHub…	Asking GitHub…
+Không kết nối được, thử lại nhé	Couldn't connect, please try again
+Bản mới sắp tải được, thử lại sau vài phút	A new version is almost ready, try again in a few minutes
+Đã là bản mới nhất	You have the latest version
+Kiểm tra ngay	Check now
+Chưa kiểm tra lần nào	Not checked yet
+Lần trước chưa hỏi được	Last check didn't go through
+Lần cuối: hôm nay, {}	Last checked: today, {0}
+Lần cuối: hôm qua, {}	Last checked: yesterday, {0}
+Lần cuối: {}/{}, {}	Last checked: {0}/{1}, {2}
 ▶ Chuyến tới {}	▶ Trip to {0}
 ── Kiểm tra kết nối ──	── Test connection ──
 ── Gửi thử mặt đồng hồ ──	── Send test watch face ──
