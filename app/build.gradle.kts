@@ -12,8 +12,8 @@ android {
         applicationId = "com.jun.bandnav"
         minSdk = 26
         targetSdk = 35
-        versionCode = 140
-        versionName = "2.20.3"
+        versionCode = 141
+        versionName = "2.21.0"
     }
 
     // Khóa ký cố định (lấy từ secret của GitHub khi build) để mọi bản đều cài đè được bằng adb install -r.

@@ -6,12 +6,11 @@ import org.json.JSONObject
 data class NewVersion(val version: String, val notes: List<String>, val mb: Double, val url: String)
 
 /**
- * Báo có bản mới: hỏi GitHub khi mở app, tối đa mỗi ngày một lần. App không tự tải hay tự cài,
+ * Báo có bản mới: hỏi GitHub ở lần đầu mở app mỗi ngày. App không tự tải hay tự cài,
  * chỉ mở trình duyệt tới file APK trên trang phát hành chính thức.
  */
 object Updates {
     private const val API = "https://api.github.com/repos/BaoHien1504/BandGo/releases/latest"
-    private const val DAY = 24 * 3600_000L
     private const val RETRY = 3600_000L
     private val VERSION = Regex("""\d{1,4}(\.\d{1,4}){1,3}""")
 
@@ -48,23 +47,20 @@ object Updates {
         return null
     }
 
-    /** Đã tới lúc hỏi lại chưa? Lần trước lỗi thì chờ 1 giờ, xong thì chờ 1 ngày. Đồng hồ máy bị chỉnh lùi thì hỏi luôn. */
-    fun due(now: Long, at: Long, ok: Boolean): Boolean = now < at || now - at >= if (ok) DAY else RETRY
+    /** Đã tới lúc hỏi lại chưa? Lần trước lỗi thì chờ 1 giờ, xong thì chờ sang ngày mới. Đồng hồ máy bị chỉnh lùi thì hỏi luôn. */
+    fun due(now: Long, at: Long, ok: Boolean): Boolean = now < at || if (ok) day(now) != day(at) else now - at >= RETRY
+
+    private fun day(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
 
     /** Bản mới hơn bản đang dùng, theo lần hỏi gần nhất; kể cả khi đã ẩn hoặc tắt báo. */
     fun saved(prefs: Prefs, current: String): NewVersion? =
         try { prefs.updateJson.takeIf { it.isNotEmpty() }?.let { parse(it) } } catch (e: Exception) { null }?.takeIf { newer(it.version, current) }
 
-    /** Bản cần báo lúc này, hoặc null: đang tắt, đã cài rồi, đã bấm ✕, hoặc vừa bấm "Để sau". */
+    /** Bản cần báo lúc này, hoặc null: đang tắt, đã cài rồi, hoặc đã bấm ✕. */
     fun toShow(prefs: Prefs, current: String): NewVersion? {
         if (!prefs.updateOn) return null
-        val n = saved(prefs, current) ?: return null
-        if (prefs.updateHidden == n.version) return null
-        val wait = prefs.updateLater - System.currentTimeMillis()
-        return n.takeUnless { wait in 1..DAY }
+        return saved(prefs, current)?.takeUnless { prefs.updateHidden == it.version }
     }
-
-    fun later(prefs: Prefs) { prefs.updateLater = System.currentTimeMillis() + DAY }
 
     /** Gọi ngoài luồng chính. @return true nếu vừa hỏi xong. */
     @Synchronized fun check(prefs: Prefs): Boolean {

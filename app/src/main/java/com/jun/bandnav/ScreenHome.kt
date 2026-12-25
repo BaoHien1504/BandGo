@@ -268,11 +268,21 @@ internal fun MainActivity.IdleSection(battery: Int?, enabled: Boolean, onEnabled
         VehicleToggle(vehicle, Modifier.padding(start = 8.dp)) { vehicle = it; prefs.vehicle = it }
     }
 
+    // Bản mới tự hiện bảng đúng một lần. Phần này chỉ có ở Trang chính lúc không dẫn đường, không tìm, không mô phỏng;
+    // đang mở bảng khác thì thôi, lần sau về Trang chính mới hiện.
+    val fresh = newVersion.value?.version
+    LaunchedEffect(fresh, resumeTick.intValue) {
+        if (fresh == null || prefs.updateShown == fresh) return@LaunchedEffect
+        kotlinx.coroutines.delay(700)
+        if (sheet.value != null || pendingShare.value != null || TurnEngine.navigating || SelfNav.active || Sim.state != Sim.State.IDLE) return@LaunchedEffect
+        prefs.updateShown = fresh
+        openUpdate(false)
+    }
     // Có bản mới: một dòng gọn, bấm để xem có gì
     newVersion.value?.let { n ->
         Row(
             Modifier.padding(top = 10.dp).fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(18.dp)).background(C.Accent.copy(alpha = 0.14f))
-                .clickable { sheet.value = Sheet.UPDATE }.padding(start = 16.dp, end = 4.dp),
+                .clickable { openUpdate(true) }.padding(start = 16.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Rounded.Download, null, tint = C.Accent, modifier = Modifier.size(21.dp))

@@ -179,7 +179,7 @@ private fun MainActivity.CheckNowRow() {
         Row(
             Modifier.minimumInteractiveComponentSize().clip(RoundedCornerShape(18.dp)).background(C.Card2)
                 .clickable(enabled = !busy, role = Role.Button) {
-                    if (see) { sheet.value = Sheet.UPDATE; return@clickable }
+                    if (see) { openUpdate(true); return@clickable }
                     busy = true
                     Thread {
                         val a = Updates.ask(prefs, appVersion)

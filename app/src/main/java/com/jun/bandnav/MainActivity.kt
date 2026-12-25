@@ -104,6 +104,10 @@ class MainActivity : ComponentActivity() {
         Thread { if (Updates.check(prefs)) runOnUiThread { newVersion.value = Updates.toShow(prefs, appVersion) } }.start()
     }
 
+    /** Bảng bản mới: mở sẵn nội dung (bấm "Xem"), hay thu gọn (tự hiện). */
+    internal var updateFull = true
+    internal fun openUpdate(full: Boolean) { updateFull = full; sheet.value = Sheet.UPDATE }
+
     /** Trang chính đang hiện phần chỉ hướng tràn lên thanh trạng thái (đang dẫn đường). */
     internal val tealTop = mutableStateOf(false)
     /** Trang chính đang mở màn "Gần đây" (xem tất cả). */

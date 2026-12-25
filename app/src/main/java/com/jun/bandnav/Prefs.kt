@@ -223,13 +223,13 @@ class Prefs(ctx: Context) {
         get() = sp.getString("updateJson", "").orEmpty()
         set(v) = sp.edit().putString("updateJson", v).apply()
 
-    /** Bản đã bấm ✕, không báo nữa; và lúc được nhắc lại sau khi bấm "Để sau". */
+    /** Bản đã bấm ✕, không báo nữa; và bản đã tự hiện bảng một lần. */
     var updateHidden: String
         get() = sp.getString("updateHidden", "").orEmpty()
         set(v) = sp.edit().putString("updateHidden", v).apply()
-    var updateLater: Long
-        get() = sp.getLong("updateLater", 0L)
-        set(v) = sp.edit().putLong("updateLater", v).apply()
+    var updateShown: String
+        get() = sp.getString("updateShown", "").orEmpty()
+        set(v) = sp.edit().remove("updateLater").putString("updateShown", v).apply()
 
     /** Báo trước bao nhiêu mét. */
     var alertMeters: Int

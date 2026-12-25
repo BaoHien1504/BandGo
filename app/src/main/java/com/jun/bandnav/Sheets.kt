@@ -249,16 +249,30 @@ private fun KeyRow(name: String, why: String, key: String, onClick: () -> Unit) 
 @Composable
 internal fun MainActivity.UpdateSheet() {
     val n = remember { Updates.saved(prefs, appVersion) } ?: return
-    Text("BandGo ${n.version}", color = C.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    var full by remember { mutableStateOf(updateFull) }
     val mb = "%.1f".format(java.util.Locale.ROOT, n.mb).replace('.', ',')
-    Text("Bạn đang dùng $appVersion · tải $mb MB", color = C.Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 3.dp, bottom = 10.dp))
-    for (line in n.notes) Row(Modifier.padding(vertical = 4.dp)) {
-        Text("•", color = C.Accent, fontSize = 15.sp, modifier = Modifier.width(16.dp))
-        Text(line, color = C.Text, fontSize = 15.sp, lineHeight = 21.sp)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        AppLogo(46.dp)
+        Column(Modifier.weight(1f).padding(start = 14.dp)) {
+            Text("Có bản BandGo ${n.version}", color = C.Text, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
+            Text(if (full) "Bạn đang dùng $appVersion · tải $mb MB" else "$mb MB · cài đè, giữ cài đặt", color = C.Dim, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 2.dp))
+        }
+        if (!full) Box(
+            Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable { full = true }.padding(start = 10.dp, end = 4.dp),
+            contentAlignment = Alignment.Center,
+        ) { Text("Có gì mới", color = C.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
     }
-    Text("Mở trình duyệt để tải từ GitHub, rồi mở file để cài đè. Cài đặt và khóa vẫn giữ nguyên.", color = C.Dim, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 10.dp, bottom = 16.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        SheetButton("Để sau", C.Card2, true, Modifier.weight(1f)) { sheet.value = null; Updates.later(prefs); newVersion.value = null }
+    androidx.compose.animation.AnimatedVisibility(full) {
+        Column(Modifier.padding(top = 12.dp)) {
+            for (line in n.notes) Row(Modifier.padding(vertical = 4.dp)) {
+                Text("•", color = C.Accent, fontSize = 15.sp, modifier = Modifier.width(16.dp))
+                Text(line, color = C.Text, fontSize = 15.sp, lineHeight = 21.sp)
+            }
+            Text("Mở trình duyệt để tải từ GitHub, rồi mở file để cài đè. Cài đặt và khóa vẫn giữ nguyên.", color = C.Dim, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 10.dp))
+        }
+    }
+    Row(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        SheetButton("Để sau", C.Card2, true, Modifier.weight(1f)) { sheet.value = null }
         SheetButton("Tải bản mới", C.Fill, true, Modifier.weight(1f)) { sheet.value = null; openWeb(n.url) }
     }
 }
