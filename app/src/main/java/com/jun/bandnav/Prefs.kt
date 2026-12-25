@@ -86,6 +86,20 @@ class Prefs(ctx: Context) {
         get() = sp.getInt("farStep", if (sp.getBoolean("kmUpdates", true)) 500 else 0)
         set(v) = sp.edit().putInt("farStep", v).apply()
 
+    /** Tần suất cập nhật (xem [UpdateRate]). Chưa chọn thì suy từ hai mục của bản cũ: [farStep] và [updateNear]. */
+    var updateMode: Int
+        get() = sp.getInt("updateMode", UpdateRate.fromOld(farStep, updateNear)).coerceIn(0, 3)
+        set(v) {
+            // Lần đầu mở "Tự chọn": bắt đầu từ mức quen thuộc, không lấy số của bản cũ
+            val fresh = v == UpdateRate.CUSTOM && updateMode != v && !sp.contains("nearStep")
+            sp.edit().putInt("updateMode", v).apply { if (fresh) { putInt("farStep", 500); putInt("nearStep", 100) } }.apply()
+        }
+    /** Mức "Tự chọn": từ 500 m trở vào, qua mỗi mốc này (m) thì cập nhật; 0 = tắt. */
+    var nearStep: Int
+        get() = sp.getInt("nearStep", if (updateNear) UpdateRate.ONLY_100 else 0)
+        set(v) = sp.edit().putInt("nearStep", v).apply()
+    val updatePlan: UpdateRate.Plan get() = UpdateRate.plan(updateMode, farStep, nearStep)
+
     /** Ảnh band dạng PNG bảng màu 256 màu (nhẹ hơn ~3 lần). */
     var compactImage: Boolean
         get() = sp.getBoolean("compactImage", true)

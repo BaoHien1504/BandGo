@@ -150,13 +150,22 @@ object HudFace {
         val bg = bg(col)
         c.drawColor(bg)
         val road = if (col.night) 0xFF24303B.toInt() else 0xFFD5D3CC.toInt()
-        // Có dải "Sau đó" ghi tên đường ở dưới: nhích vòng xoay lên cho khỏi bị che chân
+        // Có dải "Sau đó" ghi tên đường ở dưới: vùng vẽ ngắn lại, nhích cả hình lên cho chỗ rẽ nằm giữa phần còn thấy
         val row = g.thenManeuver != null && !g.thenStreet.isNullOrBlank()
-        val up = if (!row) 0f else if (shape != null) (if (signs != null) 12f else 0f) else if (g.maneuver == Maneuver.ROUNDABOUT) 24f else 0f
         // Mũi tên ra bên phải ở vòng xoay hoặc ngã 5 trở lên sẽ chạm biển báo ở góc phải: đưa biển sang trái, dời hình sang phải
         val out = shape?.turnDeg ?: if (g.maneuver == Maneuver.ROUNDABOUT) ringExit(NavFace.exitNo(g), exitDeg) else null
-        val flipSigns = signs != null && out != null && out > 20 && out < 125
-        c.save(); c.translate(if (flipSigns && shape == null) 40f else 0f, -up)
+        val ringSigns = signs != null && out != null && out > 20 && out < 125
+        // Rẽ phải mà hình đã nhích lên thì mũi tên ngang tầm biển báo: cũng đưa biển sang trái
+        val flipSigns = ringSigns || (signs != null && row && shape == null && g.maneuver in setOf(Maneuver.RIGHT, Maneuver.SLIGHT_RIGHT, Maneuver.SHARP_RIGHT))
+        val up = if (!row) 0f else if (shape != null) lift(if (signs != null) 300f else 286f, shape.turnDeg) else when (g.maneuver) {
+            Maneuver.LEFT, Maneuver.RIGHT -> 42f
+            Maneuver.SLIGHT_LEFT, Maneuver.SLIGHT_RIGHT -> 36f
+            Maneuver.ROUNDABOUT -> lift(308f, out ?: 0.0)
+            Maneuver.ARRIVE -> 8f
+            Maneuver.SHARP_LEFT, Maneuver.SHARP_RIGHT, Maneuver.UTURN -> 14f
+            else -> 8f // Mũi tên dài gần hết khung, nhích nhiều sẽ chạm phần số mét
+        }
+        c.save(); c.translate(if (ringSigns && shape == null) 40f else 0f, -up)
         if (shape != null) realJunction(c, shape, NavFace.exitNo(g), if (signs == null) 0 else if (flipSigns) 1 else -1, col.big, road)
         else junction(c, g, exitDeg, col.big, road, bg)
         c.restore()
@@ -183,6 +192,10 @@ object HudFace {
         NavFace.drawBottomBar(c, g.eta, clock, col)
         return bmp
     }
+
+    /** Nhích tâm ngã rẽ đang ở [cy] lên gần giữa vùng còn thấy, miễn là mũi tên ra hướng [deg] không chạm phần số mét ở trên. */
+    private fun lift(cy: Float, deg: Double): Float =
+        minOf(cy - 268f, cy - cos(Math.toRadians(deg)).toFloat() * 141f - 144f).coerceAtLeast(0f)
 
     /** Ngã 5 trở lên: vẽ đủ các nhánh theo góc thật, tô sáng nhánh cần đi. */
     private fun realJunction(c: Canvas, s: JunctionShape, exit: Int?, side: Int, main: Int, road: Int) {

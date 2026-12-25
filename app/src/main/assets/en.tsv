@@ -603,6 +603,26 @@ Lần trước chưa hỏi được	Last check didn't go through
 Lần cuối: hôm nay, {}	Last checked: today, {0}
 Lần cuối: hôm qua, {}	Last checked: yesterday, {0}
 Lần cuối: {}/{}, {}	Last checked: {0}/{1}, {2}
+Tần suất cập nhật	Update frequency
+Bao lâu thì đổi hình trên band	How often the band picture changes
+Bao lâu thì đổi hình trên band, không rung. Lúc báo rẽ luôn được gửi trước.	How often the band picture changes, without vibration. Turn alerts always go first.
+Tiết kiệm	Saver
+Vừa	Normal
+Dày	Frequent
+Tự chọn	Custom
+Chỉ đổi khi có bước mới và lúc báo rẽ	Only on a new step and at the turn alert
+Còn xa: mỗi 500m. Gần tới: lúc báo rẽ và 100m	Far: every 500m. Close: at the turn alert and 100m
+Còn xa: mỗi 500m. Gần tới: mỗi 100m và ở 50m	Far: every 500m. Close: every 100m and at 50m
+Còn xa: mỗi 300m. Gần tới: 400, 200 và 100m. Tốn pin hơn	Far: every 300m. Close: 400, 200 and 100m. Uses more battery
+Tự đặt cho từng đoạn	Set each part yourself
+Còn xa ngã rẽ	Far from the turn
+Từ 500m trở vào	Within 500m
+Khá dày, band có thể không kịp. Khi đó app bỏ bớt lần cập nhật để ưu tiên báo rẽ.	Quite frequent, the band may not keep up. The app then skips some updates so turn alerts come first.
+đi 40km/h: {} phút một lần	at 40km/h: every {0} min
+đi 40km/h: {} giây một lần	at 40km/h: every {0} s
+Chỉ ở 100m	Only at 100m
+Mũi tên	Arrow
+Ngã rẽ	Junction
 ▶ Chuyến tới {}	▶ Trip to {0}
 ── Kiểm tra kết nối ──	── Test connection ──
 ── Gửi thử mặt đồng hồ ──	── Send test watch face ──

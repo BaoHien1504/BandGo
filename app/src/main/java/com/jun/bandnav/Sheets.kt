@@ -1,5 +1,9 @@
 package com.jun.bandnav
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import android.content.Intent
@@ -449,16 +453,65 @@ private fun MainActivity.BuzzOption() {
     msg?.let { Text(it, color = C.Red, fontSize = 13.sp, lineHeight = 18.sp) }
 }
 
-internal fun MainActivity.farText(m: Int) = if (m <= 0) "Tắt" else "Mỗi " + SelfNavigator.distText(m)
+internal val RATE_NAMES = listOf("Tiết kiệm", "Vừa", "Dày", "Tự chọn")
 
+/** Tần suất cập nhật: ba mức có sẵn, hoặc tự đặt cho đoạn còn xa và đoạn gần tới. */
 @Composable
 internal fun MainActivity.FarSheet() {
-    Text("Cập nhật khi còn xa", color = C.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-    Text("Còn xa ngã rẽ thì cứ qua mỗi mốc, band đổi số km và bản đồ, không rung. Mốc nhỏ thì band tốn pin hơn.", color = C.Dim, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
-    listOf(500, 1000, 2000, 5000, 0).forEachIndexed { i, m ->
+    prefsTick.intValue
+    val mode = prefs.updateMode
+    Text("Tần suất cập nhật", color = C.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+    Text("Bao lâu thì đổi hình trên band, không rung. Lúc báo rẽ luôn được gửi trước.", color = C.Dim, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
+    val subs = listOf(
+        "Chỉ đổi khi có bước mới và lúc báo rẽ",
+        // HUD ở mức này có thêm mốc riêng
+        if (prefs.sendImage) "Còn xa: mỗi 500m. Gần tới: lúc báo rẽ và 100m" else "Còn xa: mỗi 500m. Gần tới: mỗi 100m và ở 50m",
+        "Còn xa: mỗi 300m. Gần tới: 400, 200 và 100m. Tốn pin hơn",
+        "Tự đặt cho từng đoạn",
+    )
+    RATE_NAMES.forEachIndexed { i, name ->
         if (i > 0) Divider()
-        AlertOption(farText(m), if (m == 0) "Chỉ báo khi có bước mới và khi sắp rẽ" else null, prefs.farStep == m) {
-            prefs.farStep = m; prefsTick.intValue++; sheet.value = null
+        AlertOption(name, subs[i], mode == i) {
+            prefs.updateMode = i; prefsTick.intValue++
+            if (i != UpdateRate.CUSTOM) sheet.value = null
+        }
+    }
+    if (mode != UpdateRate.CUSTOM) return
+    Divider()
+    val far = prefs.farStep
+    val near = prefs.nearStep
+    RateChips("Còn xa ngã rẽ", far, UpdateRate.FAR_OPTIONS) { prefs.farStep = it; prefsTick.intValue++ }
+    // Mốc của bản cũ vẫn có trong danh sách khi đang dùng
+    RateChips("Từ 500m trở vào", near, if (near == UpdateRate.ONLY_100) UpdateRate.NEAR_OPTIONS + near else UpdateRate.NEAR_OPTIONS) { prefs.nearStep = it; prefsTick.intValue++ }
+    if (tooFast(near)) Text("Khá dày, band có thể không kịp. Khi đó app bỏ bớt lần cập nhật để ưu tiên báo rẽ.", color = C.Orange, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 12.dp))
+}
+
+private fun tooFast(step: Int) = step > 0 && UpdateRate.seconds(step) < 6
+
+private fun rateEvery(step: Int): String? {
+    if (step <= 0) return null
+    val s = UpdateRate.seconds(step)
+    fun n(x: Double) = "%.1f".format(java.util.Locale.ROOT, x).removeSuffix(".0").replace('.', ',')
+    return if (s >= 120) "đi 40km/h: ${n(s / 60)} phút một lần" else "đi 40km/h: ${n(if (s < 10) s else Math.round(s).toDouble())} giây một lần"
+}
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun MainActivity.RateChips(title: String, value: Int, options: List<Int>, onPick: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = C.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        rateEvery(value)?.let { Text(it, color = if (tooFast(value)) C.Orange else C.Dim, fontSize = 12.sp) }
+    }
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (m in options) {
+            val on = m == value
+            Box(
+                Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(22.dp)).background(if (on) C.Fill else C.Card2)
+                    .selectable(on, role = Role.RadioButton) { onPick(m) }.padding(horizontal = 14.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(if (m == 0) "Tắt" else if (m < 0) "Chỉ ở 100m" else SelfNavigator.distText(m), color = if (on) Color.White else C.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
         }
     }
 }

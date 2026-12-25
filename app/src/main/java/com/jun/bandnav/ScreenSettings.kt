@@ -230,16 +230,13 @@ internal fun MainActivity.BandSettings() {
 internal fun MainActivity.AdvancedSettings() {
     var compact by remember { mutableStateOf(prefs.compactImage) }
     prefsTick.intValue
-    var near by remember { mutableStateOf(prefs.updateNear) }
     var nextStep by remember { mutableStateOf(prefs.showNextStep) }
     SubTitle("Nâng cao")
     SectionLabel("Gửi lên band")
     Card {
         SwitchRow(Icons.Rounded.Compress, "Ảnh nhẹ (256 màu)", "Gửi nhanh hơn. Tắt nếu band hiện ảnh lỗi", compact) { compact = it; prefs.compactImage = it }
         Divider(54.dp)
-        SettingRow(Icons.Rounded.Refresh, "Cập nhật khi còn xa", sub = "Đổi số km trên band, không rung", value = farText(prefs.farStep)) { sheet.value = Sheet.FAR }
-        Divider(54.dp)
-        SwitchRow(Icons.Rounded.Refresh, "Cập nhật khi còn ~100m", "Khoảng cách trên band đúng hơn", near) { near = it; prefs.updateNear = it }
+        SettingRow(Icons.Rounded.Refresh, "Tần suất cập nhật", sub = "Bao lâu thì đổi hình trên band", value = RATE_NAMES[prefs.updateMode]) { sheet.value = Sheet.FAR }
         Divider(54.dp)
         SwitchRow(Icons.Rounded.SkipNext, "Luôn hiện bước tiếp theo", "Đổi ngay khi qua một ngã rẽ, không đợi mốc báo", nextStep) { nextStep = it; prefs.showNextStep = it }
     }

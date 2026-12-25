@@ -1,5 +1,6 @@
 package com.jun.bandnav
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.offset
@@ -341,6 +342,7 @@ internal fun BandDevice(bmp: Bitmap?, width: androidx.compose.ui.unit.Dp, strap:
 internal fun MainActivity.BandHero(battery: Int?, enabled: Boolean, trip: TripRoute?, onEnabled: (Boolean) -> Unit, onPreview: () -> Unit) {
     resumeTick.intValue
     logTick.intValue
+    prefsTick.intValue
     // Hiện ngay ảnh lần trước, khỏi nháy trống mỗi khi quay lại Trang chính
     var face by remember { mutableStateOf(sampleFace) }
     val dark = C.dark
@@ -390,6 +392,7 @@ internal fun MainActivity.BandHero(battery: Int?, enabled: Boolean, trip: TripRo
                 HeroRow(if (running) "Đang mô phỏng" else "Mô phỏng", Icons.Rounded.PlayArrow) { simOpen.value = true }
             }
         }
+        if (!none) FaceChoice()
         // Chuyến đang dở: một dải ở đáy khung; không có chuyến thì khung tự thấp lại
         if (trip != null) Row(
             Modifier.fillMaxWidth().background(C.BandDark).heightIn(min = 68.dp).padding(start = 20.dp, end = 12.dp, top = 11.dp, bottom = 11.dp),
@@ -409,6 +412,29 @@ internal fun MainActivity.BandHero(battery: Int?, enabled: Boolean, trip: TripRo
                 },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Rounded.Close, "Bỏ chuyến này", tint = Color.White, modifier = Modifier.size(20.dp)) }
+        }
+    }
+}
+
+/** Band hiện gì: bản đồ, hay một trong hai kiểu HUD. Dùng chung với "Ảnh bản đồ trên band" và "Kiểu HUD" trong Cài đặt. */
+@Composable
+private fun MainActivity.FaceChoice() {
+    val now = if (prefs.sendImage) 0 else 1 + prefs.hudStyle.coerceIn(0, 1)
+    Row(
+        Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp).fillMaxWidth().clip(RoundedCornerShape(25.dp)).background(C.BandDark).padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        listOf("Bản đồ", "Mũi tên", "Ngã rẽ").forEachIndexed { i, label ->
+            val on = i == now
+            Box(
+                Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(22.dp)).background(if (on) Color.White else Color.Transparent)
+                    .selectable(on, role = Role.RadioButton) {
+                        prefs.sendImage = i == 0
+                        if (i > 0) prefs.hudStyle = i - 1
+                        prefsTick.intValue++
+                    }.padding(horizontal = 4.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text(label, color = if (on) C.Band else Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
     }
 }

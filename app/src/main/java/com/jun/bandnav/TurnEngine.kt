@@ -134,7 +134,8 @@ class TurnEngine(private val ctx: Context) {
         val speed = currentSpeed()
         val alert = alertFor(speed)
         // Còn xa: mỗi khi qua một mốc đã chọn (500 m: 2 km → 1,5 km → 1 km → 500 m) thì cập nhật band
-        val far = prefs.farStep
+        val plan = prefs.updatePlan
+        val far = plan.far
         if (far != farUsed) { farUsed = far; kmBand = null }
         val band = if (far <= 0) null else d?.let { Math.ceil(it / far.toDouble()).toInt() }
         val trip = if (SelfNav.active) TripStore.get(prefs)?.takeIf { it.createdAt == SelfNav.turnTrip } else null
@@ -142,21 +143,23 @@ class TurnEngine(private val ctx: Context) {
         val tunnel = trip != null && turnAt != null && ThuThiem.turnAfterExit(trip, SelfNav.along, turnAt)
         // Đã báo chỗ rẽ sau hầm thì giữ nguyên màn hình đó tới khi ra hầm
         val crossedKm = d != null && Stage.TUNNEL !in sent && far > 0 && sent.isNotEmpty() &&
-            kmBand != null && band != null && band < kmBand!! && d > alert + 50 &&
+            kmBand != null && band != null && band < kmBand!! && d > alert + 50 && plan.farOk(d) &&
             // Vừa gửi ở 1,1km thì khỏi gửi lại ở 1km
-            (sentDist?.let { it - d >= KM_MIN_GAP_M } ?: true)
+            (sentDist?.let { it - d >= plan.farGap } ?: true)
         if (band != null) kmBand = band
         val stage = when {
             d != null && d <= alert && Stage.ALERT !in sent -> Stage.ALERT
             tunnel && d != null && Stage.TUNNEL !in sent -> Stage.TUNNEL
             d != null && g.maneuver in LANE_MOVES && d <= LANE_EARLY_M && d >= alert + 150 && Stage.EARLY !in sent -> Stage.EARLY
             crossedKm -> Stage.KM
-            d != null && d <= NEAR_M && alert >= NEAR_M + 80 && prefs.updateNear && Stage.NEAR !in sent -> Stage.NEAR
+            d != null && d <= NEAR_M && alert >= NEAR_M + 80 && plan.last100 && Stage.NEAR !in sent -> Stage.NEAR
             prefs.showNextStep && sent.isEmpty() -> Stage.NEXT
             // HUD: cập nhật số mét dày hơn khi gần tới. Band đang bận thì chờ, để lúc gửi là số mới nhất
-            !prefs.sendImage && d != null && sent.isNotEmpty() && (Stage.TUNNEL !in sent || Stage.ALERT in sent) &&
+            // Mức "Dày", "Tự chọn": mốc từ 500 m trở vào, dùng cho cả bản đồ lẫn HUD
+            (plan.marks.isNotEmpty() || (!prefs.sendImage && plan.classicHud)) && d != null && sent.isNotEmpty() && (Stage.TUNNEL !in sent || Stage.ALERT in sent) &&
                 !(g.maneuver == Maneuver.ARRIVE && d <= ARRIVE_SOON_M) && !sending && pending.get() == null && now - lastSendEnd >= MIN_GAP_MS &&
-                HudSteps.due(d, sentDist, speed, alert, Stage.ALERT in sent, prefs.updateNear) -> Stage.HUD
+                (if (plan.classicHud) HudSteps.due(d, sentDist, speed, alert, Stage.ALERT in sent, plan.last100)
+                else plan.due(d, sentDist, speed, alert, Stage.ALERT in sent)) -> Stage.HUD
             else -> null
         }
         if (d != null && d > alert && d <= alert + 2000) prefetch(g, d)
