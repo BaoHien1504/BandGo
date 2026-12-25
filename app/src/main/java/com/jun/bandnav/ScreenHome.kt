@@ -419,6 +419,7 @@ internal fun MainActivity.BandHero(battery: Int?, enabled: Boolean, trip: TripRo
 /** Band hiện gì: bản đồ, hay một trong hai kiểu HUD. Dùng chung với "Ảnh bản đồ trên band" và "Kiểu HUD" trong Cài đặt. */
 @Composable
 private fun MainActivity.FaceChoice() {
+    prefsTick.intValue   // hàm này không có tham số nào đổi, phải tự theo dõi thì nút đang chọn mới vẽ lại
     val now = if (prefs.sendImage) 0 else 1 + prefs.hudStyle.coerceIn(0, 1)
     Row(
         Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp).fillMaxWidth().clip(RoundedCornerShape(25.dp)).background(C.BandDark).padding(3.dp),
