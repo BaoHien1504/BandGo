@@ -958,3 +958,4 @@ Chạy thử: đã đến nơi, tự dừng	Simulation: arrived, stopped automat
 Band gửi dữ liệu không đọc được: {}	The band sent unreadable data: {0}
 Không mở được khóa đã lưu, cần nhập lại: {}	Couldn't open a saved key, please enter it again: {0}
 Đã mã hóa khóa lưu trong máy: {}	Encrypted keys stored on the phone: {0}
+Lộ trình {} bắt đầu cách chỗ bạn {}m, nối thêm đoạn ra đường	The {0} route starts {1}m from you, added a stretch to the road

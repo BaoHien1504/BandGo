@@ -36,7 +36,7 @@ class TripRoute(
             val along = if (s.maneuver == Maneuver.ARRIVE) length
             // Đã biết quãng đường thì dùng luôn (tuyến quay lại đường cũ thì chiếu điểm dễ nhầm đoạn)
             else if (s.along > 0) s.along.coerceIn(minOf(last, length), length)
-            else locate(s.at, last).along.coerceAtLeast(last)
+            else locate(s.at, last, tie = 1.5).along.coerceAtLeast(last)
             last = along
             s.copy(along = along)
         }
@@ -76,10 +76,15 @@ class TripRoute(
     /**
      * Chiếu một điểm lên lộ trình.
      * @param hint quãng đã đi lần trước: ưu tiên đoạn phía trước (tránh nhảy sang đoạn quay về gần đó).
+     * @param tie chênh nhau dưới mức này (m) thì coi là cùng một chỗ mà lộ trình đi qua nhiều lần
+     *   (đi tới rồi quay đầu trên cùng con đường): lấy lượt gần [hint] nhất. Chỉ áp dụng cho lộ trình OSRM.
      */
-    fun locate(p: LatLon, hint: Double? = null): Pos {
+    fun locate(p: LatLon, hint: Double? = null, tie: Double = 8.0): Pos {
         var best: Pos? = null
         var bestScore = Double.MAX_VALUE
+        val osrm = source == "OSRM"
+        val slack = if (osrm) tie else 0.0
+        val passes = ArrayList<Pair<Double, Pos>>()
         for (i in 0 until points.size - 1) {
             val a = points[i]
             val b = points[i + 1]
@@ -94,10 +99,19 @@ class TripRoute(
             val off = hypot(px, py)
             val along = cum[i] + (cum[i + 1] - cum[i]) * t
             val penalty = if (hint != null && along < hint - 150) 120.0 else 0.0
-            if (off + penalty < bestScore) {
-                bestScore = off + penalty
-                best = Pos(along, off, LatLon(a.lat + (b.lat - a.lat) * t, a.lon + (b.lon - a.lon) * t))
+            if (off + penalty < bestScore + slack) {
+                val pos = Pos(along, off, LatLon(a.lat + (b.lat - a.lat) * t, a.lon + (b.lon - a.lon) * t))
+                if (osrm) passes += (off + penalty) to pos
+                if (off + penalty < bestScore) { bestScore = off + penalty; best = pos }
             }
+        }
+        if (!osrm) return best ?: Pos(0.0, if (points.isEmpty()) 1e9 else Geo.distance(p, points[0]), points.firstOrNull() ?: p)
+        // Lượt khác hẳn (cách trên 100 m đường đi), chưa đi qua thì ưu tiên hơn đã đi qua
+        val at = hint ?: 0.0
+        fun far(x: Pos) = if (x.along >= at - 20) abs(x.along - at) else (at - x.along) * 3
+        best?.let { b ->
+            passes.filter { it.first <= bestScore + tie && abs(it.second.along - b.along) > 100 && far(it.second) < far(b) }
+                .minByOrNull { far(it.second) }?.let { best = it.second }
         }
         return best ?: Pos(0.0, if (points.isEmpty()) 1e9 else Geo.distance(p, points[0]), points.firstOrNull() ?: p)
     }

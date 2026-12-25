@@ -24,6 +24,8 @@ object Router {
         val summary: String? = null,
         /** Ghi chú kỹ thuật cho nhật ký. */
         val note: String? = null,
+        /** Tên con đường ở đầu lộ trình (chỉ OSRM ghi riêng). */
+        val startStreet: String? = null,
     ) {
         /** Tên đường đi qua dài nhất (khi dịch vụ không ghi summary). */
         fun via(): String? = summary ?: run {
@@ -42,6 +44,14 @@ object Router {
      * Xin thêm tuyến khác không tốn thêm request (Goong vẫn tính 1 lần Direction).
      */
     fun routes(from: LatLon, dest: LatLon, via: List<LatLon>, vehicle: String, keys: RouteKeys, alternatives: Boolean, log: (String) -> Unit): List<Result> {
+        val list = find(from, dest, via, vehicle, keys, alternatives, log)
+        if (list.first().source != "OSRM") return list
+        val gap = Geo.distance(from, list.first().points.first())
+        if (gap >= RouteStart.MIN_GAP_M) log("Lộ trình ${list.first().source} bắt đầu cách chỗ bạn ${gap.toInt()}m, nối thêm đoạn ra đường")
+        return list.map { RouteStart.join(from, it) }
+    }
+
+    private fun find(from: LatLon, dest: LatLon, via: List<LatLon>, vehicle: String, keys: RouteKeys, alternatives: Boolean, log: (String) -> Unit): List<Result> {
         val errors = ArrayList<String>()
         val alt = alternatives && via.isEmpty()
         fun tryOsrm(): List<Result>? {
@@ -283,6 +293,7 @@ object Router {
         val points = Polyline.decode(r.getString("geometry"))
         if (points.size < 2) throw IllegalStateException("lộ trình rỗng")
         val navSteps = ArrayList<NavStep>()
+        var startStreet: String? = null
         val legs = r.optJSONArray("legs")
         if (legs != null) for (i in 0 until legs.length()) {
             val steps = legs.getJSONObject(i).optJSONArray("steps") ?: continue
@@ -290,7 +301,10 @@ object Router {
                 val st = steps.getJSONObject(k)
                 val mn = st.optJSONObject("maneuver") ?: continue
                 val type = mn.optString("type")
+                if (type == "depart" && i == 0) startStreet = st.optString("name").ifBlank { null }
                 if (type == "depart" || (type == "arrive" && i < legs.length() - 1)) continue
+                // Lúc ra khỏi vòng xoay OSRM ghi thêm một bước nữa: bước vào vòng xoay đã báo lối ra rồi
+                if (type == "exit roundabout" || type == "exit rotary") continue
                 val loc = mn.optJSONArray("location") ?: continue
                 val name = st.optString("name").ifBlank { null }
                 val m = StepMap.osrm(type, mn.optString("modifier").ifBlank { null })
@@ -300,7 +314,7 @@ object Router {
             }
         }
         if (navSteps.none { it.maneuver == Maneuver.ARRIVE }) navSteps += NavStep(Maneuver.ARRIVE, null, "Đến nơi", points.last())
-        return Result(points, "OSRM", r.optDouble("distance", 0.0), navSteps, r.optDouble("duration", 0.0))
+        return Result(points, "OSRM", r.optDouble("distance", 0.0), navSteps, r.optDouble("duration", 0.0), startStreet = startStreet)
     }
 
     private class HttpFail(val code: Int, msg: String) : IllegalStateException(msg)
