@@ -2,7 +2,7 @@ package com.jun.bandnav
 
 /** Tên ngắn 2 dòng cho Trang chính: "Vincom Thảo Điền" / "Song Hành Võ Nguyên Giáp, An Khánh". */
 object PlaceLabel {
-    /** Tách "Tên quán Đường ABC" thành tên và đường. Số nhà ("19 Đường Cao Thắng") hay "Ngã tư Đường …" thì để nguyên. */
+    /** Tách "Tên quán Đường ABC" thành tên và đường. Số nhà ("12 Đường Lê Lợi") hay "Ngã tư Đường …" thì để nguyên. */
     fun split(name: String): Pair<String, String?> {
         val n = name.trim()
         val i = n.indexOf(" Đường ")

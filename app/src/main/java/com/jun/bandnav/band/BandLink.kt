@@ -57,6 +57,39 @@ object BandLink {
         Result.Ok(info.copy(millis = SystemClock.elapsedRealtime() - started))
     }
 
+    /**
+     * Thử lần lượt từng khóa với band. Kết quả: thứ tự của khóa đúng, hoặc -1 nếu band không nhận khóa nào.
+     * Lỗi khác (Bluetooth tắt, band ở xa…) thì dừng luôn, vì thử tiếp cũng không biết được gì.
+     */
+    fun tryKeys(ctx: Context, mac: String, keys: List<String>, log: (String) -> Unit, progress: (Int) -> Unit, done: (Result<Int>) -> Unit) {
+        if (!busy.compareAndSet(false, true)) { done(Result.Error("Đang có một kết nối khác")); return }
+        Thread({
+            val r: Result<Int> = try {
+                var found: Result<Int> = Result.Ok(-1)
+                for ((i, hex) in keys.withIndex()) {
+                    val key = XiaomiCrypto.parseKey(hex) ?: continue
+                    if (i > 0) Thread.sleep(600)
+                    progress(i)
+                    log("Thử khóa ${i + 1}/${keys.size}")
+                    val one = withSession(ctx, mac, key, log, true) { _, _, _ -> Result.Ok(Unit) }
+                    if (one is Result.Ok) { found = Result.Ok(i); break }
+                    val why = (one as Result.Error).message
+                    if (why != XiaomiSession.WRONG_KEY) { found = Result.Error(why); break }
+                }
+                found
+            } catch (e: Throwable) {
+                Result.Error(e.message ?: e.javaClass.simpleName)
+            } finally {
+                busy.set(false)
+            }
+            when {
+                r is Result.Error -> log("✗ ${r.message}")
+                r is Result.Ok && r.value < 0 -> log("✗ Không khóa nào trong file mở được band này")
+            }
+            done(r)
+        }, "BandLink-keys").start()
+    }
+
     /** Kết quả gửi mặt đồng hồ: id mặt vừa cài, id mặt người dùng đang dùng trước đó, thời gian. */
     data class FaceResult(val installedId: String, val previousActive: String?, val ms: Long)
 

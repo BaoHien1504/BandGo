@@ -323,34 +323,10 @@ internal fun MainActivity.MiFitnessGuideDialog(onDismiss: () -> Unit, onPickFile
 internal fun MainActivity.KeyStep() {
     var tick by remember { mutableIntStateOf(0) }
     tick
-    var scanning by remember { mutableStateOf(false) }
-    var msg by remember { mutableStateOf<String?>(null) }
-    var candidates by remember { mutableStateOf<List<KeyExtractor.Candidate>>(emptyList()) }
+    val pick = remember { KeyPick(this) }
     var manual by remember { mutableStateOf(false) }
     var guide by remember { mutableStateOf(false) }
-    val picker = rememberLauncherForActivityResult(OpenBandLog()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scanning = true; msg = "Đang đọc file log…"; candidates = emptyList()
-        Thread {
-            val result = try {
-                contentResolver.openInputStream(uri)?.use { KeyExtractor.extract(it) } ?: throw IllegalStateException("Không mở được file")
-            } catch (e: Exception) {
-                runOnUiThread { scanning = false; msg = "Lỗi đọc file: ${e.message}" }
-                return@Thread
-            }
-            runOnUiThread {
-                scanning = false
-                when {
-                    result.isEmpty() -> msg = "Không thấy khóa trong file này. Tắt rồi bật Bluetooth, chờ band kết nối lại với Mi Fitness, rồi lấy file log lần nữa."
-                    result.size == 1 -> {
-                        prefs.authKey = result[0].key; msg = null; tick++
-                        prefs.log("✓ Tìm thấy auth key trong log Mi Fitness (${result[0].deviceName ?: "?"})")
-                    }
-                    else -> { candidates = result; msg = "Có ${result.size} khóa, chọn khóa của band:" }
-                }
-            }
-        }.start()
-    }
+    val picker = rememberLauncherForActivityResult(OpenBandLog()) { uri -> if (uri != null) pick.read(uri) { prefs.authKey = it; tick++ } }
     val ok = keyValid()
     val pager = androidx.compose.foundation.pager.rememberPagerState { KEY_STEPS.size }
     Column(Modifier.fillMaxSize()) {
@@ -366,23 +342,23 @@ internal fun MainActivity.KeyStep() {
                     Text("Đã có khóa ••••" + prefs.authKey.takeLast(4), color = C.Green, fontSize = 15.sp)
                 }
             }
-            msg?.let { Text(it, color = C.Dim, fontSize = 14.sp, modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp)) }
-            if (candidates.isNotEmpty()) Card(Modifier.padding(top = 8.dp)) {
-                candidates.forEachIndexed { i, c ->
+            pick.msg?.takeIf { !pick.found }?.let { Text(it, color = C.Dim, fontSize = 14.sp, modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp)) }
+            if (pick.list.isNotEmpty()) Card(Modifier.padding(top = 8.dp)) {
+                pick.list.forEachIndexed { i, c ->
                     if (i > 0) Divider()
                     Row(Modifier.fillMaxWidth().clickable {
-                        prefs.authKey = c.key; candidates = emptyList(); msg = null; tick++
+                        prefs.authKey = c.key; pick.clear(); tick++
                         prefs.log("✓ Đã chọn auth key của ${c.deviceName ?: c.model ?: "?"}")
                     }.padding(16.dp)) {
                         Column {
                             Text(c.deviceName ?: c.model ?: "Thiết bị không rõ tên", color = C.Text, fontSize = 15.sp)
-                            Text("••••" + c.key.takeLast(4) + " · gặp ${c.count} lần" + (c.lastSeen?.let { " · $it" } ?: ""), color = C.Dim, fontSize = 12.sp)
+                            Text(KeyPick.detail(c, c.key in pick.wrong), color = C.Dim, fontSize = 12.sp)
                         }
                     }
                 }
             }
             if (!ok) {
-                if (msg != null) Spacer(Modifier.height(14.dp))
+                if (pick.msg != null) Spacer(Modifier.height(14.dp))
                 KeyGuide(pager)
             }
             Text(
@@ -394,19 +370,19 @@ internal fun MainActivity.KeyStep() {
             if (ok) {
                 PrimaryButton("Tiếp") { wizardStep.value = 3 }
                 Spacer(Modifier.height(10.dp))
-                SecondaryButton("Chọn file log khác") { picker.launch(arrayOf("*/*")) }
+                SecondaryButton(if (pick.busy) "Đang đọc…" else "Chọn file log khác") { if (!pick.busy) picker.launch(arrayOf("*/*")) }
             } else {
-                val pick = { if (!scanning) picker.launch(arrayOf("*/*")) }
-                val pickText = if (scanning) "Đang đọc…" else "Chọn file log"
+                val open = { if (!pick.busy) picker.launch(arrayOf("*/*")) }
+                val pickText = if (pick.busy) "Đang đọc…" else "Chọn file log"
                 // Nút chính đi theo bước đang xem
                 when (pager.currentPage) {
                     0 -> PrimaryButton("Mở cài đặt Bluetooth") { openBluetoothSettings() }
-                    KEY_STEPS.lastIndex -> PrimaryButton(pickText) { pick() }
+                    KEY_STEPS.lastIndex -> PrimaryButton(pickText) { open() }
                     else -> PrimaryButton("Mở Mi Fitness") { if (!openMiFitness()) guide = true }
                 }
                 Spacer(Modifier.height(10.dp))
                 if (pager.currentPage == KEY_STEPS.lastIndex) SecondaryButton("Mở Mi Fitness") { if (!openMiFitness()) guide = true }
-                else SecondaryButton(pickText) { pick() }
+                else SecondaryButton(pickText) { open() }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Text(

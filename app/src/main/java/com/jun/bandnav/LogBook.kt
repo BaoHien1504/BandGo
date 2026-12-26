@@ -57,7 +57,7 @@ object LogBook {
     )
     private val DIST = Regex("""^(\d[\d.,]*\s?(?:km|m))(?:\s+|$)""")
 
-    /** "RẼ PHẢI 150 m Trần Nguyên Đán" → "Rẽ phải vào Trần Nguyên Đán · 150 m". */
+    /** "RẼ PHẢI 150 m Lê Lợi" → "Rẽ phải vào Lê Lợi · 150 m". */
     fun pretty(s: String): String {
         val label = LABELS.firstOrNull { s == it || s.startsWith("$it ") } ?: return s
         var rest = s.removePrefix(label).trim()
@@ -307,6 +307,7 @@ object LogBook {
                 }
 
                 msg.startsWith("── Kiểm tra kết nối") -> section("Kiểm tra kết nối", "Đang kết nối…")
+                msg.startsWith("── Thử khóa") -> section("Thử khóa band", "Đang thử…")
                 msg.startsWith("── Rung thử") -> section("Rung thử", "Đang gửi…")
                 msg.startsWith("── Gửi thử") -> section("Gửi thử lên band", "Đang gửi…")
                 msg.startsWith("── Trả lại") -> section("Trả lại mặt đồng hồ cũ", "Đang trả lại…")
@@ -371,6 +372,7 @@ object LogBook {
                 msg.startsWith("Gửi lỗi, thử lại") -> { e.retries++; e.level = LogLevel.DRIVE; e.sub = "Gửi lỗi, đang thử lại…" }
                 msg.startsWith("Đã đóng kết nối") && e === section && e.authed -> when (e.title) {
                     "Kiểm tra kết nối" -> { e.level = LogLevel.OK; e.sub = "Kết nối được" + (e.battery?.let { " · pin $it" } ?: "") }
+                    "Thử khóa band" -> { e.level = LogLevel.OK; e.sub = "Đã tìm được khóa đúng" }
                     "Rung thử" -> { e.level = LogLevel.OK; e.sub = "Đã gửi lệnh rung" }
                     "Gửi thử lên band" -> e.ms?.let { e.level = LogLevel.OK; e.sub = "Đã gửi trong ${secs(it)}" }
                     else -> { e.level = LogLevel.OK; e.sub = "Đã trả lại" }

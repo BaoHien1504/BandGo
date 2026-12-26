@@ -317,7 +317,7 @@ class XiaomiSession(
                 val k = XiaomiCrypto.deriveKeys(secretKey, phoneNonce, watchNonce)
                 val expect = XiaomiCrypto.hmacSha256(k.decryptionKey, watchNonce, phoneNonce)
                 if (!expect.contentEquals(watchHmac)) {
-                    fail("Sai khóa: HMAC của band không khớp. Kiểm tra lại auth key."); return
+                    fail(WRONG_KEY); return
                 }
                 keys = k
                 log("← Band chấp nhận nonce, khóa phiên đã tạo")
@@ -357,6 +357,7 @@ class XiaomiSession(
     }
 
     companion object {
+        const val WRONG_KEY = "Khóa không đúng với band này. Lấy file log mới từ Mi Fitness hoặc chọn khóa khác."
         val V1_PRE = byteArrayOf(0xBA.toByte(), 0xDC.toByte(), 0xFE.toByte())
         const val V1_EPI: Byte = 0xEF.toByte()
         val V2_PRE = byteArrayOf(0xA5.toByte(), 0xA5.toByte())

@@ -290,6 +290,12 @@ Không thấy khóa trong file này. Tắt rồi bật Bluetooth để band kế
 Không thấy khóa trong file này. Tắt rồi bật Bluetooth, chờ band kết nối lại với Mi Fitness, rồi lấy file log lần nữa.	No key in this file. Turn Bluetooth off and on, wait for the band to reconnect to Mi Fitness, then get the log file again.
 Đã tìm thấy khóa	Key found
 Đã tìm thấy khóa của {}	Found the key for {0}
+File có {} khóa, đang thử với band: {}/{}	{0} keys in the file, trying them on the band: {1}/{2}
+Đã tìm được khóa đúng của band	Found the right key for your band
+Không khóa nào trong file mở được band này. Lấy file log mới từ Mi Fitness, hoặc xem lại band đang chọn.	None of the keys in the file work with this band. Get a new Mi Fitness log, or check which band is selected.
+Chưa thử được với band ({}). Bạn có thể tự chọn khóa:	Couldn't try the keys on the band ({0}). You can choose a key yourself:
+••••{} · không đúng · {}	••••{0} · wrong · {1}
+••••{} · không đúng	••••{0} · wrong
 Có {} khóa, chọn khóa của band:	{0} keys found. Choose the one for your band:
 Chọn file log Mi Fitness	Choose Mi Fitness log file
 File .zip hoặc .log, app tự tìm khóa	.zip or .log file. The app finds the key for you
@@ -938,6 +944,12 @@ Gói v2 loại {} chưa hỗ trợ	Unsupported v2 packet type {0}
 → Bắt tay: gửi nonce (giao thức v{})	→ Handshake: sending nonce (protocol v{0})
 Không đọc được lệnh: {}	Couldn't read the command: {0}
 Band không gửi nonce	The band didn't send a nonce
+Khóa không đúng với band này. Lấy file log mới từ Mi Fitness hoặc chọn khóa khác.	This key doesn't match the band. Get a new Mi Fitness log or choose another key.
+✗ Không khóa nào trong file mở được band này	✗ None of the keys in the file work with this band
+Không khóa nào trong file mở được band này	None of the keys in the file work with this band
+Thử khóa {}/{}	Trying key {0}/{1}
+Thử khóa band	Try band keys
+Đã tìm được khóa đúng	Found the right key
 Sai khóa: HMAC của band không khớp. Kiểm tra lại auth key.	Wrong key: the band's HMAC doesn't match. Check the auth key.
 ← Band chấp nhận nonce, khóa phiên đã tạo	← Band accepted the nonce, session key created
 → Bắt tay bước 3	→ Handshake step 3

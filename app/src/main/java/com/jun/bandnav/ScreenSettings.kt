@@ -250,37 +250,9 @@ internal fun MainActivity.AdvancedSettings() {
 internal fun MainActivity.KeyDialog(onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var text by remember { mutableStateOf(prefs.authKey) }
     var typing by remember { mutableStateOf(false) }
-    var scanning by remember { mutableStateOf(false) }
-    var scanMsg by remember { mutableStateOf<String?>(null) }
-    var scanOk by remember { mutableStateOf(false) }
-    var candidates by remember { mutableStateOf<List<KeyExtractor.Candidate>>(emptyList()) }
+    val pick = remember { KeyPick(this) }
     val valid = XiaomiCrypto.parseKey(text) != null
-
-    val picker = rememberLauncherForActivityResult(OpenBandLog()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scanning = true; scanMsg = "Đang đọc file log…"; scanOk = false; candidates = emptyList()
-        Thread {
-            val result = try {
-                contentResolver.openInputStream(uri)?.use { KeyExtractor.extract(it) }
-                    ?: throw IllegalStateException("Không mở được file")
-            } catch (e: Exception) {
-                runOnUiThread { scanning = false; scanMsg = "Lỗi đọc file: ${e.message}" }
-                return@Thread
-            }
-            runOnUiThread {
-                scanning = false
-                when {
-                    result.isEmpty() -> scanMsg = "Không thấy khóa trong file này. Tắt rồi bật Bluetooth để band kết nối lại với Mi Fitness, sau đó lấy file log lần nữa."
-                    result.size == 1 -> {
-                        text = result[0].key; scanOk = true
-                        scanMsg = "Đã tìm thấy khóa" + (result[0].deviceName?.let { " của $it" } ?: "")
-                        prefs.log("✓ Tìm thấy auth key trong log Mi Fitness (${result[0].deviceName ?: "?"})")
-                    }
-                    else -> { candidates = result; scanMsg = "Có ${result.size} khóa, chọn khóa của band:" }
-                }
-            }
-        }.start()
-    }
+    val picker = rememberLauncherForActivityResult(OpenBandLog()) { uri -> if (uri != null) pick.read(uri) { text = it } }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -291,7 +263,7 @@ internal fun MainActivity.KeyDialog(onDismiss: () -> Unit, onSave: (String) -> U
                 // Cách 1: chọn file log
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(C.Accent.copy(alpha = 0.14f))
-                        .clickable(enabled = !scanning) { picker.launch(arrayOf("*/*")) }.padding(14.dp),
+                        .clickable(enabled = !pick.busy) { picker.launch(arrayOf("*/*")) }.padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icons.Rounded.FolderZip, null, tint = C.Accent)
@@ -300,21 +272,21 @@ internal fun MainActivity.KeyDialog(onDismiss: () -> Unit, onSave: (String) -> U
                         Text("Chọn file log Mi Fitness", color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Text("File .zip hoặc .log, app tự tìm khóa", color = C.Dim, fontSize = 12.sp)
                     }
-                    if (scanning) androidx.compose.material3.CircularProgressIndicator(color = C.Accent, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                    if (pick.busy) androidx.compose.material3.CircularProgressIndicator(color = C.Accent, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
                 }
-                scanMsg?.let {
-                    Text(it, color = if (scanOk) C.Green else C.Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
+                pick.msg?.let {
+                    Text(it, color = if (pick.found) C.Green else C.Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp))
                 }
-                for (c in candidates) {
+                for (c in pick.list) {
                     Row(
                         Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp))
                             .background(if (text == c.key) C.Green.copy(alpha = 0.15f) else C.Card2)
-                            .clickable { text = c.key; scanOk = true }.padding(12.dp),
+                            .clickable { text = c.key }.padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(c.deviceName ?: c.model ?: "Thiết bị không rõ tên", color = C.Text, fontSize = 14.sp)
-                            Text("••••" + c.key.takeLast(4) + " · gặp ${c.count} lần" + (c.lastSeen?.let { " · $it" } ?: ""), color = C.Dim, fontSize = 12.sp)
+                            Text(KeyPick.detail(c, c.key in pick.wrong), color = C.Dim, fontSize = 12.sp)
                         }
                     }
                 }
@@ -328,7 +300,7 @@ internal fun MainActivity.KeyDialog(onDismiss: () -> Unit, onSave: (String) -> U
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = text,
-                    onValueChange = { text = it.trim(); scanOk = false },
+                    onValueChange = { text = it.trim(); if (pick.found) pick.clear() },
                     singleLine = true,
                     isError = text.isNotEmpty() && !valid,
                     textStyle = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Monospace, fontSize = 14.sp, color = C.Text),
