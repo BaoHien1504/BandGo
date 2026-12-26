@@ -21,9 +21,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.PlayArrow
 import com.jun.bandnav.ui.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -47,6 +50,50 @@ internal fun MainActivity.maneuverBitmap(m: String, exitNo: Int?, px: Int, bg: I
     return b
 }
 
+/** Chưa có chỉ dẫn vì chưa có vị trí: nói rõ lý do, chờ lâu hoặc vị trí kém thì mời chạy mô phỏng. */
+@Composable
+private fun MainActivity.GpsWait() {
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); tick++ } }
+    tick
+    val waiting = SelfNav.status.isBlank() || SelfNav.status == "Đang chờ GPS…"
+    val weak = SelfNav.weak
+    val late = android.os.SystemClock.elapsedRealtime() - SelfNav.waitSince > 10_000
+    val sim = Sim.state != Sim.State.IDLE
+    val title = if (!waiting) SelfNav.status else if (sim) "Đang chạy mô phỏng" else if (weak > 0) "Vị trí chưa chính xác" else if (late) "Chưa bắt được GPS" else "Đang chờ GPS…"
+    val note = if (!waiting || sim) null
+        else if (weak >= 1000) "Đang sai khoảng ${weak / 1000}km, nên ra chỗ thoáng"
+        else if (weak > 0) "Đang sai khoảng ${(weak + 5) / 10 * 10}m, nên ra chỗ thoáng"
+        else if (late) "Ra chỗ thoáng rồi chờ thêm một chút" else "Thường mất vài giây khi ở ngoài trời"
+    Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 22.dp)) {
+        Text(title, color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold)
+        if (note != null) Text(note, color = C.OnBand, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 4.dp))
+        if (waiting && !sim && (weak > 0 || late)) Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(23.dp)).background(Color.White).clickable { simFromWait() }.padding(start = 16.dp, end = 20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.material3.Icon(Icons.Rounded.PlayArrow, null, tint = C.Band, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Chạy mô phỏng", color = C.Band, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.width(12.dp))
+            Text("Xem trước, không cần đi thật", color = C.OnBand, fontSize = 13.sp, lineHeight = 17.sp, modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+/** Đang chờ GPS mà bấm Chạy mô phỏng: chạy tuyến đang dẫn, bấm Dừng là dừng cả chuyến. */
+private fun MainActivity.simFromWait() {
+    val t = TripStore.get(prefs) ?: return
+    if (!prefs.enabled) Sim.sendToBand = false
+    val err = Sim.start(this, t) { prefs.log(it) }
+    if (err != null) { android.widget.Toast.makeText(this, err.tr(), android.widget.Toast.LENGTH_LONG).show(); return }
+    SelfNav.withSim = true
+    SelfNav.restart = true
+    simOpen.value = true
+}
+
 /** Phần chỉ hướng tràn hết đầu màn hình, cùng màu với band: mũi tên, khoảng cách, tên đường, biển tốc độ và camera. */
 @Composable
 internal fun MainActivity.NavHeader() {
@@ -54,7 +101,7 @@ internal fun MainActivity.NavHeader() {
     val then = g?.thenManeuver
     Column(Modifier.fillMaxWidth().background(C.Bg).clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)).background(C.Band)) {
         if (g == null) {
-            Text(SelfNav.status.ifBlank { "Đang chờ GPS…" }, color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 24.dp, vertical = 28.dp))
+            GpsWait()
             return@Column
         }
         Row(Modifier.padding(start = 16.dp, end = 18.dp, top = 8.dp, bottom = 18.dp), verticalAlignment = Alignment.CenterVertically) {

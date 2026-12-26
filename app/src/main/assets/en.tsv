@@ -632,6 +632,13 @@ Khá dày, band có thể không kịp. Khi đó app bỏ bớt lần cập nh�
 Chỉ ở 100m	Only at 100m
 Mũi tên	Arrow
 Ngã rẽ	Junction
+Chưa bắt được GPS	No GPS signal yet
+Vị trí chưa chính xác	Location isn't accurate yet
+Thường mất vài giây khi ở ngoài trời	Usually takes a few seconds outdoors
+Ra chỗ thoáng rồi chờ thêm một chút	Move to an open area and wait a little longer
+Đang sai khoảng {}m, nên ra chỗ thoáng	Off by about {0}m, try an open area
+Đang sai khoảng {}km, nên ra chỗ thoáng	Off by about {0}km, try an open area
+Xem trước, không cần đi thật	Preview without going anywhere
 ▶ Chuyến tới {}	▶ Trip to {0}
 ── Kiểm tra kết nối ──	── Test connection ──
 ── Gửi thử mặt đồng hồ ──	── Send test watch face ──

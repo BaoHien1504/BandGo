@@ -39,7 +39,7 @@ object LocationHub {
         listener = null; using = emptyList()
         if (want.isEmpty()) return using
         val l = object : LocationListener {
-            override fun onLocationChanged(loc: Location) { for (c in snapshot()) c(loc) }
+            override fun onLocationChanged(loc: Location) { if (!Sim.inner) for (c in snapshot()) c(loc) }
             @Deprecated("Deprecated in Java")
             override fun onStatusChanged(p: String?, s: Int, b: android.os.Bundle?) {}
             override fun onProviderEnabled(p: String) {}
@@ -49,6 +49,10 @@ object LocationHub {
         listener = l; using = want
         return using
     }
+
+    /** Mô phỏng trong app: đưa thẳng vị trí giả cho phần dẫn đường, không đụng tới vị trí của máy. */
+    fun feed(loc: Location) { main.post { if (Sim.inner) for (c in snapshot()) c(loc) } }
+    private val main = android.os.Handler(Looper.getMainLooper())
 
     @Synchronized private fun snapshot() = clients.toList()
 

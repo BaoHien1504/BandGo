@@ -27,6 +27,10 @@ object SelfNav {
     /** Chỉ dẫn hiện tại (để hiện trong app). */
     @Volatile var guidance: Guidance? = null; internal set
     @Volatile var status: String = ""; internal set
+    /** Sai số (m) của vị trí vừa bị bỏ vì kém chính xác quá, 0 = không có. */
+    @Volatile var weak = 0; internal set
+    /** Bắt đầu chờ vị trí từ lúc nào (elapsedRealtime). */
+    @Volatile var waitSince = 0L; internal set
     /** Quãng đã đi trên lộ trình hiện tại (m). */
     @Volatile var along: Double = 0.0; internal set
     /** Chạy thử vừa bắt đầu lại từ đầu tuyến khi đang dẫn đường: đi lại từ bước đầu và vẽ lại ảnh. */
@@ -54,6 +58,7 @@ class NavService : Service() {
         const val ACTION_STOP = "com.jun.bandnav.STOP_NAV"
         private const val CHANNEL = "selfnav"
         private const val ID = 302
+        private const val MAX_ACC = 120f
 
         /** Tải biển tốc độ và camera cho lộ trình đang đi (gọi lại khi vừa bật trong Cài đặt). */
         fun loadSigns(ctx: Context, prefs: Prefs, t: TripRoute) {
@@ -108,6 +113,8 @@ class NavService : Service() {
         SelfNav.restart = false
         SelfNav.guidance = null; SelfNav.turnAlong = null; SelfNav.along = 0.0
         SelfNav.status = "Đang chờ GPS…"
+        SelfNav.weak = 0
+        SelfNav.waitSince = SystemClock.elapsedRealtime()
         finished = false
         nav = SelfNavigator(t)
         engine = TurnEngine(applicationContext)
@@ -138,9 +145,11 @@ class NavService : Service() {
         if (finished) return
         // Hai nguồn (GPS + fused) cùng báo: bỏ bớt điểm sát nhau
         val now = SystemClock.elapsedRealtime()
+        // Điểm sai số lớn: bỏ, và không để nó chặn mất điểm tốt đến ngay sau
+        if (loc.hasAccuracy() && loc.accuracy > MAX_ACC) { SelfNav.weak = loc.accuracy.toInt(); return }
         if (now - lastFixAt < 700) return
         lastFixAt = now
-        if (loc.hasAccuracy() && loc.accuracy > 120) return
+        SelfNav.weak = 0
         if (nav == null || rerouting) return
         if (SelfNav.restart) {
             SelfNav.restart = false

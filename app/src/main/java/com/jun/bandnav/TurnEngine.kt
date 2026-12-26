@@ -1102,6 +1102,7 @@ class TurnEngine(private val ctx: Context) {
      * app này chỉ đọc lại, không tự bật GPS (đỡ tốn pin).
      */
     fun bestLocation(maxAgeMs: Long = 120_000): Location? {
+        if (Sim.inner) return Sim.fix
         val fine = ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val coarse = ctx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         if (!fine && !coarse) return null

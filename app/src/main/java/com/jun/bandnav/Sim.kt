@@ -37,9 +37,10 @@ object BandShot {
 }
 
 /**
- * Chạy thử: giả lập vị trí chạy dọc lộ trình chia sẻ (vị trí mô phỏng của Android).
- * Google Maps và BandGo đều nhận vị trí giả, nên thử được cả chuyến mà không cần ra đường.
- * Cần chọn BandGo làm "ứng dụng vị trí mô phỏng" trong Tùy chọn nhà phát triển.
+ * Chạy thử: giả lập vị trí chạy dọc lộ trình, thử được cả chuyến mà không cần ra đường.
+ * Lộ trình có bước rẽ: chỉ BandGo nhận vị trí giả ([inner]), chạy được ngay.
+ * Lộ trình phải nhờ Google Maps dẫn đường: giả vị trí của cả máy, cần chọn BandGo làm "ứng dụng vị trí mô phỏng"
+ * trong Tùy chọn nhà phát triển.
  */
 object Sim {
     enum class State { IDLE, RUNNING, PAUSED }
@@ -53,6 +54,10 @@ object Sim {
     /** Đang chạy thử ở chế độ chỉ xem trước (không gửi Bluetooth). */
     val previewOnly: Boolean get() = state != State.IDLE && !sendToBand
     @Volatile var pos: LatLon? = null; private set
+    /** Đang mô phỏng trong app: vị trí thật bị bỏ qua, phần dẫn đường chỉ dùng [fix]. */
+    @Volatile var inner = false; private set
+    /** Vị trí giả mới nhất khi mô phỏng trong app. */
+    @Volatile var fix: Location? = null; private set
     @Volatile var trip: TripRoute? = null; private set
     @Volatile var error: String? = null; private set
     /** Lúc bắt đầu lần chạy hiện tại (ms). */
@@ -75,9 +80,10 @@ object Sim {
         stop(ctx)
         gen++   // việc trả vị trí thật của lần trước (nếu còn dở) thì thôi
         val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-        rememberHome(ctx, lm)
-        var ok = 0
-        for (p in providers) {
+        val own = t.steps.isNotEmpty()
+        if (!own) rememberHome(ctx, lm)
+        var ok = if (own) 1 else 0
+        if (!own) for (p in providers) {
             try {
                 try { lm.removeTestProvider(p) } catch (_: Exception) {}
                 @Suppress("DEPRECATION")
@@ -91,8 +97,8 @@ object Sim {
             }
         }
         if (ok == 0) return "Không tạo được vị trí mô phỏng"
-        Prefs(ctx).simOn = true
-        TurnNotifier.showSim(ctx)
+        if (!own) { Prefs(ctx).simOn = true; TurnNotifier.showSim(ctx) }
+        fix = null; inner = own
         trip = t; along = 0.0; error = null; state = State.RUNNING
         startedAt = System.currentTimeMillis()
         BandShot.clear()
@@ -110,7 +116,12 @@ object Sim {
         val was = state != State.IDLE
         state = State.IDLE
         thread?.interrupt(); thread = null
-        if (was) giveBack(ctx.applicationContext)
+        if (inner) {
+            inner = false; fix = null; pos = null
+            // Đang đi thật mà xem mô phỏng xen giữa: dẫn đường lại theo chỗ đứng thật
+            if (was && SelfNav.active && !SelfNav.withSim) SelfNav.restart = true
+            if (was) gen++
+        } else if (was) giveBack(ctx.applicationContext)
     }
 
     /** Lần trước app bị tắt ngang lúc đang chạy thử: vị trí giả có thể còn treo trong máy, dọn khi mở lại app. */
@@ -226,7 +237,7 @@ object Sim {
     }
 
     private fun emit(lm: LocationManager, p: LatLon, speed: Double, bearing: Double, acc: Float) {
-        for (prov in providers) {
+        for (prov in if (inner) listOf(LocationManager.GPS_PROVIDER) else providers) {
             val l = Location(prov).apply {
                 latitude = p.lat; longitude = p.lon; altitude = 10.0
                 accuracy = acc
@@ -238,7 +249,8 @@ object Sim {
                     bearingAccuracyDegrees = 5f; speedAccuracyMetersPerSecond = 0.5f; verticalAccuracyMeters = 3f
                 }
             }
-            try { lm.setTestProviderLocation(prov, l) } catch (_: Exception) {}
+            if (inner) { fix = l; LocationHub.feed(l) }
+            else try { lm.setTestProviderLocation(prov, l) } catch (_: Exception) {}
         }
     }
 }
