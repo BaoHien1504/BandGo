@@ -145,9 +145,9 @@ object CameraRoads {
         )
     }
 
-    private val PREFIX = Regex("^(duong|dai lo|song hanh) ")
+    private val PREFIX = Regex("^(duong|pho|dai lo|song hanh) ")
     private val keyCache = java.util.concurrent.ConcurrentHashMap<String, String>()
-    /** Tên để so: không dấu, bỏ "Đường", "Đại lộ", "Song hành" (đường song hành thường là chỗ xe máy chạy). */
+    /** Tên để so: không dấu, bỏ "Đường", "Phố", "Đại lộ", "Song hành" (đường song hành thường là chỗ xe máy chạy). */
     fun key(name: String): String = keyCache.getOrPut(name) {
         var s = fold(name)
         while (true) { val t = s.replace(PREFIX, ""); if (t == s) break; s = t }
@@ -200,7 +200,8 @@ class SignTrip(trip: TripRoute, waysAt: (LatLon) -> List<SignWay>) {
         smooth(lim)
         limits = lim
         val roads = camZones(cam, names)
-        zones = (roads + Cameras.LIST.mapNotNull { c ->
+        val junctions = CameraJunctions.along(names, STEP, { trip.pointAt(it * STEP) }, waysAt).filter { it.first > 20 }.map { Zone(it.first - CAM_AHEAD, it.first + 10, it.second, true) }
+        zones = (roads + junctions + Cameras.LIST.mapNotNull { c ->
             val p = trip.locate(LatLon(c.lat, c.lon))
             if (p.off > c.r || p.along <= 20 || roads.any { p.along >= it.from - 30 && p.along <= it.to + 30 }) null
             else Zone(p.along - CAM_AHEAD, p.along + 10, c.name, true)

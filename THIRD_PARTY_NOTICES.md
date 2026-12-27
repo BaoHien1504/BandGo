@@ -18,6 +18,8 @@ BandGo phát hành theo **AGPL-3.0-or-later**.
 - Ô bản đồ: [OpenFreeMap](https://openfreemap.org), lược đồ © [OpenMapTiles](https://openmaptiles.org)
 - Tìm đường, tìm địa điểm: Valhalla (FOSSGIS), OSRM, Nominatim, Overpass; Vietmap và Goong nếu bạn nhập API Key
 - 28 giao lộ có camera ở TP.HCM: theo danh sách đã đăng báo (Tuổi Trẻ, 20/11/2025), tọa độ từ OpenStreetMap
+- Giao lộ có camera ở Hà Nội: theo danh sách Công an TP Hà Nội công bố (Tiền Phong, 02/04/2026)
+- Giao lộ có camera ở Đà Nẵng: theo các trang tổng hợp năm 2026, chưa có danh sách gốc của công an
 
 Google Maps, Xiaomi, Mi Fitness, Vietmap và Goong là nhãn hiệu của chủ sở hữu tương ứng. BandGo không liên kết với họ.
 

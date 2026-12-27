@@ -16,7 +16,7 @@
 - Search and navigate in the app by motorbike or car, or open places shared from Google Maps
 - Map on the band, or a compact HUD with an arrow or junction diagram (including roundabouts and 5 to 7-way junctions)
 - Vibrates before a turn, timed to your speed
-- Speed limit signs and camera alerts (Ho Chi Minh City)
+- Speed limit signs and camera alerts (Ho Chi Minh City, Hanoi, Da Nang)
 - Simulation mode to try a route first
 - Light and dark themes, Vietnamese and English
 
