@@ -380,7 +380,7 @@ internal fun MainActivity.SignsSheet() {
     )
     Divider()
     line(
-        remember { SignArt.cameraBitmap(108) }, "Camera phạt nguội", "Báo suốt khi đi trên đường có camera",
+        remember { SignArt.cameraBitmap(108) }, "Camera phạt nguội", "Báo suốt khi đi trên đường có thể có camera",
         prefs.showCam, { prefs.showCam = it },
     )
     Text(

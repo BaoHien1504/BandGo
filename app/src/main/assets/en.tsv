@@ -512,9 +512,9 @@ App và band	App and band
 Giới hạn tốc độ	Speed limit
 Giới hạn {#}km/h	Speed limit {0} km/h
 Camera phạt nguội	Traffic camera
-Đường có camera phạt nguội	This road has traffic cameras
+Đường có thể có camera phạt nguội	This road may have traffic cameras
 Sắp tới camera phạt nguội	Traffic camera ahead
-Báo suốt khi đi trên đường có camera	Shown all the way along roads with cameras
+Báo suốt khi đi trên đường có thể có camera	Shown the whole time you are on a road that may have cameras
 Đã dừng dẫn đường, không gửi nữa	Navigation stopped, not sent
 Theo loại xe của chuyến đi: xe máy hoặc ô tô	Matches the trip's vehicle: motorbike or car
 Tốc độ lấy từ OpenStreetMap, chỗ thiếu thì tính theo luật, mức trong khu đông dân cư.	Speed limits come from OpenStreetMap. Where one is missing, the legal limit for built-up areas is used.

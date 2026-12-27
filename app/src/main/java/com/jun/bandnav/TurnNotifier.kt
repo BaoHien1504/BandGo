@@ -85,7 +85,7 @@ object TurnNotifier {
 
     /** Vào đường có camera phạt nguội: band rung một lần. */
     fun showCamera(ctx: Context, z: SignTrip.Zone) =
-        post(ctx, (if (z.junction) "Sắp tới camera phạt nguội" else "Đường có camera phạt nguội").tr(), z.name)
+        post(ctx, (if (z.junction) "Sắp tới camera phạt nguội" else "Đường có thể có camera phạt nguội").tr(), z.name)
 
     private fun post(ctx: Context, title: String, text: String) {
         if (Build.VERSION.SDK_INT >= 33 &&
