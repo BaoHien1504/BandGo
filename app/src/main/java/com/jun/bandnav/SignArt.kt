@@ -7,8 +7,11 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
 
-/** Biển và camera cần hiện lên màn hình band lúc này. [cam]: đang ở đường có camera phạt nguội. */
-data class BandSigns(val limit: SpeedLimit?, val cam: Boolean)
+/**
+ * Biển và camera cần hiện lên màn hình band lúc này. [cam]: đang ở đường có camera phạt nguội.
+ * [camM]: còn bao nhiêu mét tới nút có camera sắp tới, null nếu chưa gần nút nào.
+ */
+data class BandSigns(val limit: SpeedLimit?, val cam: Boolean, val camM: Int? = null)
 
 /** Hình biển tốc độ và camera, dùng chung cho màn hình band và app. */
 object SignArt {
@@ -28,6 +31,22 @@ object SignArt {
         }
         c.drawText(l.kmh.toString(), cx, cy - (t.ascent() + t.descent()) / 2, t)
     }
+
+    /** Hình camera, kèm số mét bên dưới khi sắp tới nút (khung nới rộng ra quanh hình, hình giữ nguyên chỗ). */
+    fun camera(c: Canvas, x: Float, y: Float, size: Float, meters: Int?) {
+        if (meters != null) {
+            val cx = x + size / 2
+            val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = AMBER }
+            c.drawRoundRect(RectF(cx - TAG_W / 2, y - 3f, cx + TAG_W / 2, y + size + TAG_H), 22f, 22f, p)
+            p.apply { color = INK; typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); textAlign = Paint.Align.CENTER; textSize = 25f }
+            c.drawText("${meters}m", cx, y + size + 23f, p)
+        }
+        camera(c, x, y, size)
+    }
+
+    /** Bề ngang khung có số mét, và phần thêm dưới hình camera. */
+    const val TAG_W = 82f
+    const val TAG_H = 35f
 
     fun camera(c: Canvas, x: Float, y: Float, size: Float) {
         val u = size / 32f

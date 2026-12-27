@@ -267,6 +267,7 @@ class MainActivity : ComponentActivity() {
                     ) { Box(Modifier.width(40.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(C.Handle)) }
                     when (sheetLast) {
                         Sheet.ALERT -> AlertSheet()
+                        Sheet.BUZZ -> BuzzSheet()
                         Sheet.VIETMAP -> VietmapSheet()
                         Sheet.GOONG -> GoongSheet()
                         Sheet.MOTO -> MotoSheet()

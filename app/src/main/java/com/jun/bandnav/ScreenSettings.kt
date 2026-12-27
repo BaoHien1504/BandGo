@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material.icons.rounded.WifiTethering
@@ -130,6 +131,8 @@ internal fun MainActivity.MainSettings() {
         SettingRow(Icons.Rounded.Navigation, "Dịch vụ bản đồ", value = prefs.routeKeys.motoOrder().firstOrNull()?.label ?: "Miễn phí") { sheet.value = Sheet.MOTO }
         Divider(54.dp)
         SettingRow(Icons.Rounded.Notifications, "Báo trước", value = alertText()) { sheet.value = Sheet.ALERT }
+        Divider(54.dp)
+        SettingRow(Icons.Rounded.Vibration, "Kiểu rung", value = buzzText()) { sheet.value = Sheet.BUZZ }
         Divider(54.dp)
         SettingRow(Icons.Rounded.WarningAmber, "Tốc độ và camera", value = signsText()) { sheet.value = Sheet.SIGNS }
     }

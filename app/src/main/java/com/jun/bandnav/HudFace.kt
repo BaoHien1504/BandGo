@@ -71,7 +71,7 @@ object HudFace {
         val exit = NavFace.exitNo(g)
         arrow(c, g.maneuver, if (side) 126f else W / 2f, 118f, 156f, mark, bg, exit, exitDeg)
         signs?.limit?.let { SignArt.speed(c, 276f, 78f, 34f, it) }
-        if (signs?.cam == true) SignArt.camera(c, 245f, if (signs.limit != null) 121f else 47f, 62f)
+        if (signs?.cam == true) SignArt.camera(c, 245f, if (signs.limit != null) 121f else 47f, 62f, signs.camM)
 
         distance(c, g, ink, 86f, 288f)
         line(c, street(g, exitDeg), W / 2f, 342f, text(29f, if (near) WHITE else col.dim, bold = true), 21f, W - 36f)
@@ -156,7 +156,7 @@ object HudFace {
         val out = shape?.turnDeg ?: if (g.maneuver == Maneuver.ROUNDABOUT) ringExit(NavFace.exitNo(g), exitDeg) else null
         val ringSigns = signs != null && out != null && out > 20 && out < 125
         // Rẽ phải mà hình đã nhích lên thì mũi tên ngang tầm biển báo: cũng đưa biển sang trái
-        val flipSigns = ringSigns || (signs != null && row && shape == null && g.maneuver in setOf(Maneuver.RIGHT, Maneuver.SLIGHT_RIGHT, Maneuver.SHARP_RIGHT))
+        val flipSigns = ringSigns || (signs != null && (row || signs.camM != null) && shape == null && g.maneuver in setOf(Maneuver.RIGHT, Maneuver.SLIGHT_RIGHT, Maneuver.SHARP_RIGHT))
         val up = if (!row) 0f else if (shape != null) lift(if (signs != null) 300f else 286f, shape.turnDeg) else when (g.maneuver) {
             Maneuver.LEFT, Maneuver.RIGHT -> 42f
             Maneuver.SLIGHT_LEFT, Maneuver.SLIGHT_RIGHT -> 36f
@@ -173,7 +173,7 @@ object HudFace {
         distance(c, g, WHITE, 70f, 76f)
         line(c, street(g, shape?.takeIf { it.ring }?.turnDeg ?: exitDeg), W / 2f, 121f, text(27f, WHITE), 20f, W - 44f)
         signs?.limit?.let { SignArt.speed(c, if (flipSigns) 50f else 286f, 184f, 32f, it) }
-        if (signs?.cam == true) SignArt.camera(c, if (flipSigns) 20f else 256f, if (signs.limit != null) 222f else 154f, 60f)
+        if (signs?.cam == true) SignArt.camera(c, if (flipSigns) 20f else 256f, if (signs.limit != null) 222f else 154f, 60f, signs.camM)
         val then2 = g.thenStreet?.takeIf { it.isNotBlank() }
         if (g.thenManeuver != null && then2 != null) {
             c.drawRect(0f, 374f, W.toFloat(), 434f, Paint().apply { color = TEAL_DARK })

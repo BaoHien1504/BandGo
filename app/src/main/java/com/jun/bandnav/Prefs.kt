@@ -206,6 +206,16 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("directBuzz", true)
         set(v) = sp.edit().putBoolean("directBuzz", v).apply()
 
+    /** Số nhịp rung khi sắp rẽ, 1–3 (chỉ khi [directBuzz]). */
+    var turnPulses: Int
+        get() = sp.getInt("turnPulses", 1).coerceIn(1, 3)
+        set(v) = sp.edit().putInt("turnPulses", v).apply()
+
+    /** Số nhịp rung khi báo camera, 1–3 (chỉ khi [directBuzz]). */
+    var camPulses: Int
+        get() = sp.getInt("camPulses", 1).coerceIn(1, 3)
+        set(v) = sp.edit().putInt("camPulses", v).apply()
+
 
     /** Báo khi có bản mới (xem [Updates]). */
     var updateOn: Boolean

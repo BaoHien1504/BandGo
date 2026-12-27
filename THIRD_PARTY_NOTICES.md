@@ -20,7 +20,7 @@ BandGo phát hành theo **AGPL-3.0-or-later**.
 - 28 giao lộ có camera ở TP.HCM: theo danh sách đã đăng báo (Tuổi Trẻ, 20/11/2025), tọa độ từ OpenStreetMap
 - Giao lộ có camera ở Hà Nội: theo danh sách Công an TP Hà Nội công bố (Tiền Phong, 02/04/2026)
 - Giao lộ có camera ở Đà Nẵng: theo các trang tổng hợp năm 2026, chưa có danh sách gốc của công an
-- Camera trên Quốc lộ 51 (Phú Mỹ – Vũng Tàu): phạm vi theo báo chí (VTV, Thanh Niên, 12/04/2021); tên nút theo báo và trang tổng hợp, mới có 6 trong 18 nút; tọa độ từ OpenStreetMap
+- Camera trên Quốc lộ 51 (Phú Mỹ – Vũng Tàu): phạm vi theo báo chí (VTV, Thanh Niên, 12/04/2021); tên nút theo báo và trang tổng hợp, mới có 6 trong 18 nút; 6 ngã ghi "đèn tín hiệu" là ngã có đèn trên OpenStreetMap, chưa có nguồn xác nhận camera; tọa độ từ OpenStreetMap
 
 Google Maps, Xiaomi, Mi Fitness, Vietmap và Goong là nhãn hiệu của chủ sở hữu tương ứng. BandGo không liên kết với họ.
 

@@ -100,12 +100,12 @@ object BandLink {
     fun sendNavFace(
         ctx: Context, mac: String, keyHex: String, face: ByteArray, navPrefix: String,
         log: (String) -> Unit, progress: (Int) -> Unit,
-        buzzMs: Long = 0, onBuzz: () -> Unit = {}, done: (Result<FaceResult>) -> Unit,
+        buzz: LongArray? = null, onBuzz: () -> Unit = {}, done: (Result<FaceResult>) -> Unit,
     ) = runAsync(ctx, mac, keyHex, log, done) { io, _, _ ->
         val t0 = System.currentTimeMillis()
         val id = FacePacker.faceIdOf(face)
         // Rung sau khi đã đổi mặt: nhìn xuống là thấy ngay chỉ dẫn mới
-        fun ring() { if (buzzMs > 0 && io.alive) { onBuzz(); BandBuzz.send(io, buzzMs) } }
+        fun ring() { if (buzz != null && io.alive) { onBuzz(); BandBuzz.send(io, buzz) } }
         val before = WatchfaceInstaller.list(io)
         if (before == null) log("Band không trả danh sách mặt đồng hồ")
         else log("← Band có ${before.size} mặt đồng hồ, đang dùng: ${before.firstOrNull { it.active }?.let { "${it.name} (${it.id})" } ?: "?"}")
@@ -140,13 +140,13 @@ object BandLink {
         Result.Ok(FaceResult(id, prevActive, ms))
     }
 
-    /** Chỉ bảo band rung, không đổi gì trên màn hình. [ms] = 0: chỉ bảo ngừng rung. */
+    /** Chỉ bảo band rung, không đổi gì trên màn hình. [pattern] xem [BandBuzz.send]; null: chỉ bảo ngừng rung. */
     fun buzz(
-        ctx: Context, mac: String, keyHex: String, ms: Long, last: Boolean,
+        ctx: Context, mac: String, keyHex: String, pattern: LongArray?, last: Boolean,
         log: (String) -> Unit, done: (Result<Unit>) -> Unit,
     ) = runAsync(ctx, mac, keyHex, log, done, last = last) { io, _, _ ->
-        if (ms > 0) BandBuzz.send(io, ms) else BandBuzz.stop(io)
-        Result.Ok(Unit)
+        if (pattern != null) BandBuzz.send(io, pattern) else BandBuzz.stop(io)
+        if (BandBuzz.needStop) Result.Error("Mất kết nối lúc band đang rung") else Result.Ok(Unit)
     }
 
     /** Trả lại mặt đồng hồ cũ và xóa mọi mặt dẫn đường. */
@@ -250,9 +250,11 @@ object BandLink {
 
             session.start()
             val versionDeadline = SystemClock.elapsedRealtime() + 4000
-            while (session.state == XiaomiSession.State.WAIT_VERSION && SystemClock.elapsedRealtime() < versionDeadline) {
+            while (io.alive && session.state == XiaomiSession.State.WAIT_VERSION && SystemClock.elapsedRealtime() < versionDeadline) {
                 Thread.sleep(50)
             }
+            // Band ngắt ngay sau khi mở: báo lỗi luôn, đừng chờ hết 4 giây rồi thử giao thức cũ
+            if (!io.alive) return Result.Error("Band ngắt kết nối ngay khi vừa mở, thử lại nhé")
             session.onVersionTimeout()
 
             val auth = io.awaitAuth(12_000)

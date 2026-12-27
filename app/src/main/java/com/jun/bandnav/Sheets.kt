@@ -31,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import com.jun.bandnav.ui.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,12 +46,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jun.bandnav.band.BandBuzz
 import com.jun.bandnav.ui.C
 import com.jun.bandnav.ui.Divider
 
 // Các bảng trượt từ dưới lên: báo trước, dịch vụ bản đồ, API Key, giao diện.
 
-internal enum class Sheet { ALERT, VIETMAP, GOONG, MOTO, THEME, FAR, LOG_DAYS, PREVIEW, SYNC, LANG, SIGNS, HUD, ABOUT, UPDATE }
+internal enum class Sheet { ALERT, BUZZ, VIETMAP, GOONG, MOTO, THEME, FAR, LOG_DAYS, PREVIEW, SYNC, LANG, SIGNS, HUD, ABOUT, UPDATE }
 
 /** Trang của Goong hướng dẫn tạo API Key. */
 internal fun MainActivity.openGoongHelp() {
@@ -437,16 +439,27 @@ internal fun MainActivity.AlertSheet() {
             prefs.adaptiveAlert = false; prefs.alertMeters = m; prefsTick.intValue++; sheet.value = null
         }
     }
-    Text("Kiểu báo", color = C.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp, bottom = 4.dp))
-    BuzzOption()
 }
 
-/** Rung thẳng tới band hay qua thông báo, và nút rung thử. */
+private val PULSES = listOf("1 nhịp", "2 nhịp", "3 nhịp")
+
+internal fun MainActivity.buzzText(): String {
+    prefsTick.intValue
+    val t = prefs.turnPulses
+    val c = prefs.camPulses
+    return when {
+        !prefs.directBuzz -> "Qua thông báo"
+        t == c || !prefs.showCam -> PULSES[t - 1]
+        else -> "$t và $c nhịp"
+    }
+}
+
+/** Rung thẳng tới band hay qua thông báo, số nhịp cho từng loại báo, và nút rung thử. */
 @Composable
-private fun MainActivity.BuzzOption() {
+internal fun MainActivity.BuzzSheet() {
     var only by remember { mutableStateOf(prefs.directBuzz) }
-    var testing by remember { mutableStateOf(false) }
-    var msg by remember { mutableStateOf<String?>(null) }
+    Text("Kiểu rung", color = C.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+    Text("Mỗi loại một số nhịp, không nhìn vẫn phân biệt được.", color = C.Dim, fontSize = 13.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text("Chỉ rung", color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
@@ -454,17 +467,53 @@ private fun MainActivity.BuzzOption() {
         }
         AppSwitch(only, "Chỉ rung") { only = it; prefs.directBuzz = it; prefsTick.intValue++ }
     }
-    if (only) Text(
-        if (testing) "Đang gửi…" else "Rung thử", color = if (testing) C.Dim else C.Accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.clickable(enabled = !testing) {
-            testing = true; msg = null
-            prefs.log("── Rung thử ──")
-            com.jun.bandnav.band.BandLink.buzz(applicationContext, prefs.deviceMac, prefs.authKey, com.jun.bandnav.band.BandBuzz.TURN, last = true, log = { prefs.log(it) }) { r ->
-                runOnUiThread { testing = false; msg = (r as? com.jun.bandnav.band.BandLink.Result.Error)?.let { "✗ ${it.message}" } }
+    if (!only) return
+    // Đang rung thử một loại thì khóa cả hai nút: band chỉ nhận một kết nối mỗi lúc
+    val testing = remember { mutableStateOf<String?>(null) }
+    Divider()
+    PulseGroup("Sắp rẽ", "Khi gần tới ngã rẽ", prefs.turnPulses, { prefs.turnPulses = it }, BandBuzz::turn, testing)
+    Divider()
+    PulseGroup("Camera phạt nguội", "Khi vào đường hoặc sắp tới nút có camera", prefs.camPulses, { prefs.camPulses = it }, BandBuzz::camera, testing)
+}
+
+/** Rung thử. Mất kết nối giữa lúc rung thì nối lại để bảo dừng (tối đa 3 lần), không thì band rung mãi. */
+private fun MainActivity.tryBuzz(pattern: LongArray?, left: Int = 3, done: (String?) -> Unit) {
+    com.jun.bandnav.band.BandLink.buzz(applicationContext, prefs.deviceMac, prefs.authKey, pattern, last = true, log = { prefs.log(it) }) { r ->
+        val err = (r as? com.jun.bandnav.band.BandLink.Result.Error)?.message
+        runOnUiThread {
+            if (BandBuzz.needStop && left > 0) {
+                prefs.log("Mất kết nối lúc band đang rung, nối lại để dừng (lần ${4 - left}/3)")
+                android.os.Handler(mainLooper).postDelayed({ tryBuzz(null, left - 1) { e -> done(e ?: err) } }, 1000)
+            } else done(err)
+        }
+    }
+}
+
+@Composable
+private fun MainActivity.PulseGroup(title: String, sub: String, start: Int, set: (Int) -> Unit, pattern: (Int) -> LongArray, testing: MutableState<String?>) {
+    var n by remember { mutableIntStateOf(start) }
+    var msg by remember { mutableStateOf<String?>(null) }
+    Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        // Hình của nhịp rung: vạch dài ngắn theo thời gian rung
+        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            pattern(n).filterIndexed { i, _ -> i % 2 == 0 }.forEach { ms ->
+                Box(Modifier.width((ms / 15).toInt().coerceIn(16, 60).dp).height(8.dp).clip(RoundedCornerShape(4.dp)).background(C.Accent))
             }
-        }.padding(vertical = 10.dp),
+        }
+    }
+    Text(sub, color = C.Dim, fontSize = 13.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 2.dp, bottom = 10.dp))
+    Segments(PULSES, n - 1) { n = it + 1; set(n); prefsTick.intValue++ }
+    val mine = testing.value == title
+    Text(
+        if (mine) "Đang gửi…" else "Rung thử", color = if (testing.value != null) C.Dim else C.Accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.clickable(enabled = testing.value == null) {
+            testing.value = title; msg = null
+            prefs.log("── Rung thử ──")
+            tryBuzz(pattern(n)) { err -> testing.value = null; msg = err?.let { "✗ $it" } }
+        }.padding(vertical = 12.dp),
     )
-    msg?.let { Text(it, color = C.Red, fontSize = 13.sp, lineHeight = 18.sp) }
+    msg?.let { Text(it, color = C.Red, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(bottom = 10.dp)) }
 }
 
 internal val RATE_NAMES = listOf("Tiết kiệm", "Vừa", "Dày", "Tự chọn")

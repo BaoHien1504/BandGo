@@ -145,9 +145,12 @@ internal fun MainActivity.ActiveNavSection(battery: String?, onBand: () -> Unit)
     val done = t?.let { SelfNav.along.coerceIn(0.0, it.length) } ?: 0.0
     // Đang ở đường có camera phạt nguội: ghi tên đường, suốt đoạn đó
     val cam = if (prefs.showCam) RoadSigns.current?.camAt(SelfNav.along) else null
-    if (cam != null) Column(Modifier.padding(bottom = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(C.Orange.copy(alpha = if (C.dark) 0.18f else 0.12f)).padding(horizontal = 14.dp, vertical = 10.dp)) {
-        Text(if (cam.junction) "Sắp tới camera phạt nguội" else "Đường có camera phạt nguội", color = C.Orange, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
-        Text(cam.name, color = C.Dim, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    if (cam != null) Row(Modifier.padding(bottom = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(C.Orange.copy(alpha = if (C.dark) 0.18f else 0.12f)).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(if (cam.junction) "Sắp tới camera phạt nguội" else "Đường có camera phạt nguội", color = C.Orange, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
+            Text(cam.name, color = C.Dim, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        cam.left(SelfNav.along)?.let { Text(km(it), color = C.Orange, fontSize = 24.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(start = 12.dp)) }
     }
 
     // Giờ đến, quãng còn lại, tiến độ

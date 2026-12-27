@@ -172,7 +172,7 @@ internal fun MainActivity.SimScreen() {
                 }
                 Text("Tốc độ giả lập", color = C.Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 14.dp, bottom = 8.dp))
                 Column(verticalArrangement = gap) {
-                    for (pair in listOf(20, 30, 40, 60).chunked(2)) Row(horizontalArrangement = gap) {
+                    for (pair in listOf(20, 30, 40, 60, 80, 100).chunked(2)) Row(horizontalArrangement = gap) {
                         for (v in pair) SmallChip("${v}km/h", speed == v, Modifier.weight(1f)) { speed = v; Sim.speedKmh = v }
                     }
                 }

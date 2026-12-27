@@ -157,7 +157,7 @@ class TurnEngine(private val ctx: Context) {
             // HUD: cập nhật số mét dày hơn khi gần tới. Band đang bận thì chờ, để lúc gửi là số mới nhất
             // Mức "Dày", "Tự chọn": mốc từ 500 m trở vào, dùng cho cả bản đồ lẫn HUD
             (plan.marks.isNotEmpty() || (!prefs.sendImage && plan.classicHud)) && d != null && sent.isNotEmpty() && (Stage.TUNNEL !in sent || Stage.ALERT in sent) &&
-                !(g.maneuver == Maneuver.ARRIVE && d <= ARRIVE_SOON_M) && !sending && pending.get() == null && now - lastSendEnd >= MIN_GAP_MS &&
+                !(g.maneuver == Maneuver.ARRIVE && d <= ARRIVE_SOON_M) && !sending && !pending.waiting && now - lastSendEnd >= MIN_GAP_MS &&
                 (if (plan.classicHud) HudSteps.due(d, sentDist, speed, alert, Stage.ALERT in sent, plan.last100)
                 else plan.due(d, sentDist, speed, alert, Stage.ALERT in sent)) -> Stage.HUD
             else -> null
@@ -189,18 +189,18 @@ class TurnEngine(private val ctx: Context) {
         if (SelfNav.active && g.maneuver == Maneuver.ARRIVE && d != null && d <= ARRIVE_SOON_M) {
             // Còn vài chục mét là tới: rung ngay, còn ảnh thì chờ xem có tới nơi luôn không,
             // để màn hình đến nơi lên band ngay thay vì xếp hàng sau ảnh "30m"
-            submit {
-                if (stage == Stage.ALERT && !Sim.previewOnly) alertAlone(turnAlert(g))
+            submit(if (stage == Stage.ALERT) turnAlert(g) else null) { alert ->
+                if (alert != null && !Sim.previewOnly) alertAlone(alert)
                 var waited = 0
-                while (!arriving && !stale() && pending.get() == null && waited < ARRIVE_WAIT_MS) { SystemClock.sleep(200); waited += 200 }
-                if (!arriving && !stale() && pending.get() == null) buildAndSend(g, loc, bearing, nearTurn, null, near = true)
+                while (!arriving && !stale() && !pending.waiting && waited < ARRIVE_WAIT_MS) { SystemClock.sleep(200); waited += 200 }
+                if (!arriving && !stale() && !pending.waiting) buildAndSend(g, loc, bearing, nearTurn, null, near = true)
             }
             return
         }
         val shown = if (stage == Stage.TUNNEL) g.copy(distanceText = "khi ra hầm") else g
         val alerting = stage == Stage.ALERT || stage == Stage.EARLY || stage == Stage.TUNNEL
         val near = Stage.ALERT in sent   // HUD: đã tới mốc báo rẽ thì đổi nền
-        submit { buildAndSend(shown, loc, bearing, nearTurn, if (alerting) turnAlert(shown) else null, near) }
+        submit(if (alerting) turnAlert(shown) else null) { alert -> buildAndSend(shown, loc, bearing, nearTurn, alert, near) }
     }
 
     // ---------------------------------------------------------------- Biển tốc độ, camera phạt nguội
@@ -208,6 +208,8 @@ class TurnEngine(private val ctx: Context) {
     private val camWatch = CamWatch(CAM_GAP_M)
     /** Màn hình band đang hiện hình camera. */
     @Volatile private var camOnBand = false
+    /** Số mét tới nút camera đang hiện trên band, null nếu không hiện số. */
+    @Volatile private var camShown: Int? = null
     @Volatile private var submittedAt = 0L
 
     /** Biển cần hiện trên band lúc này (chỉ khi BandGo tự dẫn đường). */
@@ -216,8 +218,10 @@ class TurnEngine(private val ctx: Context) {
         val s = RoadSigns.current ?: return null
         val a = SelfNav.along
         val limit = if (prefs.showSpeed) s.limitAt(a) else null
-        val cam = prefs.showCam && s.camAt(a) != null
-        return if (limit == null && !cam) null else BandSigns(limit, cam)
+        val cam = if (prefs.showCam) s.camAt(a) else null
+        // Làm tròn 50m: hình trên band đứng yên giữa hai lần gửi, ghi số lẻ chỉ gây hiểu lầm
+        val left = cam?.left(a)?.let { (Math.round(it / 50) * 50).toInt().coerceAtLeast(50) }
+        return if (limit == null && cam == null) null else BandSigns(limit, cam != null, left)
     }
 
     /** Gọi mỗi lần có vị trí mới khi tự dẫn đường, sau [onGuidance]: rung khi vào đường có camera, dọn hình khi đã ra khỏi. */
@@ -229,15 +233,20 @@ class TurnEngine(private val ctx: Context) {
         val cam = if (prefs.showCam) s.camAt(a) else null
         val due = camWatch.due(s.tripId, a, cam)
         // Đang có việc gửi khác chờ (thường là báo rẽ): nhường, lần có vị trí kế tiếp xét lại
-        if (pending.get() != null || SystemClock.elapsedRealtime() - submittedAt < 1500) return
+        if (pending.waiting || SystemClock.elapsedRealtime() - submittedAt < 1500) return
         if (cam != null && due) {
             camWatch.done(a, cam)
             prefs.log((if (cam.junction) "Sắp tới camera phạt nguội: " else "Vào đường có camera phạt nguội: ") + cam.name)
-            val alert = Alert(BandBuzz.CAMERA) { TurnNotifier.showCamera(ctx, cam) }
-            if (!resend(g, alert) && !Sim.previewOnly) submit { alertAlone(alert) }
+            val alert = Alert(BandBuzz.camera(prefs.camPulses), { SelfNav.active && SelfNav.along <= cam.to }) { TurnNotifier.showCamera(ctx, cam) }
+            if (!resend(g, alert) && !Sim.previewOnly) submit(alert) { it?.let(::alertAlone) }
         } else if (cam == null && camOnBand && camWatch.out) {
             camOnBand = false
             resend(g)
+        } else camShown?.let { shown ->
+            // Đang hiện số mét: gần tới thì đổi số một lần, qua nút thì bỏ số. Không rung
+            if (sending || SystemClock.elapsedRealtime() - lastSendEnd < MIN_GAP_MS) return
+            val left = cam?.left(a)
+            if (left == null || (left in 50.0..125.0 && shown > 150) || left > shown + 100) { camShown = null; resend(g) }
         }
     }
 
@@ -251,7 +260,7 @@ class TurnEngine(private val ctx: Context) {
         if (!still.update(LatLon(loc.latitude, loc.longitude), if (loc.hasAccuracy()) loc.accuracy else 99f, now)) return
         if (arriving || sent.isEmpty() || (!prefs.enabled && Sim.state == Sim.State.IDLE)) return
         // Đang có việc gửi khác: để lần có vị trí kế tiếp
-        if (pending.get() != null || now - submittedAt < 1500) return
+        if (pending.waiting || now - submittedAt < 1500) return
         val g = (if (SelfNav.active) SelfNav.guidance else lastGuide) ?: return
         still.handled()
         if (resend(g)) prefs.log("Đứng yên 20 giây, cập nhật band tại chỗ")
@@ -267,13 +276,13 @@ class TurnEngine(private val ctx: Context) {
         val loc = bestLocation()
         val bearing = travelBearing(loc)
         val near = Stage.ALERT in sent
-        submit { buildAndSend(g, loc, bearing, d != null && d <= MAP_MAX_M, alert, near) }
+        submit(alert) { buildAndSend(g, loc, bearing, d != null && d <= MAP_MAX_M, it, near) }
         return true
     }
 
     /** Quên các mốc đã gửi: chỉ dẫn kế tiếp luôn được vẽ và gửi lại. */
     fun restartSteps() {
-        camWatch.reset(); camOnBand = false
+        camWatch.reset(); camOnBand = false; camShown = null
         stepKey = null; stepManeuver = null; stepNames = emptyList(); stepDist = null
         sent.clear(); kmBand = null; sentDist = null
         lastSentSig = null; lastSentPx = null
@@ -317,7 +326,7 @@ class TurnEngine(private val ctx: Context) {
     }
 
     /** Chỉ giữ việc gửi mới nhất: nếu band đang bận, việc cũ chưa làm sẽ bị thay. */
-    private val pending = java.util.concurrent.atomic.AtomicReference<Runnable?>(null)
+    private val pending = JobBox<Alert> { it.alive() }
     /** Tăng mỗi khi hết dẫn đường: việc gửi thuộc lần trước phải bỏ, kể cả khi đang làm dở. */
     @Volatile private var navGen = 0
     /** Lần dẫn đường của việc đang chạy (chỉ dùng trên luồng [worker]). */
@@ -329,18 +338,14 @@ class TurnEngine(private val ctx: Context) {
     /** Luồng gửi đang làm việc. */
     @Volatile private var sending = false
 
-    private fun submit(work: Runnable) {
+    private fun submit(alert: Alert?, work: (Alert?) -> Unit) {
         submittedAt = SystemClock.elapsedRealtime()
         val gen = navGen
-        val job = Runnable { jobGen = gen; if (!stale()) work.run() }
-        if (pending.getAndSet(job) == null) {
+        if (pending.put(alert) { a -> jobGen = gen; if (!stale()) work(a?.takeIf { it === alert || it.alive() }) }) {
             worker.execute {
                 sending = true
                 try {
-                    while (true) {
-                        val j = pending.getAndSet(null) ?: break
-                        j.run()
-                    }
+                    while (pending.runNext()) Unit
                 } finally { sending = false }
             }
         }
@@ -351,7 +356,7 @@ class TurnEngine(private val ctx: Context) {
         lastManeuver = Maneuver.ARRIVE
         lastDist = 0
         if (destName != null) lastStreet = destName
-        pending.set(null)
+        pending.clear()
         arriving = true
     }
 
@@ -384,7 +389,7 @@ class TurnEngine(private val ctx: Context) {
         lastSample = null
         cache = null
         navGen++
-        pending.set(null)
+        pending.clear()
         if (Sim.previewOnly) {
             // Chạy thử không gửi lên band: chỉ hiện màn hình đến nơi trong app
             if (arrived) BandShot.set(NavFace.drawArrival(destName, distText(tripDist), durText(tripMs), col = bandColors(), hud = !prefs.sendImage), "Đã đến nơi")
@@ -421,7 +426,7 @@ class TurnEngine(private val ctx: Context) {
             // Có chỉ dẫn mới (dẫn đường lại ngay): nhường, lần kết thúc sau sẽ trả
             val until = SystemClock.elapsedRealtime() + RESTORE_WAITS[i]
             while (SystemClock.elapsedRealtime() < until) {
-                if (pending.get() != null) return false
+                if (pending.waiting) return false
                 SystemClock.sleep(300)
             }
         }
@@ -621,9 +626,9 @@ class TurnEngine(private val ctx: Context) {
     }
 
     /** Một lần báo rung: nhịp rung riêng của band, hoặc thông báo điện thoại để Mi Fitness chuyển lên band. */
-    private class Alert(val ms: Long, val notify: () -> Unit)
+    private class Alert(val pattern: LongArray, val alive: () -> Boolean, val notify: () -> Unit)
 
-    private fun turnAlert(g: Guidance) = Alert(BandBuzz.TURN) { TurnNotifier.show(ctx, g) }
+    private fun turnAlert(g: Guidance) = Alert(BandBuzz.turn(prefs.turnPulses), { stepKey == g.key }) { TurnNotifier.show(ctx, g) }
 
     /** Báo rung mà không gửi ảnh (chạy trên luồng [worker]). */
     private fun alertAlone(a: Alert) {
@@ -631,7 +636,7 @@ class TurnEngine(private val ctx: Context) {
         val gap = SystemClock.elapsedRealtime() - lastSendEnd
         if (gap < MIN_GAP_MS) SystemClock.sleep(MIN_GAP_MS - gap)
         if (arriving || stale()) return
-        val r = await<Unit> { done -> BandLink.buzz(ctx, prefs.deviceMac, prefs.authKey, a.ms, last = false, log = { prefs.log(it) }, done = done) }
+        val r = await<Unit> { done -> BandLink.buzz(ctx, prefs.deviceMac, prefs.authKey, a.pattern, last = false, log = { prefs.log(it) }, done = done) }
         lastSendEnd = SystemClock.elapsedRealtime()
         if (BandBuzz.needStop) stopBuzz()
         else if (r is BandLink.Result.Error) buzzFailed(a)
@@ -643,7 +648,7 @@ class TurnEngine(private val ctx: Context) {
             if (!BandBuzz.needStop) return
             prefs.log("Mất kết nối lúc band đang rung, nối lại để dừng (lần $i/3)")
             SystemClock.sleep(1000)
-            await<Unit> { done -> BandLink.buzz(ctx, prefs.deviceMac, prefs.authKey, 0, last = false, log = { prefs.log(it) }, done = done) }
+            await<Unit> { done -> BandLink.buzz(ctx, prefs.deviceMac, prefs.authKey, null, last = false, log = { prefs.log(it) }, done = done) }
             lastSendEnd = SystemClock.elapsedRealtime()
         }
     }
@@ -675,10 +680,11 @@ class TurnEngine(private val ctx: Context) {
             val signs = bandSigns()
             val (screen, kind) = render(g, loc, bearing, nearTurn, test = false, signs = signs, near = near)
             camOnBand = signs?.cam == true
+            camShown = signs?.camM
             // Bỏ qua nếu màn hình gần như y hệt lần vừa gửi (cùng chữ trên banner, khác < 1,5% điểm ảnh)
             val px = IntArray(screen.width * screen.height)
             screen.getPixels(px, 0, screen.width, 0, 0, screen.width, screen.height)
-            val sig = listOf(g.maneuver, g.distanceText, g.street, g.thenManeuver, g.thenStreet, g.eta, signs?.limit, signs?.cam).joinToString("|")
+            val sig = listOf(g.maneuver, g.distanceText, g.street, g.thenManeuver, g.thenStreet, g.eta, signs?.limit, signs?.cam, signs?.camM).joinToString("|")
             val prevPx = lastSentPx
             if (!vibrate && sig == lastSentSig && prevPx != null && prevPx.size == px.size && prefs.lastNavFaceId != null) {
                 var diff = 0
@@ -721,13 +727,13 @@ class TurnEngine(private val ctx: Context) {
             markSending()
             r = await { done ->
                 BandLink.sendNavFace(ctx, prefs.deviceMac, prefs.authKey, face, NavFace.ID_PREFIX,
-                    log = { prefs.log(it) }, progress = {}, done = done, buzzMs = buzz?.ms ?: 0, onBuzz = { buzz = null })
+                    log = { prefs.log(it) }, progress = {}, done = done, buzz = buzz?.pattern, onBuzz = { buzz = null })
             }
             lastSendEnd = SystemClock.elapsedRealtime()
             if (BandBuzz.needStop) stopBuzz()
             if (r is BandLink.Result.Ok) break
             // Đã có chỉ dẫn mới hơn chờ gửi thì bỏ lần này, gửi cái mới
-            if (pending.get() != null) { prefs.log("Có chỉ dẫn mới hơn, bỏ lần gửi lỗi này"); buzz?.let { buzzFailed(it) }; return }
+            if (pending.waiting) { prefs.log("Có chỉ dẫn mới hơn, bỏ lần gửi lỗi này"); buzz?.let { buzzFailed(it) }; return }
             if (attempt < 3) {
                 val wait = if (attempt == 1) 3000L else 5000L
                 prefs.log("Gửi lỗi, thử lại sau ${wait / 1000} giây (lần ${attempt + 1}/3)…")

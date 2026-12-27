@@ -89,6 +89,13 @@ object Cameras {
         Camera("Quốc lộ 51 – Đường vào cảng Cái Mép", 10.56391, 107.05936, 60.0, true),
         Camera("Quốc lộ 51 – Hội Bài – Châu Pha", 10.51852, 107.08541, 60.0, true),
         Camera("Võ Nguyên Giáp – Trường Sa", 10.43908, 107.16217, 60.0, true),
+        // Các ngã có đèn tín hiệu khác trên đoạn này: QL51 dùng đèn tự nhận diện vi phạm, nhưng chưa có danh sách từng nút
+        Camera("Quốc lộ 51 – Hoàng Diệu (đèn tín hiệu)", 10.60559, 107.05474, 60.0, true),
+        Camera("Quốc lộ 51 – Nguyễn Văn Linh (đèn tín hiệu)", 10.59983, 107.05467, 60.0, true),
+        Camera("Quốc lộ 51 – Trần Hưng Đạo (đèn tín hiệu)", 10.58814, 107.05515, 60.0, true),
+        Camera("Quốc lộ 51 – Nguyễn Huệ (đèn tín hiệu)", 10.57764, 107.05537, 60.0, true),
+        Camera("Quốc lộ 51 – Hoàng Sa (đèn tín hiệu)", 10.49988, 107.10041, 60.0, true),
+        Camera("Quốc lộ 51 – Cách Mạng Tháng Tám (đèn tín hiệu)", 10.49951, 107.15736, 60.0, true),
         Camera("Điện Biên Phủ – Nguyễn Thông", 10.77786, 106.68489),
         Camera("Điện Biên Phủ – Bà Huyện Thanh Quan", 10.77897, 106.68609),
         Camera("Điện Biên Phủ – Trương Định", 10.78006, 106.68722),
@@ -221,7 +228,10 @@ class CamWatch(private val gap: Int) {
 /** Tốc độ và camera dọc một lộ trình. */
 class SignTrip(trip: TripRoute, waysAt: (LatLon) -> List<SignWay>) {
     /** Đoạn cần báo camera. [junction]: chỉ là một giao lộ phía trước, không phải cả đường. [own]: xem [Camera.own]. */
-    class Zone(val from: Double, val to: Double, val name: String, val junction: Boolean, val own: Boolean = false)
+    class Zone(val from: Double, val to: Double, val name: String, val junction: Boolean, val own: Boolean = false) {
+        /** Còn bao nhiêu mét tới nút, null nếu là cả đường hoặc đã tới nút. */
+        fun left(along: Double): Double? = if (junction) (to - PAST - along).takeIf { it > 0 } else null
+    }
 
     val tripId = trip.createdAt
     private val limits: Array<SpeedLimit?>
@@ -248,11 +258,11 @@ class SignTrip(trip: TripRoute, waysAt: (LatLon) -> List<SignWay>) {
         smooth(lim)
         limits = lim
         val roads = camZones(cam, names)
-        val junctions = CameraJunctions.along(names, STEP, { trip.pointAt(it * STEP) }, waysAt).filter { it.first > 20 }.map { Zone(it.first - CAM_AHEAD, it.first + 10, it.second, true) }
+        val junctions = CameraJunctions.along(names, STEP, { trip.pointAt(it * STEP) }, waysAt).filter { it.first > 20 }.map { Zone(it.first - CAM_AHEAD, it.first + PAST, it.second, true) }
         zones = (roads + junctions + Cameras.LIST.mapNotNull { c ->
             val p = trip.locate(LatLon(c.lat, c.lon))
             if (p.off > c.r || p.along <= 20 || !c.own && roads.any { p.along >= it.from - 30 && p.along <= it.to + 30 }) null
-            else Zone(p.along - CAM_AHEAD, p.along + 10, c.name, true, c.own)
+            else Zone(p.along - CAM_AHEAD, p.along + PAST, c.name, true, c.own)
         }).sortedBy { it.from }
     }
 
@@ -276,6 +286,8 @@ class SignTrip(trip: TripRoute, waysAt: (LatLon) -> List<SignWay>) {
         const val STEP = 15.0
         /** Giao lộ lẻ có camera: báo trước chừng này mét. */
         const val CAM_AHEAD = 300.0
+        /** Qua nút chừng này mét thì thôi báo. */
+        const val PAST = 10.0
         private const val MAX_OFF = 18.0
         /** Đoạn ngắn hơn chừng này (qua ngã giao) thì giữ số của đoạn trước. */
         private const val MIN_RUN = 4

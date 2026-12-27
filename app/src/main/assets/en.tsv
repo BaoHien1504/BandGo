@@ -520,7 +520,6 @@ Theo loại xe của chuyến đi: xe máy hoặc ô tô	Matches the trip's vehi
 Tốc độ lấy từ OpenStreetMap, chỗ thiếu thì tính theo luật, mức trong khu đông dân cư.	Speed limits come from OpenStreetMap. Where one is missing, the legal limit for built-up areas is used.
 Bản đồ chỉ để tham khảo, xin luôn chú ý biển báo trên đường.	The map is for reference only. Always watch for the signs on the road.
 Camera báo theo nguồn sưu tầm.	Camera alerts are based on collected sources.
-Kiểu báo	Alert style
 Rung thử	Test vibration
 Đã gửi lệnh rung	Vibration command sent
 Chỉ rung	Vibrate only
@@ -639,6 +638,18 @@ Ra chỗ thoáng rồi chờ thêm một chút	Move to an open area and wait a l
 Đang sai khoảng {}m, nên ra chỗ thoáng	Off by about {0}m, try an open area
 Đang sai khoảng {}km, nên ra chỗ thoáng	Off by about {0}km, try an open area
 Xem trước, không cần đi thật	Preview without going anywhere
+Kiểu rung	Vibration
+Mỗi loại một số nhịp, không nhìn vẫn phân biệt được.	Give each alert its own number of pulses so you can tell them apart by feel.
+Sắp rẽ	Before a turn
+Khi gần tới ngã rẽ	When you are close to a turn
+Khi vào đường hoặc sắp tới nút có camera	When entering a camera road or nearing a camera junction
+1 nhịp	1 pulse
+2 nhịp	2 pulses
+3 nhịp	3 pulses
+{} và {} nhịp	{0} and {1} pulses
+Qua thông báo	Via notification
+Mất kết nối lúc band đang rung	Lost connection while the band was vibrating
+Band ngắt kết nối ngay khi vừa mở, thử lại nhé	The band closed the connection right away, please try again
 ▶ Chuyến tới {}	▶ Trip to {0}
 ── Kiểm tra kết nối ──	── Test connection ──
 ── Gửi thử mặt đồng hồ ──	── Send test watch face ──
@@ -998,7 +1009,7 @@ Sắp tới camera phạt nguội: {}	Traffic camera ahead: {0}
 Chưa trả được mặt đồng hồ ({}), thử lại sau {} giây	Couldn't restore the watch face ({0}), retrying in {1} seconds
 ── Rung thử ──	── Test vibration ──
 Không gửi được lệnh rung, báo bằng thông báo	Couldn't send the vibration command, using a notification instead
-→ Bảo band rung ({}ms)	→ Telling the band to vibrate ({0}ms)
+→ Bảo band rung ({} nhịp, {}ms)	→ Telling the band to vibrate ({0} pulses, {1}ms)
 → Bảo band ngừng rung	→ Telling the band to stop vibrating
 Mất kết nối lúc band đang rung, nối lại để dừng (lần {}/3)	Lost connection while the band was vibrating, reconnecting to stop it (try {0}/3)
 Ngã rẽ tới có {} nhánh, vẽ theo hình thật	The next junction has {0} branches, drawing its real shape

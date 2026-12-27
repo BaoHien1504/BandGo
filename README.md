@@ -15,8 +15,8 @@
 
 - Tìm nơi đến và dẫn đường trong app cho xe máy, ô tô, hoặc nhận địa điểm chia sẻ từ Google Maps
 - Màn hình band có bản đồ, hoặc HUD gọn chỉ có mũi tên hay sơ đồ ngã rẽ (cả vòng xoay, ngã 5, 6, 7)
-- Rung khi sắp rẽ, thời điểm báo theo tốc độ
-- Biển giới hạn tốc độ và cảnh báo camera phạt nguội (TP.HCM, Hà Nội, Đà Nẵng, Quốc lộ 51 đoạn Phú Mỹ – Vũng Tàu)
+- Rung khi sắp rẽ, thời điểm báo theo tốc độ, chọn được 1–3 nhịp rung
+- Biển giới hạn tốc độ và cảnh báo camera phạt nguội kèm số mét còn lại (TP.HCM, Hà Nội, Đà Nẵng, Quốc lộ 51 đoạn Phú Mỹ – Vũng Tàu)
 - Chạy mô phỏng để thử trước khi đi
 - Giao diện sáng và tối, tiếng Việt và tiếng Anh
 

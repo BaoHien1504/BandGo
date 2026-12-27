@@ -72,7 +72,7 @@ object NavFace {
         blocked.add(BANNER)
         if (g.thenManeuver != null) blocked.add(THEN_TAB)
         blocked.add(ETA_BAR)
-        if (signs != null) blocked.add(RectF(SIGN_X - 36f, 138f, W.toFloat(), if (signs.cam && signs.limit != null) 282f else 210f))
+        if (signs != null) blocked.add(RectF(SIGN_X - 41f, 138f, W.toFloat(), (if (signs.cam && signs.limit != null) 282f else 210f) + (if (signs.camM != null) SignArt.TAG_H else 0f)))
         val bmp = TurnRenderer.draw(scene, meDistM, blocked, col)
         val c = Canvas(bmp)
         drawBottomBar(c, g.eta, clock, col)
@@ -89,7 +89,7 @@ object NavFace {
     private fun drawSigns(c: Canvas, s: BandSigns?) {
         s ?: return
         s.limit?.let { SignArt.speed(c, SIGN_X, 174f, 32f, it) }
-        if (s.cam) SignArt.camera(c, SIGN_X - 32f, if (s.limit != null) 214f else 142f, 64f)
+        if (s.cam) SignArt.camera(c, SIGN_X - 32f, if (s.limit != null) 214f else 142f, 64f, s.camM)
     }
 
     /** Giữa mép trái banner và chữ (bắt đầu ở x = 112). */

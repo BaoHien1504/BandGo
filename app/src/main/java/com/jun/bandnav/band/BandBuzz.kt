@@ -8,20 +8,35 @@ package com.jun.bandnav.band
  * rồi xóa (7/1) thì rung nhưng khung thông báo nằm lại khá lâu.
  */
 object BandBuzz {
-    /** Báo rẽ (ms). */
-    const val TURN = 900L
-    /** Vào đường có camera (ms): ngắn hơn. */
-    const val CAMERA = 500L
+    /** Số nhịp nhiều nhất cho mỗi lần báo. */
+    const val MAX = 3
+
+    /** Báo rẽ: thời gian rung, nghỉ, rung… (ms). Nhiều nhịp thì mỗi nhịp ngắn lại để cả lần báo không kéo dài. */
+    fun turn(pulses: Int): LongArray = when (pulses) { 2 -> even(2, 400, 350); 3 -> even(3, 300, 350); else -> longArrayOf(900) }
+
+    /** Camera: ngắn hơn báo rẽ. */
+    fun camera(pulses: Int): LongArray = when (pulses) { 2 -> even(2, 250, 350); 3 -> even(3, 250, 350); else -> longArrayOf(500) }
+
+    private fun even(n: Int, on: Long, off: Long) = LongArray(n * 2 - 1) { if (it % 2 == 0) on else off }
 
     /** Đã bảo rung mà chưa chắc đã bảo dừng được (mất kết nối giữa chừng): phải nối lại để dừng. */
     @Volatile var needStop = false; private set
 
-    fun send(io: BandIo, ms: Long) {
+    /** [pattern]: rung, nghỉ, rung… (ms). */
+    fun send(io: BandIo, pattern: LongArray) {
         needStop = true
-        io.command(2, 18) { message(4, PbWriter().uint(5, 0)) }
-        io.log("→ Bảo band rung (${ms}ms)")
-        val end = System.currentTimeMillis() + ms
-        while (io.alive && System.currentTimeMillis() < end) Thread.sleep(20)
+        val n = (pattern.size + 1) / 2
+        io.log("→ Bảo band rung ($n nhịp, ${pattern.sum()}ms)")
+        // Tính theo mốc chung, để một lệnh gửi chậm không đẩy lùi các nhịp sau
+        var at = System.currentTimeMillis()
+        for ((i, ms) in pattern.withIndex()) {
+            if (!io.alive) break
+            io.command(2, 18) { message(4, PbWriter().uint(5, i % 2)) }
+            at += ms
+            while (io.alive && System.currentTimeMillis() < at) Thread.sleep(10)
+        }
+        // Bỏ các câu trả lời của những nhịp trước, để [stop] chờ đúng câu trả lời của lệnh dừng cuối
+        for (i in pattern.indices) io.await(2, 18, 5) ?: break
         stop(io)
     }
 
