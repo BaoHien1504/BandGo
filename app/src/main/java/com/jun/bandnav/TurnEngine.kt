@@ -205,9 +205,7 @@ class TurnEngine(private val ctx: Context) {
 
     // ---------------------------------------------------------------- Biển tốc độ, camera phạt nguội
 
-    /** Quãng cuối cùng còn ở đường có camera, và lộ trình đó. */
-    private var camLast: Double? = null
-    private var camTrip = 0L
+    private val camWatch = CamWatch(CAM_GAP_M)
     /** Màn hình band đang hiện hình camera. */
     @Volatile private var camOnBand = false
     @Volatile private var submittedAt = 0L
@@ -228,21 +226,16 @@ class TurnEngine(private val ctx: Context) {
         val s = RoadSigns.current ?: return
         val g = SelfNav.guidance ?: return
         val a = SelfNav.along
-        // Đổi lộ trình giữa đường (tính lại vì lệch): vẫn đang ở đường đó thì không rung lại
-        if (camTrip != s.tripId) { camTrip = s.tripId; if (camLast != null) camLast = a }
-        if ((camLast ?: 0.0) - a > 700) camLast = null
         val cam = if (prefs.showCam) s.camAt(a) else null
-        val last = camLast
-        val out = last == null || a - last > CAM_GAP_M
-        if (cam != null && !out) camLast = a
+        val due = camWatch.due(s.tripId, a, cam)
         // Đang có việc gửi khác chờ (thường là báo rẽ): nhường, lần có vị trí kế tiếp xét lại
         if (pending.get() != null || SystemClock.elapsedRealtime() - submittedAt < 1500) return
-        if (cam != null && out) {
-            camLast = a
+        if (cam != null && due) {
+            camWatch.done(a, cam)
             prefs.log((if (cam.junction) "Sắp tới camera phạt nguội: " else "Vào đường có camera phạt nguội: ") + cam.name)
             val alert = Alert(BandBuzz.CAMERA) { TurnNotifier.showCamera(ctx, cam) }
             if (!resend(g, alert) && !Sim.previewOnly) submit { alertAlone(alert) }
-        } else if (cam == null && camOnBand && out) {
+        } else if (cam == null && camOnBand && camWatch.out) {
             camOnBand = false
             resend(g)
         }
@@ -280,7 +273,7 @@ class TurnEngine(private val ctx: Context) {
 
     /** Quên các mốc đã gửi: chỉ dẫn kế tiếp luôn được vẽ và gửi lại. */
     fun restartSteps() {
-        camLast = null; camOnBand = false
+        camWatch.reset(); camOnBand = false
         stepKey = null; stepManeuver = null; stepNames = emptyList(); stepDist = null
         sent.clear(); kmBand = null; sentDist = null
         lastSentSig = null; lastSentPx = null

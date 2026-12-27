@@ -73,14 +73,22 @@ object SpeedRules {
 }
 
 /** Giao lộ có camera phạt nguội. [r]: lộ trình đi qua trong bán kính này (m) thì tính là có qua. */
-class Camera(val name: String, val lat: Double, val lon: Double, val r: Double = 35.0)
+/** [own]: báo riêng cả khi nằm trên đường đã có trong [CameraRoads] (đường dài, báo một lần lúc vào thì dễ quên). */
+class Camera(val name: String, val lat: Double, val lon: Double, val r: Double = 35.0, val own: Boolean = false)
 
 /**
- * 28 giao lộ có camera AI ở TP.HCM đã được công bố (báo Tuổi Trẻ 20/11/2025). Tọa độ lấy từ OpenStreetMap.
+ * Các nút trên Quốc lộ 51 và 28 giao lộ có camera AI ở TP.HCM đã được công bố (báo Tuổi Trẻ 20/11/2025). Tọa độ lấy từ OpenStreetMap.
  * Dùng cho lúc đi ngang qua giao lộ từ một đường không nằm trong [CameraRoads].
  */
 object Cameras {
     val LIST = listOf(
+        // Quốc lộ 51, Phú Mỹ – Bà Rịa – Vũng Tàu: 18 nút có camera, đây là các nút đã được nêu tên
+        Camera("Quốc lộ 51 – KCN Mỹ Xuân A", 10.64878, 107.04145, 60.0, true),
+        Camera("Quốc lộ 51 – KCN Mỹ Xuân A2", 10.63454, 107.04804, 60.0, true),
+        Camera("Quốc lộ 51 – Võ Văn Kiệt (Mỹ Xuân – Ngãi Giao)", 10.62349, 107.05459, 60.0, true),
+        Camera("Quốc lộ 51 – Đường vào cảng Cái Mép", 10.56391, 107.05936, 60.0, true),
+        Camera("Quốc lộ 51 – Hội Bài – Châu Pha", 10.51852, 107.08541, 60.0, true),
+        Camera("Võ Nguyên Giáp – Trường Sa", 10.43908, 107.16217, 60.0, true),
         Camera("Điện Biên Phủ – Nguyễn Thông", 10.77786, 106.68489),
         Camera("Điện Biên Phủ – Bà Huyện Thanh Quan", 10.77897, 106.68609),
         Camera("Điện Biên Phủ – Trương Định", 10.78006, 106.68722),
@@ -142,6 +150,11 @@ object CameraRoads {
             Area(10.835, 106.580, 10.930, 106.670, "Tô Ký", "Lê Văn Khương"),
             // Quốc lộ 1 và 22 (tên cũ và tên mới), Hóc Môn
             Area(10.650, 106.480, 10.980, 106.880, "Quốc lộ 1", "Quốc lộ 1A", "Đỗ Mười", "Lê Đức Anh", "Lê Khả Phiêu", "Quốc lộ 22", "Lê Quang Đạo", "Phan Văn Khải", "Đặng Thúc Vịnh"),
+            // Quốc lộ 51 từ KCN Mỹ Xuân (giáp Đồng Nai) tới vòng xoay Bà Rịa, đoạn qua Phú Mỹ có tên Độc Lập
+            Area(10.486, 107.030, 10.653, 107.180, "Quốc lộ 51", "QL51", "QL.51"),
+            Area(10.505, 107.030, 10.653, 107.100, "Độc Lập"),
+            // Đoạn cũ của Quốc lộ 51, từ vòng xoay Bà Rịa tới nút Trường Sa (Vũng Tàu)
+            Area(10.436, 107.150, 10.490, 107.180, "Quốc lộ 51", "Quốc lộ 51A", "QL51", "Đường tỉnh 994C", "ĐT.994C", "Võ Nguyên Giáp"),
         )
     }
 
@@ -160,7 +173,7 @@ object CameraRoads {
         // Có dịch vụ ghi nhiều tên: "Đỗ Mười / QL1"
         for (n in name.split(" / ")) {
             val k = key(n)
-            if (AREAS.any { it.has(p) && k in it.keys }) return n.trim().removePrefix("Đường ").removePrefix("Đại lộ ")
+            if (AREAS.any { it.has(p) && k in it.keys }) return n.trim().let { if (it.startsWith("Đường tỉnh")) it else it.removePrefix("Đường ").removePrefix("Đại lộ ") }
         }
         return null
     }
@@ -170,10 +183,45 @@ object CameraRoads {
     fun isLink(name: String?) = name.isNullOrBlank() || LINK.containsMatchIn(key(name))
 }
 
+/**
+ * Lúc nào thì rung báo camera: khi vào vùng có camera (ra khỏi quá [gap] mét rồi vào lại mới báo tiếp),
+ * và thêm một lần cho mỗi nút [SignTrip.Zone.own] dù đang ở trong vùng.
+ */
+class CamWatch(private val gap: Int) {
+    /** Quãng cuối cùng còn ở vùng có camera, và lộ trình đó. */
+    private var last: Double? = null
+    private var trip = 0L
+    /** Nút báo riêng gần nhất, và chỗ đã báo. */
+    private var point: String? = null
+    private var pointAt = 0.0
+    /** Đã ra hẳn khỏi vùng có camera. */
+    var out = true; private set
+
+    /** Có vị trí mới. @return true nếu cần báo [cam]; báo xong thì gọi [done]. */
+    fun due(tripId: Long, a: Double, cam: SignTrip.Zone?): Boolean {
+        // Đổi lộ trình giữa đường (tính lại vì lệch): vẫn đang ở chỗ đó thì không báo lại
+        if (trip != tripId) { trip = tripId; if (last != null) last = a; pointAt = a }
+        if ((last ?: 0.0) - a > 700) last = null
+        if (kotlin.math.abs(a - pointAt) > 700) point = null
+        val l = last
+        out = l == null || a - l > gap
+        if (cam == null) return false
+        if (!out) last = a
+        return out || (cam.own && cam.name != point)
+    }
+
+    fun done(a: Double, cam: SignTrip.Zone) {
+        last = a
+        if (cam.own) { point = cam.name; pointAt = a }
+    }
+
+    fun reset() { last = null; point = null; out = true }
+}
+
 /** Tốc độ và camera dọc một lộ trình. */
 class SignTrip(trip: TripRoute, waysAt: (LatLon) -> List<SignWay>) {
-    /** Đoạn cần báo camera. [junction]: chỉ là một giao lộ phía trước, không phải cả đường. */
-    class Zone(val from: Double, val to: Double, val name: String, val junction: Boolean)
+    /** Đoạn cần báo camera. [junction]: chỉ là một giao lộ phía trước, không phải cả đường. [own]: xem [Camera.own]. */
+    class Zone(val from: Double, val to: Double, val name: String, val junction: Boolean, val own: Boolean = false)
 
     val tripId = trip.createdAt
     private val limits: Array<SpeedLimit?>
@@ -203,15 +251,15 @@ class SignTrip(trip: TripRoute, waysAt: (LatLon) -> List<SignWay>) {
         val junctions = CameraJunctions.along(names, STEP, { trip.pointAt(it * STEP) }, waysAt).filter { it.first > 20 }.map { Zone(it.first - CAM_AHEAD, it.first + 10, it.second, true) }
         zones = (roads + junctions + Cameras.LIST.mapNotNull { c ->
             val p = trip.locate(LatLon(c.lat, c.lon))
-            if (p.off > c.r || p.along <= 20 || roads.any { p.along >= it.from - 30 && p.along <= it.to + 30 }) null
-            else Zone(p.along - CAM_AHEAD, p.along + 10, c.name, true)
+            if (p.off > c.r || p.along <= 20 || !c.own && roads.any { p.along >= it.from - 30 && p.along <= it.to + 30 }) null
+            else Zone(p.along - CAM_AHEAD, p.along + 10, c.name, true, c.own)
         }).sortedBy { it.from }
     }
 
     fun limitAt(along: Double): SpeedLimit? = limits.getOrNull((along / STEP).toInt())
 
     /** Đoạn có camera tại quãng [along], null nếu không có. */
-    fun camAt(along: Double): Zone? = zones.filter { along >= it.from && along <= it.to }.let { l -> l.firstOrNull { !it.junction } ?: l.firstOrNull() }
+    fun camAt(along: Double): Zone? = zones.filter { along >= it.from && along <= it.to }.let { l -> l.firstOrNull { it.own } ?: l.firstOrNull { !it.junction } ?: l.firstOrNull() }
 
     /** Tổng số mét đi trên đường có camera. */
     val camLength: Double get() = zones.filter { !it.junction }.sumOf { it.to - it.from }
