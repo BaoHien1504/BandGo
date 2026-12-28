@@ -5,6 +5,7 @@ package com.jun.bandnav
  * Tuyến đi qua chỗ có từ hai đường trong cùng một dòng thì báo.
  *
  * Hà Nội: danh sách Công an TP Hà Nội công bố 01/04/2026 (đợt 1 đang chạy từ 13/12/2025, đợt 2 từ 01/07/2026).
+ * Hải Phòng: danh sách Công an TP Hải Phòng công bố (Lao Động, 17/09/2025), bỏ cổng KCN VSIP và ba điểm đo tốc độ.
  * Đà Nẵng: các bản tổng hợp đã đăng năm 2026, chưa có danh sách gốc của công an.
  * Bỏ các chỗ chỉ ghi số km, cổng cơ quan hoặc tên khu đô thị vì không xác định được vị trí.
  * "A = B": một đường có nhiều cách ghi tên.
@@ -27,7 +28,7 @@ object CameraJunctions {
         }
     }
 
-    val CITIES by lazy { listOf(City(20.80, 105.28, 21.40, 106.02, HA_NOI), City(15.93, 107.95, 16.22, 108.35, DA_NANG)) }
+    val CITIES by lazy { listOf(City(20.80, 105.28, 21.40, 106.02, HA_NOI), City(15.93, 107.95, 16.22, 108.35, DA_NANG), City(20.70, 106.55, 20.95, 106.80, HAI_PHONG)) }
 
     /** Đường ngang trong khoảng này (m) quanh tuyến thì coi là gặp nhau. */
     private const val NEAR = 30.0
@@ -394,6 +395,38 @@ object CameraJunctions {
         Kim Mã - Giang Văn Minh
         Lê Văn Lương - Hoàng Ngân
         Chả Cá - Lãn Ông
+    """
+
+    private const val HAI_PHONG = """
+        Lạch Tray - Nguyễn Bình
+        Lạch Tray - Nguyễn Bỉnh Khiêm
+        Lạch Tray - An Đà - Đình Đông
+        Lạch Tray - Lê Lợi
+        Cầu Đất - Lương Khánh Thiện = Lương Khánh Thiện (Phố Ga)
+        Cầu Đất - Trần Phú
+        Hoàng Văn Thụ - Quang Trung
+        Hoàng Văn Thụ - Trần Quang Khải
+        Hoàng Văn Thụ - Điện Biên Phủ
+        Hoàng Văn Thụ - Nguyễn Tri Phương
+        Mê Linh - Nguyễn Đức Cảnh
+        Mê Linh - Hai Bà Trưng = Hai Bà Trưng (Cát Dài)
+        Mê Linh - Tô Hiệu
+        Tô Hiệu - Cát Cụt
+        Tô Hiệu - Trần Nguyên Hãn
+        Nguyễn Đức Cảnh - Trần Nguyên Hãn
+        Nguyễn Văn Linh - Võ Nguyên Giáp
+        Võ Nguyên Giáp - Bùi Viện
+        Lê Hồng Phong - Nguyễn Bỉnh Khiêm
+        Trần Nguyên Hãn - Nguyễn Công Hòa
+        Trần Phú - Điện Biên Phủ
+        Phạm Văn Đồng = Đường tỉnh 353 = ĐT.353 - Đường tỉnh 363 = ĐT.363
+        Tôn Đức Thắng - Hùng Vương
+        Lê Thánh Tông - Đà Nẵng
+        Đường tỉnh 351 = ĐT.351 - Nguyễn Trường Tộ
+        Trường Chinh - Nguyễn Trường Tộ
+        Phan Đăng Lưu - Hoàng Quốc Việt
+        Lê Lai - Lê Thánh Tông
+        Liên Phường - Bùi Viện
     """
 
     private const val DA_NANG = """
