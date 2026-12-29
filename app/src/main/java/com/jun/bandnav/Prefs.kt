@@ -137,6 +137,16 @@ class Prefs(ctx: Context) {
         get() = sp.getString("recentPlaces", "[]").orEmpty()
         set(v) = sp.edit().putString("recentPlaces", v).apply()
 
+    /** Nơi người dùng tự lưu (JSON, xem [Saved]). */
+    var savedPlaces: String
+        get() = sp.getString("savedPlaces", "[]").orEmpty()
+        set(v) = sp.edit().putString("savedPlaces", v).apply()
+
+    /** Thẻ đang chọn ở Trang chính: "saved", "recent", trống = tự chọn. */
+    var placeTab: String
+        get() = sp.getString("placeTab", "").orEmpty()
+        set(v) = sp.edit().putString("placeTab", v).apply()
+
     /** Lúc Google Maps hết dẫn đường mà chưa tới nơi (ms), 0 nếu đang dẫn đường. Quá 3 phút thì bỏ lộ trình. */
     var tripEndedAt: Long
         get() = sp.getLong("tripEndedAt", 0L)

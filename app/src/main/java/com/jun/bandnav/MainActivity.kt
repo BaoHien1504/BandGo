@@ -115,6 +115,12 @@ class MainActivity : ComponentActivity() {
     /** Bảng trượt từ dưới lên đang mở. */
     internal val sheet = mutableStateOf<Sheet?>(null)
     internal var sheetLast = Sheet.ALERT
+    /** Nơi đang mở bảng Lưu địa điểm. */
+    internal val saveTarget = mutableStateOf<Place?>(null)
+    /** File nơi đã lưu vừa đọc, đang chờ xác nhận nhập. */
+    internal val importPlan = mutableStateOf<SavedFile.Plan?>(null)
+    internal val createSaved = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")) { it?.let(::writeSaved) }
+    internal val openSaved = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { it?.let(::readSaved) }
     internal val resumeTick = mutableIntStateOf(0)
     internal val linkState = mutableStateOf<LinkState>(LinkState.Idle)
     /** Bước đang mở của trình cài đặt (0..3), null = đang ở màn chính. */
@@ -281,6 +287,9 @@ class MainActivity : ComponentActivity() {
                         Sheet.HUD -> HudSheet()
                         Sheet.ABOUT -> AboutSheet()
                         Sheet.UPDATE -> UpdateSheet()
+                        Sheet.SAVE -> SaveSheet()
+                        Sheet.EXPORT -> ExportSheet()
+                        Sheet.IMPORT -> ImportSheet()
                     }
                 }
             }

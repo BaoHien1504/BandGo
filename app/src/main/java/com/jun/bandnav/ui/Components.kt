@@ -55,10 +55,12 @@ fun ScreenTitle(text: String, sub: String? = null) {
 
 /** Đầu trang có nút quay lại, dùng chung cho mọi trang con. */
 @Composable
-fun BackTitle(text: String, onBack: () -> Unit) {
+fun BackTitle(text: String, end: (@Composable () -> Unit)? = null, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = 8.dp, top = 8.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.material3.IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Quay lại", tint = C.Text, modifier = Modifier.size(24.dp)) }
-        Text(text, color = C.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        // Có nút bên phải thì chữ nhỏ hơn một chút cho vừa máy hẹp
+        Text(text, color = C.Text, fontSize = if (end == null) 22.sp else 20.sp, fontWeight = FontWeight.Bold, maxLines = if (end == null) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        end?.invoke()
     }
 }
 

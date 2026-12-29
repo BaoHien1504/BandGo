@@ -7,10 +7,12 @@ BandGo không có máy chủ riêng, không tài khoản, không quảng cáo, k
 ## Dữ liệu ở lại trong điện thoại
 
 - Khóa band (auth key), API Key Vietmap và Goong
-- Nơi gần đây, chuyến đang dở, cài đặt, ô bản đồ đã tải
+- Nơi đã lưu, nơi gần đây, chuyến đang dở, cài đặt, ô bản đồ đã tải
 - Nhật ký hoạt động
 
-App loại các dữ liệu này khỏi sao lưu của Android. Khóa band và API Key được mã hóa (AES-256-GCM) bằng chìa nằm trong Android Keystore, nên chép file cài đặt sang máy khác cũng không đọc được. Máy nào Keystore bị lỗi thì khóa được lưu không mã hóa để app vẫn dùng được. Các dữ liệu còn lại không mã hóa thêm. Mã hóa này không chống được người đã chiếm quyền root trên chính điện thoại của bạn. Gỡ app là xóa hết.
+App loại các dữ liệu này khỏi sao lưu của Android. Khóa band và API Key được mã hóa (AES-256-GCM) bằng chìa nằm trong Android Keystore, nên chép file cài đặt sang máy khác cũng không đọc được. Máy nào Keystore bị lỗi thì khóa được lưu không mã hóa để app vẫn dùng được. Các dữ liệu còn lại không mã hóa thêm. Mã hóa này không chống được người đã chiếm quyền root trên chính điện thoại của bạn. Gỡ app là xóa hết, trừ các file bạn tự xuất.
+
+Bạn có thể tự xuất nơi đã lưu ra file để chuyển máy. File chỉ có tên, địa chỉ và tọa độ các nơi đó, không có khóa hay nhật ký, nhưng không khóa bằng mật khẩu: đừng gửi cho người lạ.
 
 ## Dữ liệu gửi ra ngoài
 
@@ -47,7 +49,9 @@ Nhật ký chỉ rời máy khi bạn bấm gửi hoặc chép. Mặc định t�
 
 BandGo has no server, accounts, ads or analytics. The developer receives none of your data unless you send it yourself.
 
-**Stays on your phone:** the band auth key, Vietmap and Goong API keys, recent places, unfinished trip, settings, cached map tiles and the activity log. They are excluded from Android backups. The band key and API keys are encrypted (AES-256-GCM) with a key held in the Android Keystore, so a copied settings file is useless on another device. If a phone's Keystore is broken, the keys are stored unencrypted so the app still works. The other data is not additionally encrypted. This does not protect against someone who has root access on your own phone. Uninstalling removes everything.
+**Stays on your phone:** the band auth key, Vietmap and Goong API keys, saved places, recent places, unfinished trip, settings, cached map tiles and the activity log. They are excluded from Android backups. The band key and API keys are encrypted (AES-256-GCM) with a key held in the Android Keystore, so a copied settings file is useless on another device. If a phone's Keystore is broken, the keys are stored unencrypted so the app still works. The other data is not additionally encrypted. This does not protect against someone who has root access on your own phone. Uninstalling removes everything except files you exported yourself.
+
+You can export your saved places to a file to move them to another phone. The file holds only their names, addresses and coordinates, never keys or logs, but it is not password protected, so do not send it to strangers.
 
 **Leaves your phone**, sent directly to these services, which also see your IP address:
 

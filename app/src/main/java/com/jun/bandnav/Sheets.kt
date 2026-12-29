@@ -52,7 +52,7 @@ import com.jun.bandnav.ui.Divider
 
 // Các bảng trượt từ dưới lên: báo trước, dịch vụ bản đồ, API Key, giao diện.
 
-internal enum class Sheet { ALERT, BUZZ, VIETMAP, GOONG, MOTO, THEME, FAR, LOG_DAYS, PREVIEW, SYNC, LANG, SIGNS, HUD, ABOUT, UPDATE }
+internal enum class Sheet { ALERT, BUZZ, VIETMAP, GOONG, MOTO, THEME, FAR, LOG_DAYS, PREVIEW, SYNC, LANG, SIGNS, HUD, ABOUT, UPDATE, SAVE, EXPORT, IMPORT }
 
 /** Trang của Goong hướng dẫn tạo API Key. */
 internal fun MainActivity.openGoongHelp() {
@@ -289,7 +289,7 @@ internal fun MainActivity.AboutSheet() {
     for (line in listOf(
         "BandGo không có máy chủ riêng, không quảng cáo, không theo dõi.",
         "Khi tìm đường, vị trí và nơi đến được gửi tới dịch vụ bản đồ bạn chọn (Vietmap, Goong) hoặc các dịch vụ miễn phí dùng dữ liệu OpenStreetMap.",
-        "Khóa band, API Key, nơi gần đây và nhật ký chỉ lưu trong điện thoại này.",
+        "Khóa band, API Key, nơi đã lưu, nơi gần đây và nhật ký chỉ lưu trong điện thoại này.",
         "Nhật ký chỉ được gửi đi khi bạn tự bấm gửi.",
     )) Row(Modifier.padding(vertical = 4.dp)) {
         Text("•", color = C.Accent, fontSize = 14.sp, modifier = Modifier.width(16.dp))

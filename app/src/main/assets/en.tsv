@@ -584,7 +584,7 @@ Mã nguồn	Source code
 Phần mềm mã nguồn mở, giấy phép AGPL-3.0. Không thuộc Xiaomi hay Google.	Open-source software under AGPL-3.0. Not affiliated with Xiaomi or Google.
 BandGo không có máy chủ riêng, không quảng cáo, không theo dõi.	BandGo has no server of its own, no ads and no tracking.
 Khi tìm đường, vị trí và nơi đến được gửi tới dịch vụ bản đồ bạn chọn (Vietmap, Goong) hoặc các dịch vụ miễn phí dùng dữ liệu OpenStreetMap.	When finding a route, your location and destination are sent to the map service you chose (Vietmap, Goong) or to free services that use OpenStreetMap data.
-Khóa band, API Key, nơi gần đây và nhật ký chỉ lưu trong điện thoại này.	The band key, API keys, recent places and log are stored only on this phone.
+Khóa band, API Key, nơi đã lưu, nơi gần đây và nhật ký chỉ lưu trong điện thoại này.	The band key, API keys, saved places, recent places and log are stored only on this phone.
 Nhật ký chỉ được gửi đi khi bạn tự bấm gửi.	The log leaves the phone only when you send it yourself.
 Giao thức band tham khảo Gadgetbridge (AGPL-3.0). Định dạng mặt đồng hồ theo vela-band-facekit (MIT). Dữ liệu bản đồ © OpenStreetMap contributors.	Band protocol based on Gadgetbridge (AGPL-3.0). Watchface format from vela-band-facekit (MIT). Map data © OpenStreetMap contributors.
 BandGo không có máy chủ riêng. Vị trí chỉ gửi tới dịch vụ bản đồ để tìm đường. Xem thêm	BandGo has no server of its own. Your location is only sent to map services to find routes. Learn more
@@ -650,6 +650,43 @@ Khi vào đường hoặc sắp tới nút có camera	When entering a camera roa
 Qua thông báo	Via notification
 Mất kết nối lúc band đang rung	Lost connection while the band was vibrating
 Band ngắt kết nối ngay khi vừa mở, thử lại nhé	The band closed the connection right away, please try again
+Đã lưu	Saved
+Nhà	Home
+Công ty	Work
+Nơi khác	Other
+Lưu địa điểm	Save place
+Sửa nơi đã lưu	Edit saved place
+Tên gọi	Name
+Sẽ thay nơi đang lưu: {}	Will replace the saved place: {0}
+Bỏ lưu	Remove
+✓ Đã lưu nơi này	✓ Place saved
+Tìm nơi đã lưu	Search saved places
+Chưa lưu nơi nào. Mở một nơi rồi bấm Lưu.	No saved places yet. Open a place, then tap Save.
+Xuất ra file	Export to file
+Nhập từ file	Import from file
+Máy không mở được màn chọn file	Your phone could not open the file picker
+Xuất nơi đã lưu	Export saved places
+File có địa chỉ nhà và những nơi bạn hay đến, không khóa bằng mật khẩu. Đừng gửi cho người lạ.	The file contains your home address and the places you visit, and is not password protected. Do not send it to strangers.
+Chọn chỗ lưu	Choose location
+✓ Đã xuất {} nơi ra file	✓ Exported {0} places
+✗ Không ghi được file, thử chọn chỗ khác	✗ Could not write the file, try another location
+✗ Không đọc được file	✗ Could not read the file
+✗ Đây không phải file nơi đã lưu của BandGo	✗ This is not a BandGo saved places file
+✗ File này của bản BandGo mới hơn, hãy cập nhật app rồi nhập lại	✗ This file is from a newer BandGo. Update the app, then import again
+Nhập nơi đã lưu	Import saved places
+File có {} nơi	File has {0} places
+Sẽ thêm	To add
+Đã có, bỏ qua	Already saved, skipped
+Thiếu tên hoặc sai tọa độ, bỏ qua	Missing name or bad coordinates, skipped
+Máy đã đủ 100 nơi, bỏ qua	100 place limit reached, skipped
+Thay Nhà bằng nơi trong file	Replace Home with the one in the file
+Thay Công ty bằng nơi trong file	Replace Work with the one in the file
+Đang lưu: {}	Saved now: {0}
+Trong file: {}	In the file: {0}
+{} nơi	{0} places
+Nhập {} nơi	Import {0} places
+✓ Đã nhập {} nơi	✓ Imported {0} places
+✓ Đã bỏ {}	✓ Removed {0}
 ▶ Chuyến tới {}	▶ Trip to {0}
 ── Kiểm tra kết nối ──	── Test connection ──
 ── Gửi thử mặt đồng hồ ──	── Send test watch face ──

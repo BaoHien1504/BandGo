@@ -112,6 +112,8 @@ internal fun MainActivity.DestinationScreen() {
     /** Kết quả cùng tên của dịch vụ đang chọn quanh điểm Google. */
     var samePlaces by remember { mutableStateOf<List<Place>>(emptyList()) }
     var via by remember { mutableStateOf<List<LatLon>>(emptyList()) }
+    /** Nơi đang xem và chính nơi đó khi đã tra ra tọa độ (để lưu). */
+    var fixed by remember { mutableStateOf<Pair<Place, Place>?>(null) }
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
     BackHandler(enabled = sheet.value == null) { back() }
     LaunchedEffect(Unit) {
@@ -202,9 +204,10 @@ internal fun MainActivity.DestinationScreen() {
             val list = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 val keys = prefs.routeKeys
                 val pp = RouteCache.resolve(p) { Places.resolve(it, keys) }
+                if (pp.pos != null) fixed = p to pp
                 val from = engine.freshLocation()?.let { LatLon(it.latitude, it.longitude) }
                     ?: throw IllegalStateException(if (!has(android.Manifest.permission.ACCESS_FINE_LOCATION)) NO_PERM else NO_GPS)
-                Places.remember(prefs, pp)
+                if (!Saved.isLabel(Saved.read(prefs.savedPlaces), pp)) Places.remember(prefs, pp)
                 val dest = pp.pos!!
                 // Bấm "Tìm lại" / "Thử lại" thì luôn hỏi dịch vụ
                 val old = if (retry == usedRetry) RouteCache.get(from, dest, via, vehicle, keys) else null
@@ -241,7 +244,9 @@ internal fun MainActivity.DestinationScreen() {
     }
 
     Column(Modifier.fillMaxSize().background(C.Bg)) {
-        com.jun.bandnav.ui.BackTitle(if (picked == null) "Tìm điểm đến" else "Xem trước lộ trình") { back() }
+        // Lưu được khi đã có tọa độ
+        val spot = picked?.let { p -> fixed?.takeIf { it.first === p }?.second ?: p.takeIf { it.pos != null } }
+        com.jun.bandnav.ui.BackTitle(if (picked == null) "Tìm điểm đến" else "Xem trước lộ trình", end = spot?.let { s -> { SaveButton(s) } }) { back() }
         val p = picked
         if (p == null) {
             OutlinedTextField(
@@ -276,6 +281,11 @@ internal fun MainActivity.DestinationScreen() {
                         Spacer(Modifier.width(14.dp))
                         Text("Dán liên kết Google Maps", color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                     }
+                    val saved = savedItems()
+                    if (saved.isNotEmpty()) {
+                        SectionLabel("Đã lưu")
+                        Card { for (s in saved.take(5)) SavedRow(s, here) { picked = s.place } }
+                    }
                     if (recent.isNotEmpty()) {
                         SectionLabel("Gần đây")
                         Card {
@@ -285,13 +295,20 @@ internal fun MainActivity.DestinationScreen() {
                                 noticeUndo("✓ Đã bỏ ${PlaceLabel.title(r.name)}") { Places.restore(prefs, before); recent = Places.recent(prefs).take(8) }
                             }) { picked = r }
                         }
-                    } else {
+                    } else if (saved.isEmpty()) {
                         Text(
                             "Gõ tên địa điểm hoặc địa chỉ. " + (prefs.routeKeys.current?.let { "Tìm bằng ${it.label}." } ?: "Chưa có API Key Vietmap hay Goong nên tìm bằng dịch vụ Native / OpenStreetMap (ít địa điểm hơn)."),
                             color = C.Dim, fontSize = 14.sp, modifier = Modifier.padding(24.dp),
                         )
                     }
                 } else {
+                    // Gõ trúng tên nơi đã lưu thì hiện ngay, khỏi chờ dịch vụ
+                    val q = fold(query)
+                    val hits = savedItems().filter { fold(it.title + " " + it.place.address).contains(q) }.take(3)
+                    if (hits.isNotEmpty()) {
+                        Spacer(Modifier.height(12.dp))
+                        Card { for (s in hits) SavedRow(s, here) { picked = s.place } }
+                    }
                     if (searching) Text("Đang tìm…", color = C.Dim, fontSize = 14.sp, modifier = Modifier.padding(24.dp))
                     else if (searched && offline) Column(Modifier.padding(24.dp)) {
                         Text("Không tìm được: không có mạng, hoặc dịch vụ đang bận.", color = C.Text, fontSize = 14.sp, lineHeight = 20.sp)
@@ -480,3 +497,8 @@ internal fun MainActivity.PlaceRow(p: Place, icon: ImageVector, onRemove: (() ->
         else Spacer(Modifier.width(12.dp))
     }
 }
+
+/** Một nơi đã lưu ở màn tìm điểm đến. */
+@Composable
+internal fun MainActivity.SavedRow(s: PlaceItem, here: LatLon?, onClick: () -> Unit) =
+    PlaceRow(Place(s.title, s.sub(false), s.place.pos), s.icon, here = here, plain = true, onClick = onClick)

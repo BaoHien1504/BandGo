@@ -14,6 +14,7 @@
 ## Features
 
 - Search and navigate in the app by motorbike or car, or open places shared from Google Maps
+- Save Home, Work and favourite places, and export them to a file to move to another phone
 - Map on the band, or a compact HUD with an arrow or junction diagram (including roundabouts and 5 to 7-way junctions)
 - Vibrates before a turn, timed to your speed, with 1–3 pulses
 - Speed limit signs and camera alerts with the distance left (Ho Chi Minh City, Hanoi, Hai Phong, Da Nang, National Route 51 from Phu My to Vung Tau)

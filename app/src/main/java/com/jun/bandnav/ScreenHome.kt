@@ -297,35 +297,43 @@ internal fun MainActivity.IdleSection(battery: Int?, enabled: Boolean, onEnabled
     val trip = TripStore.get(prefs)?.takeIf { it.steps.isNotEmpty() }
     BandHero(battery, enabled, trip, onEnabled, onPreview)
 
-    // Gần đây
-    // Nơi đang mời đi tiếp thì không lặp lại; giữ tối đa 3 nơi
+    // Đã lưu / Gần đây, mỗi thẻ hiện tối đa 3 nơi
+    prefsTick.intValue
+    var savedOn by remember { mutableStateOf(savedTab()) }
+    val saved = savedItems()
+    // Nơi đang mời đi tiếp thì không lặp lại ở Gần đây
     val going = trip
-    val recent = Places.recent(prefs).filter { r -> going == null || !(r.name == going.destName || (r.pos != null && Geo.distance(r.pos, going.dest) < 30)) }.take(3)
-    if (recent.isNotEmpty()) {
-        Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 8.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Gần đây", color = C.Dim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            Text("Xem tất cả", color = C.Accent, fontSize = 13.sp, modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { recentOpen.value = true }.padding(horizontal = 8.dp, vertical = 8.dp))
+    val recent = recentItems().filter { r -> going == null || !(r.place.name == going.destName || (r.place.pos != null && Geo.distance(r.place.pos, going.dest) < 30)) }
+    // Luôn hiện, để máy mới cài cũng thấy chỗ nhập file
+    run {
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            PlaceTabs(savedOn, Modifier.weight(1f)) { savedOn = it }
+            if ((if (savedOn) saved else recent).isNotEmpty()) Text("Xem tất cả", color = C.Accent, fontSize = 13.sp, modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { recentOpen.value = true }.padding(horizontal = 8.dp, vertical = 10.dp))
         }
+        val shown = (if (savedOn) saved else recent).take(3)
+        if (shown.isEmpty()) Text(
+            if (savedOn) "Chưa lưu nơi nào. Mở một nơi rồi bấm Lưu." else "Chưa có nơi nào.",
+            color = C.Dim, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
+        )
+        if (savedOn && saved.isEmpty()) SavedFileButtons(canExport = false)
         Column(Modifier.fillMaxWidth()) {
-            for ((n, r) in recent.withIndex()) {
+            for ((n, item) in shown.withIndex()) {
+                val r = item.place
                 if (n > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(C.Line))
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 54.dp).clickable { pendingPick.value = r; searchOpen.value = true }.padding(horizontal = 4.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Rounded.History, null, tint = C.Dim, modifier = Modifier.size(20.dp))
+                    Icon(item.icon, null, tint = if (item.saved != null) C.Accent else C.Dim, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         val near = here?.let { h -> r.pos?.let { Geo.distance(h, it) < 40_000 } } ?: false
-                        val sub = PlaceLabel.sub(r, near)
-                        Text(PlaceLabel.title(r.name), color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        val sub = item.sub(near)
+                        Text(item.title, color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (sub.isNotBlank()) Text(sub, color = C.Dim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
                     }
                     val h = here
-                    if (h != null && r.pos != null) {
-                        val d = Geo.distance(h, r.pos)
-                        Text("~" + if (d < 1000) "${(d / 10).toInt() * 10}m" else "%.1fkm".format(java.util.Locale.ROOT, d / 1000).replace('.', ','), color = C.Dim, fontSize = 13.sp, maxLines = 1, modifier = Modifier.padding(start = 12.dp))
-                    }
+                    if (h != null && r.pos != null) Text(distLabel(Geo.distance(h, r.pos)), color = C.Dim, fontSize = 13.sp, maxLines = 1, modifier = Modifier.padding(start = 12.dp))
                 }
             }
         }
@@ -477,22 +485,27 @@ internal fun MainActivity.pasteLink() {
     else { pendingShare.value = text; searchOpen.value = true }
 }
 
-/** Tất cả nơi gần đây: tìm trong danh sách, chạm để xem đường, X để bỏ. */
+/** Tất cả nơi đã lưu hoặc gần đây: tìm trong danh sách, chạm để xem đường, X để bỏ. */
 @Composable
 internal fun MainActivity.RecentScreen() {
     BackHandler(enabled = sheet.value == null) { recentOpen.value = false }
     var query by remember { mutableStateOf("") }
-    var all by remember { mutableStateOf(Places.recent(prefs)) }
+    var savedOn by remember { mutableStateOf(savedTab()) }
+    var all by remember { mutableStateOf(if (savedOn) savedItems() else recentItems()) }
+    fun reload() { all = if (savedOn) savedItems() else recentItems() }
+    // Vừa nhập file hoặc hoàn tác: đọc lại
+    LaunchedEffect(prefsTick.intValue) { reload() }
     var here by remember { mutableStateOf<LatLon?>(null) }
     LaunchedEffect(Unit) {
         here = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { engine.bestLocation(1_800_000)?.let { LatLon(it.latitude, it.longitude) } }
     }
     val list = remember(all, query) {
         val q = fold(query)
-        if (q.isBlank()) all else all.filter { fold(it.name + " " + it.address).contains(q) }
+        if (q.isBlank()) all else all.filter { fold(it.title + " " + it.place.name + " " + it.place.address).contains(q) }
     }
     Column(Modifier.fillMaxSize()) {
-        com.jun.bandnav.ui.BackTitle("Gần đây") { recentOpen.value = false }
+        com.jun.bandnav.ui.BackTitle(if (savedOn) "Đã lưu" else "Gần đây") { recentOpen.value = false }
+        PlaceTabs(savedOn, Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp)) { savedOn = it; query = ""; reload() }
         Row(
             Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp).fillMaxWidth().height(48.dp).clip(RoundedCornerShape(24.dp)).background(C.Card2).padding(start = 18.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -500,7 +513,7 @@ internal fun MainActivity.RecentScreen() {
             Icon(Icons.Rounded.Search, null, tint = C.Accent, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(12.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                if (query.isEmpty()) Text("Tìm nơi đã đi", color = C.Dim, fontSize = 15.sp)
+                if (query.isEmpty()) Text(if (savedOn) "Tìm nơi đã lưu" else "Tìm nơi đã đi", color = C.Dim, fontSize = 15.sp)
                 androidx.compose.foundation.text.BasicTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
                     textStyle = androidx.compose.ui.text.TextStyle(color = C.Text, fontSize = 15.sp),
@@ -511,12 +524,13 @@ internal fun MainActivity.RecentScreen() {
             if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, "Xóa chữ", tint = C.Dim, modifier = Modifier.size(18.dp)) }
         }
         if (list.isEmpty()) Text(
-            if (all.isEmpty()) "Chưa có nơi nào." else "Không có nơi nào khớp.",
+            if (all.isEmpty() && savedOn) "Chưa lưu nơi nào. Mở một nơi rồi bấm Lưu." else if (all.isEmpty()) "Chưa có nơi nào." else "Không có nơi nào khớp.",
             color = C.Dim, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
             items(list.size) { i ->
-                val p = list[i]
+                val item = list[i]
+                val p = item.place
                 val top = if (i == 0) 20.dp else 0.dp
                 val bottom = if (i == list.lastIndex) 20.dp else 0.dp
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(C.Card)) {
@@ -526,12 +540,12 @@ internal fun MainActivity.RecentScreen() {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.size(36.dp).clip(CircleShape).background(C.Card2), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Rounded.History, null, tint = C.Dim, modifier = Modifier.size(18.dp))
+                            Icon(item.icon, null, tint = if (item.saved != null) C.Accent else C.Dim, modifier = Modifier.size(18.dp))
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            val sub = PlaceLabel.sub(p, false)
-                            Text(PlaceLabel.title(p.name), color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            val sub = item.sub(false)
+                            Text(item.title, color = C.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             if (sub.isNotBlank()) Text(sub, color = C.Dim, fontSize = 12.sp, lineHeight = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
                         }
                         val h = here
@@ -543,13 +557,21 @@ internal fun MainActivity.RecentScreen() {
                             )
                         }
                         IconButton(onClick = {
-                            val before = prefs.recentPlaces
-                            Places.forget(prefs, p); all = Places.recent(prefs)
-                            noticeUndo("✓ Đã bỏ ${PlaceLabel.title(p.name)}") { Places.restore(prefs, before); all = Places.recent(prefs) }
-                        }) { Icon(Icons.Rounded.Close, "Bỏ ${p.name}", tint = C.Dim, modifier = Modifier.size(18.dp)) }
+                            val s = item.saved
+                            if (s != null) {
+                                val before = prefs.savedPlaces
+                                prefs.savedPlaces = Saved.write(Saved.read(before).filter { it != s }); reload()
+                                noticeUndo("✓ Đã bỏ ${s.name}") { prefs.savedPlaces = before; reload() }
+                            } else {
+                                val before = prefs.recentPlaces
+                                Places.forget(prefs, p); reload()
+                                noticeUndo("✓ Đã bỏ ${PlaceLabel.title(p.name)}") { Places.restore(prefs, before); reload() }
+                            }
+                        }) { Icon(Icons.Rounded.Close, "Bỏ ${item.title}", tint = C.Dim, modifier = Modifier.size(18.dp)) }
                     }
                 }
             }
+            if (savedOn && query.isBlank()) item { SavedFileButtons(all.isNotEmpty(), Modifier.padding(top = 16.dp)) }
         }
     }
 }
